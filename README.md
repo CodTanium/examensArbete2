@@ -13,7 +13,7 @@
 
 ---
 
-> 🎓 **Examensarbete** · Mjukvaruutvecklare .NET (fullstack) · 6 veckor
+> 🎓 **Examensarbete**, 30 YH-poäng (6 veckor) · Systemutvecklare .NET
 > 📄 Projektbeskrivning (PDF): [work/teacher/projektbeskrivning.pdf](work/teacher/projektbeskrivning.pdf) · 🗓️ Arbetsplan: [ARBETSPLAN.md](ARBETSPLAN.md)
 
 > [!IMPORTANT]
@@ -63,8 +63,13 @@ flowchart LR
 ```
 Mer: [docs/design-overview.md](docs/design-overview.md).
 
+## ❓ Frågeställningar
+1. Hur kan ett webbaserat dashboard ge överblick och styrning av Docker-containrar utan direkt åtkomst till servern?
+2. Vilken metod för mätvärden (polling eller realtid med SignalR) ger bäst balans mellan aktualitet och resursanvändning?
+3. Hur kan åtkomsten till Docker begränsas så att bara behöriga användare kan styra containrar?
+
 ## 🎯 Vad projektet visar
-Fullstack-utveckling, REST-API:er, databasdesign, autentisering och behörigheter, systemintegration med Docker, automatiska tester och driftsättning på Linux.
+Fullstack-utveckling, REST-API:er, databasdesign, autentisering och behörigheter, systemintegration med Docker, automatiska tester och driftsättning på Linux, plus prövning av alternativ med mätningar. Hur kursens läranderesultat uppfylls: [ARBETSPLAN.md](ARBETSPLAN.md#-koppling-till-kursens-läranderesultat).
 
 ## 🚀 Kom igång
 Inte ännu: lösningen skapas vecka 1. Då startar `docker compose up` API, webb och databas.

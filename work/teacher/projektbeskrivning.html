@@ -4,17 +4,18 @@
 <meta charset="utf-8">
 <title>Projektbeskrivning – examensArbete2</title>
 <style>
-  @page { size: A4; margin: 12mm 16mm; }
-  body { font-family: "Segoe UI", Arial, sans-serif; font-size: 10pt; line-height: 1.33; color: #1a1a1a; margin: 0; }
+  @page { size: A4; margin: 13mm 16mm; }
+  body { font-family: "Segoe UI", Arial, sans-serif; font-size: 10pt; line-height: 1.35; color: #1a1a1a; margin: 0; }
   h1 { font-size: 17pt; margin: 0 0 2px; color: #14324f; }
-  .meta { color: #444; margin: 0 0 8px; }
-  h2 { font-size: 11.5pt; margin: 8px 0 3px; color: #14324f; border-bottom: 1px solid #c9d3de; padding-bottom: 2px; }
+  .meta { color: #444; margin: 0 0 6px; }
+  h2 { font-size: 11.5pt; margin: 10px 0 3px; color: #14324f; border-bottom: 1px solid #c9d3de; padding-bottom: 2px; break-after: avoid; }
   p { margin: 3px 0; }
-  ul { margin: 3px 0; padding-left: 18px; }
+  ul, ol { margin: 3px 0; padding-left: 20px; }
   li { margin: 1px 0; }
-  table { border-collapse: collapse; width: 100%; font-size: 9.6pt; margin-top: 3px; }
+  table { border-collapse: collapse; width: 100%; font-size: 9.5pt; margin-top: 3px; break-inside: avoid; }
   th, td { border: 1px solid #c9d3de; padding: 3px 6px; text-align: left; vertical-align: top; }
   th { background: #eef2f6; }
+  td.w { white-space: nowrap; }
   .note { margin: 4px 0 0; padding: 6px 10px; border-left: 4px solid #d08a00; background: #fff6e5; font-weight: 600; }
   a { color: #0b5cad; }
 </style>
@@ -22,52 +23,78 @@
 <body>
 <h1>Projektbeskrivning</h1>
 <p class="meta"><b>Projekt:</b> examensArbete2 – infrastrukturdashboard för Docker-containrar<br>
-<b>Utbildning:</b> Mjukvaruutvecklare .NET (fullstack) · <b>Omfattning:</b> 6 veckor<br>
+<b>Kurs:</b> Examensarbete, 30 YH-poäng (6 veckor) · <b>Utbildning:</b> Systemutvecklare .NET<br>
 <b>Repo:</b> <a href="https://github.com/CodTanium/examensArbete2">https://github.com/CodTanium/examensArbete2</a></p>
 <p class="note">Denna plan är inte slutgiltig. Verktyg, språk och annat kan ändras beroende på omständigheterna!</p>
 
-<h2>Bakgrund och problem</h2>
+<h2>1. Bakgrund och problem</h2>
 <p>Många utvecklare och små team kör flera tjänster i Docker på en egen server. För att se om tjänsterna mår bra, hur mycket resurser de använder eller vad som står i loggarna måste man ofta logga in på servern och skriva kommandon. Det är långsamt, svårt att överblicka och kräver att alla har full åtkomst till servern.</p>
 
-<h2>Syfte och mål</h2>
-<p>Målet är att bygga ett webbaserat dashboard där man på ett ställe kan <b>hantera och övervaka sina Docker-containrar</b>: se resursanvändning, hälsa och loggar, och starta, stoppa eller starta om tjänster, med säker inloggning och behörigheter. Projektet visar att jag kan bygga ett komplett fullstack-system som löser ett verkligt problem.</p>
+<h2>2. Syfte och mål</h2>
+<p>Syftet är att lösa ett verkligt yrkesrelaterat problem genom att kombinera databas, webb och applikationsutveckling. Målet är ett webbaserat dashboard där man på ett ställe kan <b>hantera och övervaka sina Docker-containrar</b>: se resursanvändning, hälsa och loggar, och starta, stoppa eller starta om tjänster, med säker inloggning och behörigheter.</p>
 
-<h2>Funktioner</h2>
+<h2>3. Frågeställningar</h2>
+<ol>
+  <li>Hur kan ett webbaserat dashboard ge överblick och styrning av Docker-containrar utan att användaren behöver direkt åtkomst till servern?</li>
+  <li>Vilken metod för att samla in och visa mätvärden (regelbunden hämtning eller realtid med SignalR) ger bäst balans mellan aktualitet och resursanvändning?</li>
+  <li>Hur kan åtkomsten till Docker begränsas så att bara behöriga användare kan styra containrar?</li>
+</ol>
+
+<h2>4. Funktioner och avgränsningar</h2>
 <ul>
-  <li>Registrera och lista Docker-containrar</li>
-  <li>Starta, stoppa och starta om containrar (endast Admin)</li>
-  <li>Övervaka CPU, RAM och disk</li>
-  <li>Visa hälsa och upptid för varje tjänst</li>
-  <li>Visa och söka i applikationsloggar</li>
+  <li>Registrera och lista containrar · starta, stoppa, starta om (endast Admin)</li>
+  <li>Övervaka CPU, RAM och disk · hälsa och upptid · visa och söka i loggar</li>
   <li>Inloggning, roller och behörigheter (Admin / Läsare)</li>
 </ul>
+<p><b>Avgränsningar:</b> en server (ingen Kubernetes eller flera värdar), inga larm via e-post eller SMS, ingen betalning.</p>
 
-<h2>Teknik</h2>
+<h2>5. Metod och arbetssätt</h2>
+<ul>
+  <li><b>Informationsinsamling:</b> officiell dokumentation (Microsoft Learn, Docker Engine API, PostgreSQL), facklitteratur och jämförelse med befintliga verktyg.</li>
+  <li><b>Pröva alternativ:</b> jämföra lösningar med mätningar och tydliga kriterier (se tabell nedan) och motivera valen i rapporten.</li>
+  <li><b>Arbetssätt:</b> iterativt i veckovisa steg, uppgifter i GitHub Issues/Projects, versionshantering med Git, CI med GitHub Actions.</li>
+  <li><b>Kvalitet:</b> enhets-, integrations- och end-to-end-tester (Playwright), behörighetstester.</li>
+  <li><b>Rapport:</b> skrivs löpande varje vecka (inledning, metod, resultat, diskussion), med abstract på engelska.</li>
+</ul>
+<table>
+  <tr><th>Val att pröva</th><th>Alternativ</th><th>Kriterier</th></tr>
+  <tr><td>Insamling av mätvärden</td><td>Regelbunden hämtning (polling) / realtid (SignalR)</td><td>Fördröjning, CPU-last, komplexitet</td></tr>
+  <tr><td>Koppling till Docker</td><td>Docker.DotNet (SDK) / direkt HTTP mot Docker Engine API</td><td>Säkerhet, underhåll, testbarhet</td></tr>
+  <tr><td>Databas</td><td>PostgreSQL / SQL Server</td><td>Resursbehov i Docker, licens, stöd i EF Core</td></tr>
+</table>
+
+<h2>6. Teknik</h2>
 <table>
   <tr><th>Del</th><th>Val</th></tr>
   <tr><td>Frontend</td><td>React + TypeScript (Vite)</td></tr>
   <tr><td>Backend</td><td>ASP.NET Core Web API (.NET 10), EF Core</td></tr>
-  <tr><td>Databas</td><td>PostgreSQL</td></tr>
+  <tr><td>Databas</td><td>PostgreSQL (preliminärt, prövas mot SQL Server)</td></tr>
   <tr><td>Infrastruktur</td><td>Docker + Docker Compose, CI med GitHub Actions</td></tr>
   <tr><td>Driftsättning</td><td>Linux / Ubuntu</td></tr>
 </table>
 
-<h2>Tidsplan (6 veckor)</h2>
+<h2>7. Tidsplan (6 veckor)</h2>
 <table>
-  <tr><th>Vecka</th><th>Fas</th><th>Resultat</th></tr>
-  <tr><td>1</td><td>Förstudie och grund</td><td>Krav, arkitektur, lösningsskelett, Docker Compose, CI</td></tr>
-  <tr><td>2</td><td>Inloggning och databas</td><td>Autentisering, roller, databasmodell i PostgreSQL</td></tr>
-  <tr><td>3</td><td>Containerhantering</td><td>Lista, registrera, starta, stoppa, starta om</td></tr>
-  <tr><td>4</td><td>Övervakning</td><td>CPU, RAM, disk, hälsa och upptid med grafer</td></tr>
-  <tr><td>5</td><td>Loggar och tester</td><td>Loggvy med sök, integrations- och end-to-end-tester</td></tr>
-  <tr><td>6</td><td>Driftsättning och presentation</td><td>Körs på Ubuntu, dokumentation, demo, rapport</td></tr>
+  <tr><th>Vecka</th><th>Utveckling</th><th>Rapport och kursmoment</th></tr>
+  <tr><td class="w">1</td><td>Förstudie, krav, arkitektur, lösningsskelett, Docker Compose, CI</td><td>Informationsinsamling, projektbeskrivning lämnas in, inledning och frågeställningar</td></tr>
+  <tr><td class="w">2</td><td>Inloggning, roller, databasmodell i PostgreSQL</td><td>Metodkapitel, databasvalet prövas</td></tr>
+  <tr><td class="w">3</td><td>Containerhantering: lista, registrera, starta, stoppa, starta om</td><td>Docker-kopplingen prövas, resultat skrivs löpande</td></tr>
+  <tr><td class="w">4</td><td>Övervakning: CPU, RAM, disk, hälsa, upptid, grafer</td><td>Polling mot SignalR mäts och jämförs</td></tr>
+  <tr><td class="w">5</td><td>Loggar, tester, driftsättning på Ubuntu</td><td>Analys och diskussion, abstract på engelska</td></tr>
+  <tr><td class="w">6</td><td>Slutfinish, demo</td><td>Rapport och abstract lämnas in, muntlig presentation, opponering</td></tr>
 </table>
 
-<h2>Vad projektet visar</h2>
-<p>Fullstack-utveckling, REST-API:er, databasdesign, autentisering och behörigheter, systemintegration med Docker, automatiska tester och driftsättning på Linux.</p>
+<h2>8. Koppling till kursens läranderesultat</h2>
+<table>
+  <tr><th>Läranderesultat</th><th>Hur det uppfylls</th></tr>
+  <tr><td>1. Rapportskrivning och abstract på engelska</td><td>Rapport skrivs löpande, abstract på engelska vecka 5–6</td></tr>
+  <tr><td>2. Utrednings- och underlagsarbete</td><td>Förstudie, informationsinsamling, kravlista och denna projektbeskrivning</td></tr>
+  <tr><td>3. Pröva handlingsalternativ med modeller, metoder och verktyg</td><td>Tre val prövas med mätningar och kriterier (avsnitt 5)</td></tr>
+  <tr><td>4. Muntlig presentation</td><td>Presentation med demo, slutsatser och argument vecka 6</td></tr>
+  <tr><td>5. Självständigt arbete med databas, webb och applikation</td><td>PostgreSQL, React-webb, ASP.NET Core-API och bakgrundsjobb, med tester</td></tr>
+</table>
 
-<h2>Leverans</h2>
-<p>Källkod på GitHub, arkitektur- och databasdiagram, API-dokumentation, testresultat, en livedemo, en rapport och en presentation.</p>
-
+<h2>9. Leverans</h2>
+<p>Källkod på GitHub, arkitektur- och databasdiagram, API-dokumentation, testresultat, rapport med abstract på engelska, muntlig presentation med livedemo och opponering.</p>
 </body>
 </html>
