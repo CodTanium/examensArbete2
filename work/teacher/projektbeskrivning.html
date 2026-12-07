@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<title>Projektbeskrivning – examensArbete2</title>
+<style>
+  @page { size: A4; margin: 12mm 16mm; }
+  body { font-family: "Segoe UI", Arial, sans-serif; font-size: 10pt; line-height: 1.33; color: #1a1a1a; margin: 0; }
+  h1 { font-size: 17pt; margin: 0 0 2px; color: #14324f; }
+  .meta { color: #444; margin: 0 0 8px; }
+  h2 { font-size: 11.5pt; margin: 8px 0 3px; color: #14324f; border-bottom: 1px solid #c9d3de; padding-bottom: 2px; }
+  p { margin: 3px 0; }
+  ul { margin: 3px 0; padding-left: 18px; }
+  li { margin: 1px 0; }
+  table { border-collapse: collapse; width: 100%; font-size: 9.6pt; margin-top: 3px; }
+  th, td { border: 1px solid #c9d3de; padding: 3px 6px; text-align: left; vertical-align: top; }
+  th { background: #eef2f6; }
+  .note { margin: 4px 0 0; padding: 6px 10px; border-left: 4px solid #d08a00; background: #fff6e5; font-weight: 600; }
+  a { color: #0b5cad; }
+</style>
+</head>
+<body>
+<h1>Projektbeskrivning</h1>
+<p class="meta"><b>Projekt:</b> examensArbete2 – infrastrukturdashboard för Docker-containrar<br>
+<b>Utbildning:</b> Mjukvaruutvecklare .NET (fullstack) · <b>Omfattning:</b> 6 veckor<br>
+<b>Repo:</b> <a href="https://github.com/CodTanium/examensArbete2">https://github.com/CodTanium/examensArbete2</a></p>
+<p class="note">Denna plan är inte slutgiltig. Verktyg, språk och annat kan ändras beroende på omständigheterna!</p>
+
+<h2>Bakgrund och problem</h2>
+<p>Många utvecklare och små team kör flera tjänster i Docker på en egen server. För att se om tjänsterna mår bra, hur mycket resurser de använder eller vad som står i loggarna måste man ofta logga in på servern och skriva kommandon. Det är långsamt, svårt att överblicka och kräver att alla har full åtkomst till servern.</p>
+
+<h2>Syfte och mål</h2>
+<p>Målet är att bygga ett webbaserat dashboard där man på ett ställe kan <b>hantera och övervaka sina Docker-containrar</b>: se resursanvändning, hälsa och loggar, och starta, stoppa eller starta om tjänster, med säker inloggning och behörigheter. Projektet visar att jag kan bygga ett komplett fullstack-system som löser ett verkligt problem.</p>
+
+<h2>Funktioner</h2>
+<ul>
+  <li>Registrera och lista Docker-containrar</li>
+  <li>Starta, stoppa och starta om containrar (endast Admin)</li>
+  <li>Övervaka CPU, RAM och disk</li>
+  <li>Visa hälsa och upptid för varje tjänst</li>
+  <li>Visa och söka i applikationsloggar</li>
+  <li>Inloggning, roller och behörigheter (Admin / Läsare)</li>
+</ul>
+
+<h2>Teknik</h2>
+<table>
+  <tr><th>Del</th><th>Val</th></tr>
+  <tr><td>Frontend</td><td>React + TypeScript (Vite)</td></tr>
+  <tr><td>Backend</td><td>ASP.NET Core Web API (.NET 10), EF Core</td></tr>
+  <tr><td>Databas</td><td>PostgreSQL</td></tr>
+  <tr><td>Infrastruktur</td><td>Docker + Docker Compose, CI med GitHub Actions</td></tr>
+  <tr><td>Driftsättning</td><td>Linux / Ubuntu</td></tr>
+</table>
+
+<h2>Tidsplan (6 veckor)</h2>
+<table>
+  <tr><th>Vecka</th><th>Fas</th><th>Resultat</th></tr>
+  <tr><td>1</td><td>Förstudie och grund</td><td>Krav, arkitektur, lösningsskelett, Docker Compose, CI</td></tr>
+  <tr><td>2</td><td>Inloggning och databas</td><td>Autentisering, roller, databasmodell i PostgreSQL</td></tr>
+  <tr><td>3</td><td>Containerhantering</td><td>Lista, registrera, starta, stoppa, starta om</td></tr>
+  <tr><td>4</td><td>Övervakning</td><td>CPU, RAM, disk, hälsa och upptid med grafer</td></tr>
+  <tr><td>5</td><td>Loggar och tester</td><td>Loggvy med sök, integrations- och end-to-end-tester</td></tr>
+  <tr><td>6</td><td>Driftsättning och presentation</td><td>Körs på Ubuntu, dokumentation, demo, rapport</td></tr>
+</table>
+
+<h2>Vad projektet visar</h2>
+<p>Fullstack-utveckling, REST-API:er, databasdesign, autentisering och behörigheter, systemintegration med Docker, automatiska tester och driftsättning på Linux.</p>
+
+<h2>Leverans</h2>
+<p>Källkod på GitHub, arkitektur- och databasdiagram, API-dokumentation, testresultat, en livedemo, en rapport och en presentation.</p>
+
+</body>
+</html>

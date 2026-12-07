@@ -1,0 +1,35 @@
+For a software developer / full-stack developer degree project, I would recommend building something that solves a real business problem rather than just another basic CRUD application.
+
+Ideally, your project should demonstrate backend architecture, frontend development, database design, APIs, security, Docker, automated testing and deployment.
+
+Here are 10 good project ideas, ranging from realistic business applications to more advanced engineering projects.
+10 full-stack degree project ideas
+1. Developer Infrastructure Dashboard
+My top recommendation
+
+
+
+
+
+
+
+
+dynatrace.com
+
+
+A central dashboard for managing and monitoring your own server infrastructure.
+
+Features:
+- Register and manage Docker containers.
+- Monitor CPU, RAM and disk usage.
+- Start, stop and restart containers.
+- Display service health and uptime.
+- Manage application logs.
+- User authentication and permissions.
+Technology:
+- Frontend: React + TypeScript
+- Backend: ASP.NET Core Web API
+- Database: PostgreSQL
+- Infrastructure: Docker + Docker Compose
+- Deployment: Linux / Ubuntu
+What you demonstrate: Full-stack development, REST APIs, infrastructure, authentication and system integration.
