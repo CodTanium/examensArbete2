@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="840" viewBox="0 0 1400 840">
+<defs>
+<radialGradient id="bg" cx="50%" cy="35%" r="80%"><stop offset="0" stop-color="#0d1f4a"/><stop offset="1" stop-color="#030817"/></radialGradient>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity=".035"/></pattern>
+<filter id="glow" filterUnits="userSpaceOnUse" x="0" y="0" width="1400" height="840"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<marker id="mf59e0b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f59e0b"/></marker>
+<marker id="m22c55e" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#22c55e"/></marker>
+<marker id="mfacc15" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#facc15"/></marker>
+</defs>
+<style>text{font-family:'Segoe UI',Arial,sans-serif}.mono{font-family:Consolas,'Cascadia Mono',monospace}</style>
+<rect width="100%" height="100%" fill="url(#bg)"/><rect width="100%" height="100%" fill="url(#grid)"/>
+<text x="700" y="54" font-size="38" font-weight="800" fill="#f8fafc" text-anchor="middle" filter="url(#glow)">One sign-in, ten steps, four layers</text>
+<text x="700" y="88" font-size="18" fill="#67e8f9" text-anchor="middle">Find the broken step: Network tab (3–8), server log (5–8), React DevTools (9–10).</text>
+<path d="M175,260 L175,290" fill="none" stroke="#f59e0b" stroke-width="3" stroke-linejoin="round" marker-end="url(#mf59e0b)" filter="url(#glow)"/>
+<path d="M175,370 L175,400" fill="none" stroke="#f59e0b" stroke-width="3" stroke-linejoin="round" marker-end="url(#mf59e0b)" filter="url(#glow)"/>
+<path d="M300,440 L390,440" fill="none" stroke="#f59e0b" stroke-width="3" stroke-linejoin="round" marker-end="url(#mf59e0b)" filter="url(#glow)"/>
+<path d="M515,400 L730,220" fill="none" stroke="#f59e0b" stroke-width="3" stroke-linejoin="round" marker-end="url(#mf59e0b)" filter="url(#glow)"/>
+<path d="M870,260 L870,290" fill="none" stroke="#f59e0b" stroke-width="3" stroke-linejoin="round" marker-end="url(#mf59e0b)" filter="url(#glow)"/>
+<path d="M1010,330 L1090,345" fill="none" stroke="#22c55e" stroke-width="3" stroke-linejoin="round" marker-end="url(#m22c55e)" filter="url(#glow)"/>
+<path d="M1225,400 L1010,440" fill="none" stroke="#22c55e" stroke-width="3" stroke-linejoin="round" marker-end="url(#m22c55e)" filter="url(#glow)"/>
+<path d="M870,480 L870,520 L175,520 L175,560" fill="none" stroke="#22c55e" stroke-width="3" stroke-linejoin="round" marker-end="url(#m22c55e)" filter="url(#glow)"/>
+<path d="M300,600 L390,600" fill="none" stroke="#facc15" stroke-width="3" stroke-linejoin="round" marker-end="url(#mfacc15)" filter="url(#glow)"/>
+<rect x="50" y="180" width="250" height="80" rx="10" fill="#0b1736" stroke="#22d3ee" stroke-width="1.5"/>
+<text x="175" y="224.1" font-size="14" font-weight="700" fill="#f8fafc" text-anchor="middle">1 AuthForm submit</text>
+<rect x="50" y="290" width="250" height="80" rx="10" fill="#0b1736" stroke="#22d3ee" stroke-width="1.5"/>
+<text x="175" y="334.1" font-size="14" font-weight="700" fill="#f8fafc" text-anchor="middle">2 AuthContext.login</text>
+<rect x="50" y="400" width="250" height="80" rx="10" fill="#0b1736" stroke="#22d3ee" stroke-width="1.5"/>
+<text x="175" y="444.1" font-size="14" font-weight="700" fill="#f8fafc" text-anchor="middle">3 api() → fetch</text>
+<rect x="390" y="400" width="250" height="80" rx="10" fill="#0b1736" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="515" y="444.1" font-size="14" font-weight="700" fill="#f8fafc" text-anchor="middle">4 Vite proxy</text>
+<rect x="730" y="180" width="280" height="80" rx="10" fill="#0b1736" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="870" y="224.1" font-size="14" font-weight="700" fill="#f8fafc" text-anchor="middle">5 helmet → cors → json</text>
+<rect x="730" y="290" width="280" height="80" rx="10" fill="#0b1736" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="870" y="334.1" font-size="14" font-weight="700" fill="#f8fafc" text-anchor="middle">6 rateLimit → validate</text>
+<path d="M1090,305.4 v79.2 a135,15.4 0 0 0 270,0 v-79.2" fill="#22c55e" fill-opacity=".2" stroke="#22c55e" stroke-width="2" filter="url(#glow)"/>
+<ellipse cx="1225" cy="305.4" rx="135" ry="15.4" fill="#22c55e" fill-opacity=".45" stroke="#22c55e" stroke-width="2"/>
+<text x="1225" y="353.3" font-size="14" font-weight="700" fill="#f8fafc" text-anchor="middle">7 findOne + compare</text>
+<text x="1225" y="374.7" font-size="13.5" fill="#cbd5e1" text-anchor="middle">MongoDB</text>
+<rect x="730" y="400" width="280" height="80" rx="10" fill="#0b1736" stroke="#a855f7" stroke-width="1.5"/>
+<text x="870" y="444.1" font-size="14" font-weight="700" fill="#f8fafc" text-anchor="middle">8 jwt.sign → 200</text>
+<rect x="50" y="560" width="250" height="80" rx="10" fill="#0b1736" stroke="#facc15" stroke-width="1.5"/>
+<text x="175" y="604.1" font-size="14" font-weight="700" fill="#f8fafc" text-anchor="middle">9 save token, setUser</text>
+<rect x="390" y="560" width="330" height="80" rx="10" fill="#0b1736" stroke="#facc15" stroke-width="1.5"/>
+<text x="555" y="604.1" font-size="14" font-weight="700" fill="#f8fafc" text-anchor="middle">10 navigate + NavBar re-render</text>
+<rect x="531.3" y="507" width="137.5" height="27" rx="9" fill="#071233" stroke="#22c55e" stroke-width="1.5"/>
+<text x="600" y="525" font-size="13.5" font-weight="700" fill="#f8fafc" text-anchor="middle">{ user, token }</text>
+<rect x="20" y="766" width="1360" height="44" rx="12" fill="#071233" stroke="#1e3a8a" stroke-width="1.5"/>
+<rect x="451.5" y="778" width="30" height="20" rx="5" fill="#22d3ee" fill-opacity=".3" stroke="#22d3ee" stroke-width="2"/>
+<text x="491.5" y="793" font-size="14" fill="#e2e8f0">React</text>
+<rect x="553.9" y="778" width="30" height="20" rx="5" fill="#3b82f6" fill-opacity=".3" stroke="#3b82f6" stroke-width="2"/>
+<text x="593.9" y="793" font-size="14" fill="#e2e8f0">Express</text>
+<rect x="676.9" y="778" width="18" height="20" fill="#22c55e" fill-opacity=".35" stroke="#22c55e"/><ellipse cx="685.9" cy="778" rx="9" ry="3.5" fill="#22c55e"/>
+<text x="710.9" y="793" font-size="14" fill="#e2e8f0">MongoDB</text>
+<rect x="787.8" y="778" width="30" height="20" rx="5" fill="#facc15" fill-opacity=".3" stroke="#facc15" stroke-width="2"/>
+<text x="827.8" y="793" font-size="14" fill="#e2e8f0">back in React</text>
+</svg>

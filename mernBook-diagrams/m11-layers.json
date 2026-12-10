@@ -1,0 +1,135 @@
+{
+ "title": "The layers of the API",
+ "subtitle": "A request goes down through the layers; the answer comes back up. Each layer has one folder.",
+ "width": 1400,
+ "height": 840,
+ "nodes": [
+  {
+   "id": "r",
+   "x": 300,
+   "y": 170,
+   "w": 800,
+   "h": 80,
+   "title": "routes/  — WHERE: URL → guards → controller",
+   "sub": "items.routes.js",
+   "color": "cyan",
+   "shape": "box",
+   "size": 16
+  },
+  {
+   "id": "m",
+   "x": 300,
+   "y": 270,
+   "w": 800,
+   "h": 80,
+   "title": "middleware/  — MAY YOU: requireAuth, requireRole, validateBody",
+   "sub": "auth.js, validate.js",
+   "color": "orange",
+   "shape": "box",
+   "size": 16
+  },
+  {
+   "id": "c",
+   "x": 300,
+   "y": 370,
+   "w": 800,
+   "h": 80,
+   "title": "controllers/  — WHAT: read req, call models, send res",
+   "sub": "items.controller.js",
+   "color": "green",
+   "shape": "box",
+   "size": 16
+  },
+  {
+   "id": "mo",
+   "x": 300,
+   "y": 470,
+   "w": 800,
+   "h": 80,
+   "title": "models/  — HOW STORED: schema, rules, hooks",
+   "sub": "Item.js, User.js",
+   "color": "purple",
+   "shape": "box",
+   "size": 16
+  },
+  {
+   "id": "db",
+   "x": 560,
+   "y": 580,
+   "w": 280,
+   "h": 110,
+   "title": "MongoDB",
+   "sub": "",
+   "color": "green",
+   "shape": "cyl"
+  },
+  {
+   "id": "cfg",
+   "x": 1140,
+   "y": 270,
+   "w": 220,
+   "h": 180,
+   "title": "config/env.js",
+   "sub": "settings for\nevery layer",
+   "color": "yellow",
+   "shape": "note",
+   "icon": "⚙️"
+  },
+  {
+   "id": "ae",
+   "x": 40,
+   "y": 270,
+   "w": 220,
+   "h": 180,
+   "title": "utils/AppError",
+   "sub": "+ middleware/error.js\ncatches all",
+   "color": "red",
+   "shape": "note",
+   "icon": "🧯"
+  }
+ ],
+ "arrows": [
+  {
+   "from": "r",
+   "to": "m",
+   "color": "blue"
+  },
+  {
+   "from": "m",
+   "to": "c",
+   "color": "blue"
+  },
+  {
+   "from": "c",
+   "to": "mo",
+   "color": "blue"
+  },
+  {
+   "from": "mo",
+   "to": "db",
+   "color": "blue"
+  }
+ ],
+ "texts": [
+  {
+   "x": 60,
+   "y": 722,
+   "text": "A model never mentions res. A route never contains a query. If it does, it's in the wrong layer.",
+   "size": 16,
+   "color": "yellow",
+   "anchor": "start"
+  }
+ ],
+ "legend": [
+  {
+   "shape": "box",
+   "color": "cyan",
+   "text": "layer"
+  },
+  {
+   "shape": "note",
+   "color": "yellow",
+   "text": "shared by all"
+  }
+ ]
+}

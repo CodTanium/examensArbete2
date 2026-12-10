@@ -1,0 +1,177 @@
+{
+ "title": "The component tree",
+ "subtitle": "Props flow DOWN. Events flow UP through callback props. Context skips the levels.",
+ "width": 1400,
+ "height": 820,
+ "nodes": [
+  {
+   "id": "ap",
+   "x": 520,
+   "y": 160,
+   "w": 360,
+   "h": 90,
+   "title": "AuthProvider",
+   "sub": "user, login, logout (context)",
+   "color": "yellow",
+   "shape": "box"
+  },
+  {
+   "id": "app",
+   "x": 560,
+   "y": 290,
+   "w": 280,
+   "h": 80,
+   "title": "App",
+   "sub": "routes",
+   "color": "blue",
+   "shape": "box"
+  },
+  {
+   "id": "nav",
+   "x": 60,
+   "y": 430,
+   "w": 280,
+   "h": 90,
+   "title": "NavBar",
+   "sub": "useAuth() → user",
+   "color": "cyan",
+   "shape": "box"
+  },
+  {
+   "id": "ip",
+   "x": 560,
+   "y": 430,
+   "w": 280,
+   "h": 90,
+   "title": "ItemsPage",
+   "sub": "state: type, sort, page",
+   "color": "purple",
+   "shape": "box"
+  },
+  {
+   "id": "adm",
+   "x": 1000,
+   "y": 430,
+   "w": 280,
+   "h": 90,
+   "title": "AdminPage",
+   "sub": "useApi('/users')",
+   "color": "cyan",
+   "shape": "box"
+  },
+  {
+   "id": "form",
+   "x": 380,
+   "y": 610,
+   "w": 300,
+   "h": 100,
+   "title": "ItemForm",
+   "sub": "props: onCreated",
+   "color": "green",
+   "shape": "box"
+  },
+  {
+   "id": "li",
+   "x": 720,
+   "y": 610,
+   "w": 300,
+   "h": 100,
+   "title": "<li key={item.id}> × n",
+   "sub": "props: item",
+   "color": "green",
+   "shape": "box"
+  }
+ ],
+ "arrows": [
+  {
+   "from": "ap",
+   "to": "app",
+   "color": "gray"
+  },
+  {
+   "from": "app",
+   "to": "nav",
+   "color": "gray"
+  },
+  {
+   "from": "app",
+   "to": "ip",
+   "color": "gray"
+  },
+  {
+   "from": "app",
+   "to": "adm",
+   "color": "gray"
+  },
+  {
+   "from": "ip",
+   "to": "form",
+   "label": "onCreated={reload}",
+   "color": "blue",
+   "fromOff": [
+    -60,
+    0
+   ]
+  },
+  {
+   "from": "ip",
+   "to": "li",
+   "label": "item",
+   "color": "blue",
+   "fromOff": [
+    60,
+    0
+   ]
+  },
+  {
+   "from": "form",
+   "to": "ip",
+   "label": "onCreated() ↑",
+   "color": "orange",
+   "fromSide": "t",
+   "toSide": "l",
+   "fromOff": [
+    -110,
+    0
+   ],
+   "via": [
+    [
+     420,
+     475
+    ]
+   ]
+  },
+  {
+   "from": "ap",
+   "to": "nav",
+   "label": "context",
+   "color": "yellow",
+   "dash": true,
+   "fromSide": "l",
+   "toSide": "t",
+   "via": [
+    [
+     200,
+     205
+    ]
+   ]
+  }
+ ],
+ "legend": [
+  {
+   "shape": "arrow",
+   "color": "blue",
+   "text": "props down"
+  },
+  {
+   "shape": "arrow",
+   "color": "orange",
+   "text": "event up"
+  },
+  {
+   "shape": "arrow",
+   "color": "yellow",
+   "text": "context"
+  }
+ ]
+}

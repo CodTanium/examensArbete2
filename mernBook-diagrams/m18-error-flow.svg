@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="760" viewBox="0 0 1400 760">
+<defs>
+<radialGradient id="bg" cx="50%" cy="35%" r="80%"><stop offset="0" stop-color="#0d1f4a"/><stop offset="1" stop-color="#030817"/></radialGradient>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity=".035"/></pattern>
+<filter id="glow" filterUnits="userSpaceOnUse" x="0" y="0" width="1400" height="760"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<marker id="mf59e0b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f59e0b"/></marker>
+<marker id="mef4444" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ef4444"/></marker>
+<marker id="m22c55e" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#22c55e"/></marker>
+</defs>
+<style>text{font-family:'Segoe UI',Arial,sans-serif}.mono{font-family:Consolas,'Cascadia Mono',monospace}</style>
+<rect width="100%" height="100%" fill="url(#bg)"/><rect width="100%" height="100%" fill="url(#grid)"/>
+<text x="700" y="54" font-size="38" font-weight="800" fill="#f8fafc" text-anchor="middle" filter="url(#glow)">Every error takes the same road</text>
+<text x="700" y="88" font-size="18" fill="#67e8f9" text-anchor="middle">Throw anywhere. Express 5 catches it. One handler answers in one shape.</text>
+<path d="M390,225 L520,350" fill="none" stroke="#f59e0b" stroke-width="3" stroke-linejoin="round" marker-end="url(#mf59e0b)" filter="url(#glow)"/>
+<path d="M390,345 L520,380" fill="none" stroke="#f59e0b" stroke-width="3" stroke-linejoin="round" marker-end="url(#mf59e0b)" filter="url(#glow)"/>
+<path d="M390,465 L520,410" fill="none" stroke="#f59e0b" stroke-width="3" stroke-linejoin="round" marker-end="url(#mf59e0b)" filter="url(#glow)"/>
+<path d="M390,585 L520,440" fill="none" stroke="#f59e0b" stroke-width="3" stroke-linejoin="round" marker-end="url(#mf59e0b)" filter="url(#glow)"/>
+<path d="M780,395 L900,395" fill="none" stroke="#ef4444" stroke-width="3" stroke-linejoin="round" marker-end="url(#mef4444)" filter="url(#glow)"/>
+<path d="M1120,540 L1120,590" fill="none" stroke="#22c55e" stroke-width="3" stroke-linejoin="round" marker-end="url(#m22c55e)" filter="url(#glow)"/>
+<rect x="60" y="180" width="330" height="90" rx="10" fill="#0b1736" stroke="#f59e0b" stroke-width="1.5"/>
+<text x="225" y="217.9" font-size="14" font-weight="700" fill="#f8fafc" text-anchor="middle">throw new AppError(404, …)</text>
+<text x="225" y="239.3" font-size="13.5" fill="#cbd5e1" text-anchor="middle">controller</text>
+<rect x="60" y="300" width="330" height="90" rx="10" fill="#0b1736" stroke="#f59e0b" stroke-width="1.5"/>
+<text x="225" y="337.9" font-size="14" font-weight="700" fill="#f8fafc" text-anchor="middle">Mongoose ValidationError</text>
+<text x="225" y="359.3" font-size="13.5" fill="#cbd5e1" text-anchor="middle">schema rule broken</text>
+<rect x="60" y="420" width="330" height="90" rx="10" fill="#0b1736" stroke="#f59e0b" stroke-width="1.5"/>
+<text x="225" y="457.9" font-size="14" font-weight="700" fill="#f8fafc" text-anchor="middle">MongoServerError 11000</text>
+<text x="225" y="479.3" font-size="13.5" fill="#cbd5e1" text-anchor="middle">duplicate email</text>
+<rect x="60" y="540" width="330" height="90" rx="10" fill="#0b1736" stroke="#f59e0b" stroke-width="1.5"/>
+<text x="225" y="577.9" font-size="14" font-weight="700" fill="#f8fafc" text-anchor="middle">TypeError (a bug)</text>
+<text x="225" y="599.3" font-size="13.5" fill="#cbd5e1" text-anchor="middle">anything else</text>
+<rect x="520" y="330" width="260" height="130" rx="14" fill="#3b82f6" fill-opacity=".16" stroke="#3b82f6" stroke-width="2" filter="url(#glow)"/>
+<text x="650" y="375.4" font-size="28" text-anchor="middle">🪝</text>
+<text x="650" y="397.7" font-size="17" font-weight="700" fill="#f8fafc" text-anchor="middle">Express 5</text>
+<text x="650" y="420" font-size="13.5" fill="#cbd5e1" text-anchor="middle">catches sync throws</text>
+<text x="650" y="438.2" font-size="13.5" fill="#cbd5e1" text-anchor="middle">AND rejected promises</text>
+<rect x="900" y="250" width="440" height="290" rx="10" fill="#0b1736" stroke="#ef4444" stroke-width="1.5"/>
+<text x="1120" y="340.2" font-size="28" text-anchor="middle">🧯</text>
+<text x="1120" y="360.7" font-size="15" font-weight="700" fill="#f8fafc" text-anchor="middle">errorHandler</text>
+<text x="1120" y="382.3" font-size="13.5" fill="#cbd5e1" text-anchor="middle">AppError → its status</text>
+<text x="1120" y="400.5" font-size="13.5" fill="#cbd5e1" text-anchor="middle">Validation → 400 + details</text>
+<text x="1120" y="418.8" font-size="13.5" fill="#cbd5e1" text-anchor="middle">CastError → 400 · 11000 → 409</text>
+<text x="1120" y="437" font-size="13.5" fill="#cbd5e1" text-anchor="middle">bad JSON → 400</text>
+<text x="1120" y="455.2" font-size="13.5" fill="#cbd5e1" text-anchor="middle">else → 500 (message hidden</text>
+<text x="1120" y="473.4" font-size="13.5" fill="#cbd5e1" text-anchor="middle">in production)</text>
+<rect x="900" y="590" width="440" height="80" rx="40" fill="#22c55e" fill-opacity=".22" stroke="#22c55e" stroke-width="2" filter="url(#glow)"/>
+<text x="1120" y="634.4" font-size="15" font-weight="700" fill="#f8fafc" text-anchor="middle">{ &quot;error&quot;: { &quot;message&quot;, &quot;details&quot;? } }</text>
+<rect x="794.8" y="382" width="90.5" height="27" rx="9" fill="#071233" stroke="#ef4444" stroke-width="1.5"/>
+<text x="840" y="400" font-size="13.5" font-weight="700" fill="#f8fafc" text-anchor="middle">next(err)</text>
+<rect x="20" y="686" width="1360" height="44" rx="12" fill="#071233" stroke="#1e3a8a" stroke-width="1.5"/>
+<rect x="517.5" y="698" width="30" height="20" rx="5" fill="#f59e0b" fill-opacity=".3" stroke="#f59e0b" stroke-width="2"/>
+<text x="557.5" y="713" font-size="14" fill="#e2e8f0">error source</text>
+<rect x="670.9" y="699" width="30" height="18" rx="9" fill="#22c55e" fill-opacity=".3" stroke="#22c55e" stroke-width="2"/>
+<text x="710.9" y="713" font-size="14" fill="#e2e8f0">what the client gets</text>
+</svg>

@@ -1,0 +1,131 @@
+{
+ "title": "Streams: data in chunks",
+ "subtitle": "pipeline(source, transform, target): back-pressure and errors handled for you.",
+ "width": 1400,
+ "height": 640,
+ "nodes": [
+  {
+   "id": "src",
+   "x": 60,
+   "y": 230,
+   "w": 300,
+   "h": 130,
+   "title": "Readable",
+   "sub": "file, request body\nReadable.from([...])",
+   "color": "cyan",
+   "icon": "📤"
+  },
+  {
+   "id": "tr",
+   "x": 550,
+   "y": 230,
+   "w": 300,
+   "h": 130,
+   "title": "Transform",
+   "sub": "toUpperCase()\ngzip, parse CSV",
+   "color": "purple",
+   "icon": "⚙️"
+  },
+  {
+   "id": "dst",
+   "x": 1040,
+   "y": 230,
+   "w": 300,
+   "h": 130,
+   "title": "Writable",
+   "sub": "file, response,\ncollector",
+   "color": "green",
+   "icon": "📥"
+  },
+  {
+   "id": "c1",
+   "x": 390,
+   "y": 170,
+   "w": 130,
+   "h": 50,
+   "title": "'armor\\n'",
+   "sub": "",
+   "color": "yellow",
+   "shape": "pill",
+   "size": 13
+  },
+  {
+   "id": "c2",
+   "x": 880,
+   "y": 170,
+   "w": 130,
+   "h": 50,
+   "title": "'ARMOR\\n'",
+   "sub": "",
+   "color": "yellow",
+   "shape": "pill",
+   "size": 13
+  },
+  {
+   "id": "err",
+   "x": 550,
+   "y": 450,
+   "w": 300,
+   "h": 100,
+   "title": "error anywhere",
+   "sub": "pipeline closes ALL parts\nand rejects",
+   "color": "red",
+   "shape": "note",
+   "icon": "⚠️",
+   "size": 14
+  }
+ ],
+ "arrows": [
+  {
+   "from": "src",
+   "to": "tr",
+   "label": "chunk",
+   "n": 1,
+   "color": "orange"
+  },
+  {
+   "from": "tr",
+   "to": "dst",
+   "label": "chunk",
+   "n": 2,
+   "color": "orange"
+  },
+  {
+   "from": "dst",
+   "to": "src",
+   "label": "slow down (back-pressure)",
+   "color": "gray",
+   "dash": true,
+   "fromSide": "b",
+   "toSide": "b",
+   "via": [
+    [
+     1190,
+     405
+    ],
+    [
+     210,
+     405
+    ]
+   ],
+   "labelAt": 0.5
+  }
+ ],
+ "legend": [
+  {
+   "shape": "pill",
+   "color": "yellow",
+   "text": "chunk"
+  },
+  {
+   "shape": "arrow",
+   "color": "orange",
+   "text": "data"
+  },
+  {
+   "shape": "arrow",
+   "color": "gray",
+   "text": "back-pressure"
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="840" viewBox="0 0 1400 840">
+<defs>
+<radialGradient id="bg" cx="50%" cy="35%" r="80%"><stop offset="0" stop-color="#0d1f4a"/><stop offset="1" stop-color="#030817"/></radialGradient>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity=".035"/></pattern>
+<filter id="glow" filterUnits="userSpaceOnUse" x="0" y="0" width="1400" height="840"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<marker id="mfacc15" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#facc15"/></marker>
+<marker id="m22d3ee" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#22d3ee"/></marker>
+</defs>
+<style>text{font-family:'Segoe UI',Arial,sans-serif}.mono{font-family:Consolas,'Cascadia Mono',monospace}</style>
+<rect width="100%" height="100%" fill="url(#bg)"/><rect width="100%" height="100%" fill="url(#grid)"/>
+<text x="700" y="54" font-size="38" font-weight="800" fill="#f8fafc" text-anchor="middle" filter="url(#glow)">The event loop</text>
+<text x="700" y="88" font-size="18" fill="#67e8f9" text-anchor="middle">Sync code first. Between every callback: microtasks. Then round the phases: timers → poll (I/O) → check.</text>
+<path d="M210,290 L210,400" fill="none" stroke="#facc15" stroke-width="3" stroke-linejoin="round" marker-end="url(#mfacc15)" filter="url(#glow)"/>
+<path d="M360,475 L470,475 L470,140 L790,140 L790,180" fill="none" stroke="#22d3ee" stroke-width="3" stroke-linejoin="round" marker-end="url(#m22d3ee)" filter="url(#glow)"/>
+<path d="M940,230 L1160,360" fill="none" stroke="#22d3ee" stroke-width="3" stroke-linejoin="round" marker-end="url(#m22d3ee)" filter="url(#glow)"/>
+<path d="M1160,460 L940,590" fill="none" stroke="#22d3ee" stroke-width="3" stroke-linejoin="round" marker-end="url(#m22d3ee)" filter="url(#glow)"/>
+<path d="M640,590 L590,590 L590,230 L640,230" fill="none" stroke="#22d3ee" stroke-width="3" stroke-linejoin="round" marker-end="url(#m22d3ee)" filter="url(#glow)"/>
+<rect x="60" y="180" width="300" height="110" rx="14" fill="#3b82f6" fill-opacity=".16" stroke="#3b82f6" stroke-width="2" filter="url(#glow)"/>
+<text x="210" y="224.5" font-size="28" text-anchor="middle">▶️</text>
+<text x="210" y="246.8" font-size="17" font-weight="700" fill="#f8fafc" text-anchor="middle">1 sync code</text>
+<text x="210" y="269.1" font-size="13.5" fill="#cbd5e1" text-anchor="middle">the whole file, top to bottom</text>
+<rect x="60" y="400" width="300" height="150" rx="10" fill="#facc15" fill-opacity=".10" stroke="#facc15" stroke-width="2"/>
+<text x="210" y="439" font-size="28" text-anchor="middle">⚡</text>
+<text x="210" y="458.6" font-size="14" font-weight="700" fill="#f8fafc" text-anchor="middle">microtasks</text>
+<text x="210" y="479.9" font-size="13.5" fill="#cbd5e1" text-anchor="middle">promise.then, queueMicrotask</text>
+<text x="210" y="498.1" font-size="13.5" fill="#cbd5e1" text-anchor="middle">process.nextTick</text>
+<text x="210" y="516.4" font-size="13.5" fill="#cbd5e1" text-anchor="middle">(ESM: promises first,</text>
+<text x="210" y="534.6" font-size="13.5" fill="#cbd5e1" text-anchor="middle">CJS: nextTick first)</text>
+<rect x="640" y="180" width="300" height="100" rx="50" fill="#f59e0b" fill-opacity=".22" stroke="#f59e0b" stroke-width="2" filter="url(#glow)"/>
+<text x="790" y="223.8" font-size="17" font-weight="700" fill="#f8fafc" text-anchor="middle">timers</text>
+<text x="790" y="246.1" font-size="13.5" fill="#cbd5e1" text-anchor="middle">setTimeout, setInterval</text>
+<rect x="1000" y="360" width="320" height="100" rx="50" fill="#a855f7" fill-opacity=".22" stroke="#a855f7" stroke-width="2" filter="url(#glow)"/>
+<text x="1160" y="403.8" font-size="17" font-weight="700" fill="#f8fafc" text-anchor="middle">poll</text>
+<text x="1160" y="426.1" font-size="13.5" fill="#cbd5e1" text-anchor="middle">I/O done: file read, request</text>
+<rect x="640" y="540" width="300" height="100" rx="50" fill="#22c55e" fill-opacity=".22" stroke="#22c55e" stroke-width="2" filter="url(#glow)"/>
+<text x="790" y="583.8" font-size="17" font-weight="700" fill="#f8fafc" text-anchor="middle">check</text>
+<text x="790" y="606.1" font-size="13.5" fill="#cbd5e1" text-anchor="middle">setImmediate</text>
+<circle cx="210" cy="345" r="13" fill="#facc15" stroke="#030817" stroke-width="2"/>
+<text x="210" y="350" font-size="14" font-weight="800" fill="#06102a" text-anchor="middle">2</text>
+<rect x="409.1" y="169.5" width="121.8" height="27" rx="9" fill="#071233" stroke="#22d3ee" stroke-width="1.5"/>
+<text x="470" y="187.5" font-size="13.5" font-weight="700" fill="#f8fafc" text-anchor="middle">then the loop</text>
+<circle cx="394.1" cy="182.5" r="13" fill="#22d3ee" stroke="#030817" stroke-width="2"/>
+<text x="394.1" y="187.5" font-size="14" font-weight="800" fill="#06102a" text-anchor="middle">3</text>
+<circle cx="1050" cy="295" r="13" fill="#22d3ee" stroke="#030817" stroke-width="2"/>
+<text x="1050" y="300" font-size="14" font-weight="800" fill="#06102a" text-anchor="middle">4</text>
+<circle cx="1050" cy="525" r="13" fill="#22d3ee" stroke="#030817" stroke-width="2"/>
+<text x="1050" y="530" font-size="14" font-weight="800" fill="#06102a" text-anchor="middle">5</text>
+<rect x="536.9" y="397" width="106.1" height="27" rx="9" fill="#071233" stroke="#22d3ee" stroke-width="1.5"/>
+<text x="590" y="415" font-size="13.5" font-weight="700" fill="#f8fafc" text-anchor="middle">round again</text>
+<circle cx="521.9" cy="410" r="13" fill="#22d3ee" stroke="#030817" stroke-width="2"/>
+<text x="521.9" y="415" font-size="14" font-weight="800" fill="#06102a" text-anchor="middle">6</text>
+<text x="60" y="700" font-size="16" fill="#facc15" text-anchor="start">After EVERY callback in any phase, the microtask queues are emptied first.</text>
+<text x="60" y="730" font-size="15" fill="#f8fafc" text-anchor="start">Inside an I/O callback, setImmediate always beats setTimeout(0).</text>
+<rect x="20" y="766" width="1360" height="44" rx="12" fill="#071233" stroke="#1e3a8a" stroke-width="1.5"/>
+<rect x="510" y="779" width="30" height="18" rx="9" fill="#f59e0b" fill-opacity=".3" stroke="#f59e0b" stroke-width="2"/>
+<text x="550" y="793" font-size="14" fill="#e2e8f0">phase</text>
+<rect x="612.4" y="778" width="30" height="20" rx="5" fill="#facc15" fill-opacity=".3" stroke="#facc15" stroke-width="2"/>
+<text x="652.4" y="793" font-size="14" fill="#e2e8f0">microtasks</text>
+<path d="M751.2,788 L781.2,788" stroke="#22d3ee" stroke-width="3" marker-end="url(#m22d3ee)"/>
+<text x="791.2" y="793" font-size="14" fill="#e2e8f0">loop order</text>
+</svg>

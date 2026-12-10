@@ -1,0 +1,136 @@
+{
+ "title": "REST map of mernLab",
+ "subtitle": "Noun in the URL, verb in the method. Two URLs per resource.",
+ "width": 1400,
+ "height": 760,
+ "zones": [
+  {
+   "id": "col",
+   "x": 40,
+   "y": 150,
+   "w": 620,
+   "h": 520,
+   "label": "/api/items",
+   "sub": "the collection",
+   "color": "cyan"
+  },
+  {
+   "id": "one",
+   "x": 740,
+   "y": 150,
+   "w": 620,
+   "h": 520,
+   "label": "/api/items/:id",
+   "sub": "one item",
+   "color": "purple"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "g1",
+   "x": 70,
+   "y": 210,
+   "w": 560,
+   "h": 90,
+   "title": "GET → list",
+   "sub": "?type=armor&sort=-price&page=2 → 200 {items,total,pages}",
+   "color": "green",
+   "shape": "box",
+   "size": 15
+  },
+  {
+   "id": "p1",
+   "x": 70,
+   "y": 330,
+   "w": 560,
+   "h": 90,
+   "title": "POST → create (login)",
+   "sub": "201 + Location + {item}",
+   "color": "orange",
+   "shape": "box",
+   "size": 15
+  },
+  {
+   "id": "g2",
+   "x": 770,
+   "y": 210,
+   "w": 560,
+   "h": 90,
+   "title": "GET → read one",
+   "sub": "200 {item} · 404 · 400 bad id",
+   "color": "green",
+   "shape": "box",
+   "size": 15
+  },
+  {
+   "id": "pa",
+   "x": 770,
+   "y": 330,
+   "w": 560,
+   "h": 90,
+   "title": "PATCH → change fields (owner/admin)",
+   "sub": "200 {item} · 403",
+   "color": "yellow",
+   "shape": "box",
+   "size": 15
+  },
+  {
+   "id": "d",
+   "x": 770,
+   "y": 450,
+   "w": 560,
+   "h": 90,
+   "title": "DELETE → remove (owner/admin)",
+   "sub": "204 · 403 · 404",
+   "color": "red",
+   "shape": "box",
+   "size": 15
+  },
+  {
+   "id": "u",
+   "x": 70,
+   "y": 450,
+   "w": 560,
+   "h": 170,
+   "title": "/api/auth  register · login · me\n/api/users  (admin) list · PATCH :id/role · DELETE :id\n/api/health",
+   "sub": "",
+   "color": "blue",
+   "shape": "note",
+   "icon": "🗺️",
+   "size": 15
+  }
+ ],
+ "arrows": [],
+ "texts": [
+  {
+   "x": 60,
+   "y": 720,
+   "text": "GET never changes data · POST is not idempotent · PUT = whole object, PATCH = some fields",
+   "size": 16,
+   "color": "yellow",
+   "anchor": "start"
+  }
+ ],
+ "legend": [
+  {
+   "shape": "box",
+   "color": "green",
+   "text": "read"
+  },
+  {
+   "shape": "box",
+   "color": "orange",
+   "text": "create"
+  },
+  {
+   "shape": "box",
+   "color": "yellow",
+   "text": "update"
+  },
+  {
+   "shape": "box",
+   "color": "red",
+   "text": "delete"
+  }
+ ]
+}

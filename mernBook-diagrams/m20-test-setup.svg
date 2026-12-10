@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="700" viewBox="0 0 1400 700">
+<defs>
+<radialGradient id="bg" cx="50%" cy="35%" r="80%"><stop offset="0" stop-color="#0d1f4a"/><stop offset="1" stop-color="#030817"/></radialGradient>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity=".035"/></pattern>
+<filter id="glow" filterUnits="userSpaceOnUse" x="0" y="0" width="1400" height="700"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<marker id="m94a3b8" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"/></marker>
+<marker id="mf59e0b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f59e0b"/></marker>
+<marker id="m22c55e" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#22c55e"/></marker>
+</defs>
+<style>text{font-family:'Segoe UI',Arial,sans-serif}.mono{font-family:Consolas,'Cascadia Mono',monospace}</style>
+<rect width="100%" height="100%" fill="url(#bg)"/><rect width="100%" height="100%" fill="url(#grid)"/>
+<text x="700" y="54" font-size="38" font-weight="800" fill="#f8fafc" text-anchor="middle" filter="url(#glow)">How the API tests run</text>
+<text x="700" y="88" font-size="18" fill="#67e8f9" text-anchor="middle">No port, no browser: supertest calls the app in memory against a throwaway database.</text>
+<path d="M225,320 L210,380" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" marker-end="url(#m94a3b8)" filter="url(#glow)"/>
+<path d="M360,455 L480,455" fill="none" stroke="#f59e0b" stroke-width="3" stroke-linejoin="round" marker-end="url(#mf59e0b)" filter="url(#glow)"/>
+<path d="M740,455 L860,455" fill="none" stroke="#f59e0b" stroke-width="3" stroke-linejoin="round" marker-end="url(#mf59e0b)" filter="url(#glow)"/>
+<path d="M1100,455 L1170,455" fill="none" stroke="#22c55e" stroke-width="3" stroke-linejoin="round" marker-end="url(#m22c55e)" filter="url(#glow)"/>
+<path d="M610,380 L610,310" fill="none" stroke="#22c55e" stroke-width="3" stroke-linejoin="round" marker-end="url(#m22c55e)" filter="url(#glow)"/>
+<rect x="60" y="190" width="330" height="130" rx="10" fill="#020617" stroke="#94a3b8" stroke-width="1.5"/>
+<circle cx="76" cy="205" r="4.5" fill="#ef4444"/>
+<circle cx="90" cy="205" r="4.5" fill="#facc15"/>
+<circle cx="104" cy="205" r="4.5" fill="#22c55e"/>
+<text x="122" y="210" font-size="14" font-weight="700" fill="#94a3b8">code</text>
+<text x="74" y="236" font-size="13.5" fill="#e2e8f0" class="mono">npm test</text>
+<text x="74" y="256" font-size="13.5" fill="#e2e8f0" class="mono">= node --env-file=.env.test</text>
+<text x="74" y="276" font-size="13.5" fill="#e2e8f0" class="mono">  --test</text>
+<rect x="60" y="380" width="300" height="150" rx="10" fill="#0b1736" stroke="#facc15" stroke-width="1.5"/>
+<text x="210" y="435.4" font-size="28" text-anchor="middle">🧪</text>
+<text x="210" y="457.7" font-size="17" font-weight="700" fill="#f8fafc" text-anchor="middle">api.test.js</text>
+<text x="210" y="480" font-size="13.5" fill="#cbd5e1" text-anchor="middle">before: drop mernlab_test</text>
+<text x="210" y="498.2" font-size="13.5" fill="#cbd5e1" text-anchor="middle">17 tests in order</text>
+<rect x="480" y="380" width="260" height="150" rx="10" fill="#0b1736" stroke="#a855f7" stroke-width="1.5"/>
+<text x="610" y="439.7" font-size="17" font-weight="700" fill="#f8fafc" text-anchor="middle">supertest</text>
+<text x="610" y="462" font-size="13.5" fill="#cbd5e1" text-anchor="middle">request(app)</text>
+<text x="610" y="480.2" font-size="13.5" fill="#cbd5e1" text-anchor="middle">.post(url).send(body)</text>
+<rect x="860" y="380" width="240" height="150" rx="10" fill="#0b1736" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="980" y="439.7" font-size="17" font-weight="700" fill="#f8fafc" text-anchor="middle">createApp()</text>
+<text x="980" y="462" font-size="13.5" fill="#cbd5e1" text-anchor="middle">the REAL app</text>
+<text x="980" y="480.2" font-size="13.5" fill="#cbd5e1" text-anchor="middle">no listen()</text>
+<path d="M1170,376 v158 a95,16 0 0 0 190,0 v-158" fill="#22c55e" fill-opacity=".2" stroke="#22c55e" stroke-width="2" filter="url(#glow)"/>
+<ellipse cx="1265" cy="376" rx="95" ry="16" fill="#22c55e" fill-opacity=".45" stroke="#22c55e" stroke-width="2"/>
+<text x="1265" y="464.8" font-size="17" font-weight="700" fill="#f8fafc" text-anchor="middle">mernlab_test</text>
+<text x="1265" y="487.1" font-size="13.5" fill="#cbd5e1" text-anchor="middle">wiped each run</text>
+<rect x="480" y="200" width="620" height="110" rx="10" fill="#22c55e" fill-opacity=".10" stroke="#22c55e" stroke-width="2"/>
+<text x="790" y="245.7" font-size="28" text-anchor="middle">✔️</text>
+<text x="790" y="266.2" font-size="15" font-weight="700" fill="#f8fafc" text-anchor="middle">assert.equal(res.status, 403)</text>
+<text x="790" y="287.9" font-size="13.5" fill="#cbd5e1" text-anchor="middle">status + body checked</text>
+<circle cx="420" cy="455" r="13" fill="#f59e0b" stroke="#030817" stroke-width="2"/>
+<text x="420" y="460" font-size="14" font-weight="800" fill="#06102a" text-anchor="middle">1</text>
+<rect x="754.8" y="442" width="90.5" height="27" rx="9" fill="#071233" stroke="#f59e0b" stroke-width="1.5"/>
+<text x="800" y="460" font-size="13.5" font-weight="700" fill="#f8fafc" text-anchor="middle">in memory</text>
+<circle cx="739.8" cy="455" r="13" fill="#f59e0b" stroke="#030817" stroke-width="2"/>
+<text x="739.8" y="460" font-size="14" font-weight="800" fill="#06102a" text-anchor="middle">2</text>
+<circle cx="1135" cy="455" r="13" fill="#22c55e" stroke="#030817" stroke-width="2"/>
+<text x="1135" y="460" font-size="14" font-weight="800" fill="#06102a" text-anchor="middle">3</text>
+<rect x="588.3" y="332" width="43.5" height="27" rx="9" fill="#071233" stroke="#22c55e" stroke-width="1.5"/>
+<text x="610" y="350" font-size="13.5" font-weight="700" fill="#f8fafc" text-anchor="middle">res</text>
+<circle cx="573.3" cy="345" r="13" fill="#22c55e" stroke="#030817" stroke-width="2"/>
+<text x="573.3" y="350" font-size="14" font-weight="800" fill="#06102a" text-anchor="middle">4</text>
+<text x="60" y="600" font-size="16" fill="#facc15" text-anchor="start">Safety line: assert.match(MONGO_URL, /_test$/) — the tests refuse to wipe your dev data.</text>
+<rect x="20" y="626" width="1360" height="44" rx="12" fill="#071233" stroke="#1e3a8a" stroke-width="1.5"/>
+<path d="M561.2,648 L591.2,648" stroke="#f59e0b" stroke-width="3" marker-end="url(#mf59e0b)"/>
+<text x="601.2" y="653" font-size="14" fill="#e2e8f0">request</text>
+<rect x="684.2" y="638" width="18" height="20" fill="#22c55e" fill-opacity=".35" stroke="#22c55e"/><ellipse cx="693.2" cy="638" rx="9" ry="3.5" fill="#22c55e"/>
+<text x="718.2" y="653" font-size="14" fill="#e2e8f0">test database</text>
+</svg>

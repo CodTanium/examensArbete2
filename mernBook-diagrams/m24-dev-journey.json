@@ -1,0 +1,94 @@
+{
+ "title": "Development: who talks to whom",
+ "subtitle": "The browser only knows :5173. Vite forwards /api to Express.",
+ "width": 1400,
+ "height": 700,
+ "nodes": [
+  {
+   "id": "br",
+   "x": 50,
+   "y": 260,
+   "w": 230,
+   "h": 140,
+   "title": "Browser",
+   "sub": "fetch('/api/items')",
+   "color": "gray",
+   "icon": "🌐"
+  },
+  {
+   "id": "v",
+   "x": 380,
+   "y": 260,
+   "w": 260,
+   "h": 140,
+   "title": "Vite :5173",
+   "sub": "React app + proxy",
+   "color": "cyan",
+   "icon": "⚡"
+  },
+  {
+   "id": "e",
+   "x": 740,
+   "y": 260,
+   "w": 260,
+   "h": 140,
+   "title": "Express :4000",
+   "sub": "npm run dev\n(--watch)",
+   "color": "blue",
+   "icon": "🚦"
+  },
+  {
+   "id": "m",
+   "x": 1100,
+   "y": 240,
+   "w": 250,
+   "h": 180,
+   "title": "MongoDB",
+   "sub": "Docker :27018",
+   "color": "green",
+   "shape": "cyl"
+  },
+  {
+   "id": "n",
+   "x": 380,
+   "y": 480,
+   "w": 620,
+   "h": 100,
+   "title": "no CORS in dev: the browser sees ONE origin",
+   "sub": "same relative /api URLs in production",
+   "color": "yellow",
+   "shape": "note",
+   "icon": "💡",
+   "size": 15
+  }
+ ],
+ "arrows": [
+  {
+   "from": "br",
+   "to": "v",
+   "label": "/api/items",
+   "n": 1,
+   "color": "orange"
+  },
+  {
+   "from": "v",
+   "to": "e",
+   "label": "proxy",
+   "n": 2,
+   "color": "orange"
+  },
+  {
+   "from": "e",
+   "to": "m",
+   "n": 3,
+   "color": "orange"
+  }
+ ],
+ "legend": [
+  {
+   "shape": "arrow",
+   "color": "orange",
+   "text": "request path"
+  }
+ ]
+}

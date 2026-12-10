@@ -1,0 +1,166 @@
+{
+ "title": "The event loop",
+ "subtitle": "Sync code first. Between every callback: microtasks. Then round the phases: timers → poll (I/O) → check.",
+ "width": 1400,
+ "height": 840,
+ "nodes": [
+  {
+   "id": "sync",
+   "x": 60,
+   "y": 180,
+   "w": 300,
+   "h": 110,
+   "title": "1 sync code",
+   "sub": "the whole file, top to bottom",
+   "color": "blue",
+   "icon": "▶️"
+  },
+  {
+   "id": "micro",
+   "x": 60,
+   "y": 400,
+   "w": 300,
+   "h": 150,
+   "title": "microtasks",
+   "sub": "promise.then, queueMicrotask\nprocess.nextTick\n(ESM: promises first,\nCJS: nextTick first)",
+   "color": "yellow",
+   "shape": "note",
+   "icon": "⚡",
+   "size": 14
+  },
+  {
+   "id": "tim",
+   "x": 640,
+   "y": 180,
+   "w": 300,
+   "h": 100,
+   "title": "timers",
+   "sub": "setTimeout, setInterval",
+   "color": "orange",
+   "shape": "pill"
+  },
+  {
+   "id": "poll",
+   "x": 1000,
+   "y": 360,
+   "w": 320,
+   "h": 100,
+   "title": "poll",
+   "sub": "I/O done: file read, request",
+   "color": "purple",
+   "shape": "pill"
+  },
+  {
+   "id": "chk",
+   "x": 640,
+   "y": 540,
+   "w": 300,
+   "h": 100,
+   "title": "check",
+   "sub": "setImmediate",
+   "color": "green",
+   "shape": "pill"
+  }
+ ],
+ "arrows": [
+  {
+   "from": "sync",
+   "to": "micro",
+   "n": 2,
+   "color": "yellow"
+  },
+  {
+   "from": "micro",
+   "to": "tim",
+   "label": "then the loop",
+   "n": 3,
+   "color": "cyan",
+   "fromSide": "r",
+   "toSide": "t",
+   "via": [
+    [
+     470,
+     475
+    ],
+    [
+     470,
+     140
+    ],
+    [
+     790,
+     140
+    ]
+   ]
+  },
+  {
+   "from": "tim",
+   "to": "poll",
+   "n": 4,
+   "color": "cyan",
+   "fromSide": "r",
+   "toSide": "t"
+  },
+  {
+   "from": "poll",
+   "to": "chk",
+   "n": 5,
+   "color": "cyan",
+   "fromSide": "b",
+   "toSide": "r"
+  },
+  {
+   "from": "chk",
+   "to": "tim",
+   "label": "round again",
+   "n": 6,
+   "color": "cyan",
+   "fromSide": "l",
+   "toSide": "l",
+   "via": [
+    [
+     590,
+     590
+    ],
+    [
+     590,
+     230
+    ]
+   ]
+  }
+ ],
+ "texts": [
+  {
+   "x": 60,
+   "y": 700,
+   "text": "After EVERY callback in any phase, the microtask queues are emptied first.",
+   "size": 16,
+   "color": "yellow",
+   "anchor": "start"
+  },
+  {
+   "x": 60,
+   "y": 730,
+   "text": "Inside an I/O callback, setImmediate always beats setTimeout(0).",
+   "size": 15,
+   "color": "white",
+   "anchor": "start"
+  }
+ ],
+ "legend": [
+  {
+   "shape": "pill",
+   "color": "orange",
+   "text": "phase"
+  },
+  {
+   "shape": "note",
+   "color": "yellow",
+   "text": "microtasks"
+  },
+  {
+   "shape": "arrow",
+   "color": "cyan",
+   "text": "loop order"
+  }
+ ]
+}

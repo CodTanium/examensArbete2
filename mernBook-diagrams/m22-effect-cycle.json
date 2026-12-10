@@ -1,0 +1,137 @@
+{
+ "title": "The effect cycle",
+ "subtitle": "Render → commit → effect. When deps change: cleanup, then the effect again.",
+ "width": 1400,
+ "height": 760,
+ "nodes": [
+  {
+   "id": "r",
+   "x": 80,
+   "y": 220,
+   "w": 280,
+   "h": 110,
+   "title": "render",
+   "sub": "call ItemsPage()",
+   "color": "blue",
+   "icon": "🖌️"
+  },
+  {
+   "id": "c",
+   "x": 560,
+   "y": 220,
+   "w": 280,
+   "h": 110,
+   "title": "commit",
+   "sub": "update the DOM",
+   "color": "cyan",
+   "icon": "🧱"
+  },
+  {
+   "id": "e",
+   "x": 1040,
+   "y": 220,
+   "w": 280,
+   "h": 110,
+   "title": "effect",
+   "sub": "fetch /items?type=…",
+   "color": "green",
+   "icon": "📡"
+  },
+  {
+   "id": "ch",
+   "x": 1040,
+   "y": 470,
+   "w": 280,
+   "h": 110,
+   "title": "deps change",
+   "sub": "path is different",
+   "color": "yellow",
+   "shape": "note",
+   "icon": "🔄"
+  },
+  {
+   "id": "cl",
+   "x": 560,
+   "y": 470,
+   "w": 280,
+   "h": 110,
+   "title": "cleanup",
+   "sub": "controller.abort()",
+   "color": "red",
+   "icon": "🧹"
+  },
+  {
+   "id": "um",
+   "x": 80,
+   "y": 470,
+   "w": 280,
+   "h": 110,
+   "title": "unmount",
+   "sub": "final cleanup",
+   "color": "gray",
+   "shape": "ghost"
+  }
+ ],
+ "arrows": [
+  {
+   "from": "r",
+   "to": "c",
+   "n": 1,
+   "color": "orange"
+  },
+  {
+   "from": "c",
+   "to": "e",
+   "n": 2,
+   "color": "orange"
+  },
+  {
+   "from": "e",
+   "to": "ch",
+   "label": "setType('armor')",
+   "n": 3,
+   "color": "yellow"
+  },
+  {
+   "from": "ch",
+   "to": "cl",
+   "n": 4,
+   "color": "red"
+  },
+  {
+   "from": "cl",
+   "to": "r",
+   "label": "render again",
+   "n": 5,
+   "color": "blue"
+  },
+  {
+   "from": "um",
+   "to": "cl",
+   "color": "gray",
+   "dash": true
+  }
+ ],
+ "texts": [
+  {
+   "x": 60,
+   "y": 670,
+   "text": "[] = once · [path] = when path changes · no array = after every render. Return a cleanup!",
+   "size": 16,
+   "color": "yellow",
+   "anchor": "start"
+  }
+ ],
+ "legend": [
+  {
+   "shape": "arrow",
+   "color": "orange",
+   "text": "first run"
+  },
+  {
+   "shape": "arrow",
+   "color": "red",
+   "text": "cleanup path"
+  }
+ ]
+}

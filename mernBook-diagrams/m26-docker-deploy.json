@@ -1,0 +1,174 @@
+{
+ "title": "Production with Docker",
+ "subtitle": "One image = API + built React. Compose runs it next to MongoDB.",
+ "width": 1400,
+ "height": 800,
+ "zones": [
+  {
+   "id": "b",
+   "x": 40,
+   "y": 150,
+   "w": 560,
+   "h": 560,
+   "label": "docker build (multi-stage)",
+   "sub": "",
+   "color": "purple"
+  },
+  {
+   "id": "r",
+   "x": 680,
+   "y": 150,
+   "w": 680,
+   "h": 560,
+   "label": "docker compose --profile full",
+   "sub": "",
+   "color": "blue"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "st1",
+   "x": 70,
+   "y": 210,
+   "w": 500,
+   "h": 130,
+   "title": "stage 1: node:24-alpine",
+   "sub": "npm ci · npm run build → client/dist",
+   "color": "purple",
+   "shape": "box",
+   "size": 15
+  },
+  {
+   "id": "st2",
+   "x": 70,
+   "y": 400,
+   "w": 500,
+   "h": 150,
+   "title": "stage 2: node:24-alpine",
+   "sub": "npm ci --omit=dev\n+ server/src + client/dist\nUSER node",
+   "color": "purple",
+   "shape": "box",
+   "size": 15
+  },
+  {
+   "id": "img",
+   "x": 70,
+   "y": 600,
+   "w": 500,
+   "h": 80,
+   "title": "image: API + static files",
+   "sub": "",
+   "color": "green",
+   "shape": "pill"
+  },
+  {
+   "id": "app",
+   "x": 700,
+   "y": 230,
+   "w": 260,
+   "h": 170,
+   "title": "app :8080",
+   "sub": "NODE_ENV=production\nJWT_SECRET from env\nserves /api + React",
+   "color": "blue",
+   "icon": "🚀",
+   "size": 15
+  },
+  {
+   "id": "mg",
+   "x": 1100,
+   "y": 230,
+   "w": 240,
+   "h": 170,
+   "title": "mongo:8",
+   "sub": "mongo:27017 inside\n(:27018 on the host)",
+   "color": "green",
+   "shape": "cyl",
+   "size": 15
+  },
+  {
+   "id": "vol",
+   "x": 1090,
+   "y": 470,
+   "w": 250,
+   "h": 110,
+   "title": "volume mongo-data",
+   "sub": "data survives restarts",
+   "color": "yellow",
+   "shape": "note",
+   "icon": "💾",
+   "size": 14
+  },
+  {
+   "id": "web",
+   "x": 700,
+   "y": 470,
+   "w": 260,
+   "h": 110,
+   "title": "browser",
+   "sub": "http://localhost:8080\n(HTTPS proxy in real life)",
+   "color": "gray",
+   "shape": "box",
+   "size": 14
+  }
+ ],
+ "arrows": [
+  {
+   "from": "st1",
+   "to": "st2",
+   "label": "COPY --from=client dist",
+   "color": "purple"
+  },
+  {
+   "from": "st2",
+   "to": "img",
+   "color": "purple"
+  },
+  {
+   "from": "img",
+   "to": "app",
+   "label": "runs as",
+   "color": "green",
+   "fromSide": "r",
+   "toSide": "l",
+   "via": [
+    [
+     640,
+     640
+    ],
+    [
+     640,
+     315
+    ]
+   ]
+  },
+  {
+   "from": "app",
+   "to": "mg",
+   "label": "mongo:27017",
+   "color": "orange",
+   "labelAt": 0.5
+  },
+  {
+   "from": "mg",
+   "to": "vol",
+   "color": "yellow"
+  },
+  {
+   "from": "web",
+   "to": "app",
+   "color": "gray"
+  }
+ ],
+ "legend": [
+  {
+   "shape": "zone",
+   "color": "purple",
+   "text": "build"
+  },
+  {
+   "shape": "zone",
+   "color": "blue",
+   "text": "run"
+  }
+ ]
+}

@@ -1,0 +1,161 @@
+{
+ "title": "Every error takes the same road",
+ "subtitle": "Throw anywhere. Express 5 catches it. One handler answers in one shape.",
+ "width": 1400,
+ "height": 760,
+ "nodes": [
+  {
+   "id": "a",
+   "x": 60,
+   "y": 180,
+   "w": 330,
+   "h": 90,
+   "title": "throw new AppError(404, …)",
+   "sub": "controller",
+   "color": "orange",
+   "shape": "box",
+   "size": 14
+  },
+  {
+   "id": "b",
+   "x": 60,
+   "y": 300,
+   "w": 330,
+   "h": 90,
+   "title": "Mongoose ValidationError",
+   "sub": "schema rule broken",
+   "color": "orange",
+   "shape": "box",
+   "size": 14
+  },
+  {
+   "id": "c",
+   "x": 60,
+   "y": 420,
+   "w": 330,
+   "h": 90,
+   "title": "MongoServerError 11000",
+   "sub": "duplicate email",
+   "color": "orange",
+   "shape": "box",
+   "size": 14
+  },
+  {
+   "id": "d",
+   "x": 60,
+   "y": 540,
+   "w": 330,
+   "h": 90,
+   "title": "TypeError (a bug)",
+   "sub": "anything else",
+   "color": "orange",
+   "shape": "box",
+   "size": 14
+  },
+  {
+   "id": "x",
+   "x": 520,
+   "y": 330,
+   "w": 260,
+   "h": 130,
+   "title": "Express 5",
+   "sub": "catches sync throws\nAND rejected promises",
+   "color": "blue",
+   "icon": "🪝"
+  },
+  {
+   "id": "eh",
+   "x": 900,
+   "y": 250,
+   "w": 440,
+   "h": 290,
+   "title": "errorHandler",
+   "sub": "AppError → its status\nValidation → 400 + details\nCastError → 400 · 11000 → 409\nbad JSON → 400\nelse → 500 (message hidden\nin production)",
+   "color": "red",
+   "shape": "box",
+   "icon": "🧯",
+   "size": 15
+  },
+  {
+   "id": "out",
+   "x": 900,
+   "y": 590,
+   "w": 440,
+   "h": 80,
+   "title": "{ \"error\": { \"message\", \"details\"? } }",
+   "sub": "",
+   "color": "green",
+   "shape": "pill",
+   "size": 15
+  }
+ ],
+ "arrows": [
+  {
+   "from": "a",
+   "to": "x",
+   "color": "orange",
+   "fromSide": "r",
+   "toSide": "l",
+   "toOff": [
+    0,
+    -45
+   ]
+  },
+  {
+   "from": "b",
+   "to": "x",
+   "color": "orange",
+   "fromSide": "r",
+   "toSide": "l",
+   "toOff": [
+    0,
+    -15
+   ]
+  },
+  {
+   "from": "c",
+   "to": "x",
+   "color": "orange",
+   "fromSide": "r",
+   "toSide": "l",
+   "toOff": [
+    0,
+    15
+   ]
+  },
+  {
+   "from": "d",
+   "to": "x",
+   "color": "orange",
+   "fromSide": "r",
+   "toSide": "l",
+   "toOff": [
+    0,
+    45
+   ]
+  },
+  {
+   "from": "x",
+   "to": "eh",
+   "label": "next(err)",
+   "color": "red"
+  },
+  {
+   "from": "eh",
+   "to": "out",
+   "color": "green"
+  }
+ ],
+ "legend": [
+  {
+   "shape": "box",
+   "color": "orange",
+   "text": "error source"
+  },
+  {
+   "shape": "pill",
+   "color": "green",
+   "text": "what the client gets"
+  }
+ ]
+}

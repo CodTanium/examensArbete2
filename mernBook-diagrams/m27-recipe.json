@@ -1,0 +1,167 @@
+{
+ "title": "The recipe: a new full-stack site",
+ "subtitle": "Each step stands on the one below. End every step green before you climb.",
+ "width": 1400,
+ "height": 860,
+ "nodes": [
+  {
+   "id": "s1",
+   "x": 60,
+   "y": 700,
+   "w": 300,
+   "h": 70,
+   "title": "1 skeleton",
+   "sub": "npm init, type module",
+   "color": "gray",
+   "shape": "box",
+   "size": 14
+  },
+  {
+   "id": "s2",
+   "x": 160,
+   "y": 620,
+   "w": 300,
+   "h": 70,
+   "title": "2 config + app",
+   "sub": "env.js, createApp",
+   "color": "blue",
+   "shape": "box",
+   "size": 14
+  },
+  {
+   "id": "s3",
+   "x": 260,
+   "y": 540,
+   "w": 300,
+   "h": 70,
+   "title": "3 database",
+   "sub": "compose mongo, models",
+   "color": "green",
+   "shape": "box",
+   "size": 14
+  },
+  {
+   "id": "s4",
+   "x": 360,
+   "y": 460,
+   "w": 300,
+   "h": 70,
+   "title": "4 auth",
+   "sub": "bcrypt, JWT, requireAuth",
+   "color": "orange",
+   "shape": "box",
+   "size": 14
+  },
+  {
+   "id": "s5",
+   "x": 460,
+   "y": 380,
+   "w": 300,
+   "h": 70,
+   "title": "5 roles",
+   "sub": "requireRole, first admin",
+   "color": "purple",
+   "shape": "box",
+   "size": 14
+  },
+  {
+   "id": "s6",
+   "x": 560,
+   "y": 300,
+   "w": 300,
+   "h": 70,
+   "title": "6 resources",
+   "sub": "model→controller→routes",
+   "color": "cyan",
+   "shape": "box",
+   "size": 14
+  },
+  {
+   "id": "s7",
+   "x": 660,
+   "y": 220,
+   "w": 300,
+   "h": 70,
+   "title": "7 errors + security",
+   "sub": "AppError, validate, limits",
+   "color": "red",
+   "shape": "box",
+   "size": 14
+  },
+  {
+   "id": "s8",
+   "x": 760,
+   "y": 140,
+   "w": 300,
+   "h": 70,
+   "title": "8 tests",
+   "sub": "supertest, .env.test",
+   "color": "yellow",
+   "shape": "box",
+   "size": 14
+  },
+  {
+   "id": "s9",
+   "x": 1060,
+   "y": 300,
+   "w": 290,
+   "h": 70,
+   "title": "9 client",
+   "sub": "Vite, api.js, AuthContext",
+   "color": "cyan",
+   "shape": "box",
+   "size": 14
+  },
+  {
+   "id": "s10",
+   "x": 1060,
+   "y": 460,
+   "w": 290,
+   "h": 70,
+   "title": "10 ship",
+   "sub": "Dockerfile, compose, HTTPS",
+   "color": "green",
+   "shape": "box",
+   "size": 14
+  },
+  {
+   "id": "chk",
+   "x": 1060,
+   "y": 620,
+   "w": 290,
+   "h": 110,
+   "title": "✔ check each step",
+   "sub": "server starts · tests pass\npage loads",
+   "color": "green",
+   "shape": "note",
+   "icon": "✅",
+   "size": 14
+  }
+ ],
+ "arrows": [
+  {
+   "from": "s8",
+   "to": "s9",
+   "color": "orange",
+   "fromSide": "r",
+   "toSide": "t"
+  },
+  {
+   "from": "s9",
+   "to": "s10",
+   "color": "orange"
+  }
+ ],
+ "legend": [
+  {
+   "shape": "box",
+   "color": "orange",
+   "text": "step"
+  },
+  {
+   "shape": "note",
+   "color": "green",
+   "text": "done when"
+  }
+ ]
+}

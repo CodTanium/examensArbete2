@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="700" viewBox="0 0 1400 700">
+<defs>
+<radialGradient id="bg" cx="50%" cy="35%" r="80%"><stop offset="0" stop-color="#0d1f4a"/><stop offset="1" stop-color="#030817"/></radialGradient>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity=".035"/></pattern>
+<filter id="glow" filterUnits="userSpaceOnUse" x="0" y="0" width="1400" height="700"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<marker id="mf59e0b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f59e0b"/></marker>
+</defs>
+<style>text{font-family:'Segoe UI',Arial,sans-serif}.mono{font-family:Consolas,'Cascadia Mono',monospace}</style>
+<rect width="100%" height="100%" fill="url(#bg)"/><rect width="100%" height="100%" fill="url(#grid)"/>
+<text x="700" y="54" font-size="38" font-weight="800" fill="#f8fafc" text-anchor="middle" filter="url(#glow)">Development: who talks to whom</text>
+<text x="700" y="88" font-size="18" fill="#67e8f9" text-anchor="middle">The browser only knows :5173. Vite forwards /api to Express.</text>
+<path d="M280,330 L380,330" fill="none" stroke="#f59e0b" stroke-width="3" stroke-linejoin="round" marker-end="url(#mf59e0b)" filter="url(#glow)"/>
+<path d="M640,330 L740,330" fill="none" stroke="#f59e0b" stroke-width="3" stroke-linejoin="round" marker-end="url(#mf59e0b)" filter="url(#glow)"/>
+<path d="M1000,330 L1100,330" fill="none" stroke="#f59e0b" stroke-width="3" stroke-linejoin="round" marker-end="url(#mf59e0b)" filter="url(#glow)"/>
+<rect x="50" y="260" width="230" height="140" rx="14" fill="#94a3b8" fill-opacity=".16" stroke="#94a3b8" stroke-width="2" filter="url(#glow)"/>
+<text x="165" y="319.5" font-size="28" text-anchor="middle">🌐</text>
+<text x="165" y="341.8" font-size="17" font-weight="700" fill="#f8fafc" text-anchor="middle">Browser</text>
+<text x="165" y="364.1" font-size="13.5" fill="#cbd5e1" text-anchor="middle">fetch('/api/items')</text>
+<rect x="380" y="260" width="260" height="140" rx="14" fill="#22d3ee" fill-opacity=".16" stroke="#22d3ee" stroke-width="2" filter="url(#glow)"/>
+<text x="510" y="319.5" font-size="28" text-anchor="middle">⚡</text>
+<text x="510" y="341.8" font-size="17" font-weight="700" fill="#f8fafc" text-anchor="middle">Vite :5173</text>
+<text x="510" y="364.1" font-size="13.5" fill="#cbd5e1" text-anchor="middle">React app + proxy</text>
+<rect x="740" y="260" width="260" height="140" rx="14" fill="#3b82f6" fill-opacity=".16" stroke="#3b82f6" stroke-width="2" filter="url(#glow)"/>
+<text x="870" y="310.4" font-size="28" text-anchor="middle">🚦</text>
+<text x="870" y="332.7" font-size="17" font-weight="700" fill="#f8fafc" text-anchor="middle">Express :4000</text>
+<text x="870" y="355" font-size="13.5" fill="#cbd5e1" text-anchor="middle">npm run dev</text>
+<text x="870" y="373.2" font-size="13.5" fill="#cbd5e1" text-anchor="middle">(--watch)</text>
+<path d="M1100,256 v148 a125,16 0 0 0 250,0 v-148" fill="#22c55e" fill-opacity=".2" stroke="#22c55e" stroke-width="2" filter="url(#glow)"/>
+<ellipse cx="1225" cy="256" rx="125" ry="16" fill="#22c55e" fill-opacity=".45" stroke="#22c55e" stroke-width="2"/>
+<text x="1225" y="339.8" font-size="17" font-weight="700" fill="#f8fafc" text-anchor="middle">MongoDB</text>
+<text x="1225" y="362.1" font-size="13.5" fill="#cbd5e1" text-anchor="middle">Docker :27018</text>
+<rect x="380" y="480" width="620" height="100" rx="10" fill="#facc15" fill-opacity=".10" stroke="#facc15" stroke-width="2"/>
+<text x="690" y="520.7" font-size="28" text-anchor="middle">💡</text>
+<text x="690" y="541.2" font-size="15" font-weight="700" fill="#f8fafc" text-anchor="middle">no CORS in dev: the browser sees ONE origin</text>
+<text x="690" y="562.9" font-size="13.5" fill="#cbd5e1" text-anchor="middle">same relative /api URLs in production</text>
+<rect x="280.9" y="317" width="98.3" height="27" rx="9" fill="#071233" stroke="#f59e0b" stroke-width="1.5"/>
+<text x="330" y="335" font-size="13.5" font-weight="700" fill="#f8fafc" text-anchor="middle">/api/items</text>
+<circle cx="265.9" cy="330" r="13" fill="#f59e0b" stroke="#030817" stroke-width="2"/>
+<text x="265.9" y="335" font-size="14" font-weight="800" fill="#06102a" text-anchor="middle">1</text>
+<rect x="660.4" y="317" width="59.2" height="27" rx="9" fill="#071233" stroke="#f59e0b" stroke-width="1.5"/>
+<text x="690" y="335" font-size="13.5" font-weight="700" fill="#f8fafc" text-anchor="middle">proxy</text>
+<circle cx="645.4" cy="330" r="13" fill="#f59e0b" stroke="#030817" stroke-width="2"/>
+<text x="645.4" y="335" font-size="14" font-weight="800" fill="#06102a" text-anchor="middle">2</text>
+<circle cx="1050" cy="330" r="13" fill="#f59e0b" stroke="#030817" stroke-width="2"/>
+<text x="1050" y="335" font-size="14" font-weight="800" fill="#06102a" text-anchor="middle">3</text>
+<rect x="20" y="626" width="1360" height="44" rx="12" fill="#071233" stroke="#1e3a8a" stroke-width="1.5"/>
+<path d="M623.3,648 L653.3,648" stroke="#f59e0b" stroke-width="3" marker-end="url(#mf59e0b)"/>
+<text x="663.3" y="653" font-size="14" fill="#e2e8f0">request path</text>
+</svg>

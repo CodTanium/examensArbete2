@@ -1,0 +1,150 @@
+{
+ "title": "Where the input lives",
+ "subtitle": "One request taken apart. Params and query are STRINGS.",
+ "width": 1400,
+ "height": 720,
+ "nodes": [
+  {
+   "id": "url",
+   "x": 60,
+   "y": 170,
+   "w": 1280,
+   "h": 80,
+   "title": "PATCH  /api/items/6b1ac1f4…?notify=yes      + headers + JSON body",
+   "sub": "",
+   "color": "blue",
+   "shape": "pill",
+   "size": 18
+  },
+  {
+   "id": "p",
+   "x": 60,
+   "y": 330,
+   "w": 300,
+   "h": 120,
+   "title": "req.params.id",
+   "sub": "'6b1ac1f4…'\nfrom /api/items/:id",
+   "color": "orange",
+   "shape": "box"
+  },
+  {
+   "id": "q",
+   "x": 390,
+   "y": 330,
+   "w": 300,
+   "h": 120,
+   "title": "req.query.notify",
+   "sub": "'yes' (string!)\n?a=1&a=2 → array",
+   "color": "yellow",
+   "shape": "box"
+  },
+  {
+   "id": "h",
+   "x": 720,
+   "y": 330,
+   "w": 300,
+   "h": 120,
+   "title": "req.get('Authorization')",
+   "sub": "'Bearer eyJ…'",
+   "color": "purple",
+   "shape": "box"
+  },
+  {
+   "id": "b",
+   "x": 1050,
+   "y": 330,
+   "w": 290,
+   "h": 120,
+   "title": "req.body",
+   "sub": "{ price: 99 }\nneeds express.json()",
+   "color": "green",
+   "shape": "box"
+  }
+ ],
+ "arrows": [
+  {
+   "from": "url",
+   "to": "p",
+   "color": "orange",
+   "fromSide": "b",
+   "toSide": "t",
+   "fromOff": [
+    -490,
+    0
+   ]
+  },
+  {
+   "from": "url",
+   "to": "q",
+   "color": "yellow",
+   "fromSide": "b",
+   "toSide": "t",
+   "fromOff": [
+    -160,
+    0
+   ]
+  },
+  {
+   "from": "url",
+   "to": "h",
+   "color": "purple",
+   "fromSide": "b",
+   "toSide": "t",
+   "fromOff": [
+    170,
+    0
+   ]
+  },
+  {
+   "from": "url",
+   "to": "b",
+   "color": "green",
+   "fromSide": "b",
+   "toSide": "t",
+   "fromOff": [
+    495,
+    0
+   ]
+  }
+ ],
+ "texts": [
+  {
+   "x": 60,
+   "y": 540,
+   "text": "Trap: '2' + 1 = '21'. Convert with Number() / parseInt(x, 10) and check NaN.",
+   "size": 17,
+   "color": "yellow",
+   "anchor": "start"
+  },
+  {
+   "x": 60,
+   "y": 580,
+   "text": "Trap: never pass req.query or req.body straight into a database query.",
+   "size": 17,
+   "color": "white",
+   "anchor": "start"
+  }
+ ],
+ "legend": [
+  {
+   "shape": "box",
+   "color": "orange",
+   "text": "path"
+  },
+  {
+   "shape": "box",
+   "color": "yellow",
+   "text": "query"
+  },
+  {
+   "shape": "box",
+   "color": "purple",
+   "text": "header"
+  },
+  {
+   "shape": "box",
+   "color": "green",
+   "text": "body"
+  }
+ ]
+}

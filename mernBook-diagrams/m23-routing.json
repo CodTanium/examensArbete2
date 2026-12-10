@@ -1,0 +1,169 @@
+{
+ "title": "The route map",
+ "subtitle": "URL → Route → element. A guard is a parent route that renders Outlet, Navigate or 403.",
+ "width": 1400,
+ "height": 800,
+ "nodes": [
+  {
+   "id": "u",
+   "x": 60,
+   "y": 330,
+   "w": 220,
+   "h": 100,
+   "title": "URL",
+   "sub": "/admin",
+   "color": "gray",
+   "shape": "pill"
+  },
+  {
+   "id": "pub",
+   "x": 380,
+   "y": 170,
+   "w": 330,
+   "h": 140,
+   "title": "public",
+   "sub": "/  ItemsPage\n/login  /register",
+   "color": "cyan",
+   "shape": "box"
+  },
+  {
+   "id": "g1",
+   "x": 380,
+   "y": 350,
+   "w": 330,
+   "h": 120,
+   "title": "ProtectedRoute",
+   "sub": "logged in?",
+   "color": "orange",
+   "icon": "🪪"
+  },
+  {
+   "id": "g2",
+   "x": 380,
+   "y": 520,
+   "w": 330,
+   "h": 120,
+   "title": "ProtectedRoute role=admin",
+   "sub": "role === 'admin'?",
+   "color": "purple",
+   "icon": "👑",
+   "size": 15
+  },
+  {
+   "id": "pf",
+   "x": 860,
+   "y": 360,
+   "w": 240,
+   "h": 100,
+   "title": "/profile",
+   "sub": "ProfilePage",
+   "color": "green",
+   "shape": "box"
+  },
+  {
+   "id": "ad",
+   "x": 860,
+   "y": 530,
+   "w": 240,
+   "h": 100,
+   "title": "/admin",
+   "sub": "AdminPage",
+   "color": "green",
+   "shape": "box"
+  },
+  {
+   "id": "nv",
+   "x": 1150,
+   "y": 360,
+   "w": 210,
+   "h": 100,
+   "title": "Navigate /login",
+   "sub": "state.from",
+   "color": "yellow",
+   "shape": "note",
+   "icon": "↩️",
+   "size": 14
+  },
+  {
+   "id": "nf",
+   "x": 860,
+   "y": 170,
+   "w": 240,
+   "h": 100,
+   "title": "*",
+   "sub": "404 page",
+   "color": "red",
+   "shape": "box"
+  }
+ ],
+ "arrows": [
+  {
+   "from": "u",
+   "to": "g2",
+   "color": "gray"
+  },
+  {
+   "from": "g1",
+   "to": "pf",
+   "label": "Outlet",
+   "color": "green"
+  },
+  {
+   "from": "g2",
+   "to": "ad",
+   "label": "Outlet",
+   "color": "green"
+  },
+  {
+   "from": "g1",
+   "to": "nv",
+   "label": "no user",
+   "color": "yellow",
+   "dash": true,
+   "fromSide": "t",
+   "toSide": "t",
+   "via": [
+    [
+     545,
+     330
+    ],
+    [
+     1255,
+     330
+    ]
+   ]
+  },
+  {
+   "from": "u",
+   "to": "pub",
+   "color": "gray"
+  },
+  {
+   "from": "u",
+   "to": "g1",
+   "color": "gray"
+  }
+ ],
+ "texts": [
+  {
+   "x": 60,
+   "y": 720,
+   "text": "React Router v7: Routes (not Switch), element={<X/>}, useNavigate (not history.push).",
+   "size": 16,
+   "color": "yellow",
+   "anchor": "start"
+  }
+ ],
+ "legend": [
+  {
+   "shape": "arrow",
+   "color": "green",
+   "text": "allowed"
+  },
+  {
+   "shape": "note",
+   "color": "yellow",
+   "text": "redirect"
+  }
+ ]
+}

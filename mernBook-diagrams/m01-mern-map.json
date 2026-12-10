@@ -1,0 +1,169 @@
+{
+ "title": "The MERN map",
+ "subtitle": "React shows, Express decides, MongoDB remembers. Only the server talks to the database.",
+ "width": 1400,
+ "height": 760,
+ "zones": [
+  {
+   "id": "c",
+   "x": 40,
+   "y": 150,
+   "w": 380,
+   "h": 470,
+   "label": "CLIENT (browser)",
+   "sub": "never trusted",
+   "color": "cyan"
+  },
+  {
+   "id": "s",
+   "x": 510,
+   "y": 150,
+   "w": 420,
+   "h": 470,
+   "label": "SERVER (Node + Express)",
+   "sub": "checks everything",
+   "color": "blue"
+  },
+  {
+   "id": "d",
+   "x": 1020,
+   "y": 150,
+   "w": 340,
+   "h": 470,
+   "label": "DATABASE",
+   "sub": "only the server talks to it",
+   "color": "green"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "react",
+   "x": 70,
+   "y": 220,
+   "w": 320,
+   "h": 110,
+   "title": "React app",
+   "sub": "pages, forms, state\n(built by Vite)",
+   "color": "cyan",
+   "icon": "⚛️"
+  },
+  {
+   "id": "tok",
+   "x": 70,
+   "y": 400,
+   "w": 320,
+   "h": 100,
+   "title": "token in localStorage",
+   "sub": "sent with every request",
+   "color": "yellow",
+   "shape": "note",
+   "icon": "🎫"
+  },
+  {
+   "id": "exp",
+   "x": 540,
+   "y": 220,
+   "w": 360,
+   "h": 110,
+   "title": "Express routes + middleware",
+   "sub": "helmet → cors → json → auth → controller",
+   "color": "blue",
+   "icon": "🚦"
+  },
+  {
+   "id": "mgs",
+   "x": 540,
+   "y": 400,
+   "w": 360,
+   "h": 100,
+   "title": "Mongoose models",
+   "sub": "schema rules, queries",
+   "color": "purple",
+   "shape": "box"
+  },
+  {
+   "id": "db",
+   "x": 1060,
+   "y": 300,
+   "w": 260,
+   "h": 160,
+   "title": "MongoDB",
+   "sub": "users, items\n(Docker :27018)",
+   "color": "green",
+   "shape": "cyl"
+  }
+ ],
+ "arrows": [
+  {
+   "from": "react",
+   "to": "exp",
+   "label": "GET /api/items + Bearer token",
+   "n": 1,
+   "color": "orange",
+   "labelAt": 0.5
+  },
+  {
+   "from": "exp",
+   "to": "mgs",
+   "n": 2,
+   "color": "blue"
+  },
+  {
+   "from": "mgs",
+   "to": "db",
+   "label": "find()",
+   "n": 3,
+   "color": "purple"
+  },
+  {
+   "from": "exp",
+   "to": "react",
+   "label": "200 + JSON",
+   "n": 4,
+   "color": "green",
+   "fromSide": "l",
+   "toSide": "r",
+   "fromOff": [
+    0,
+    35
+   ],
+   "toOff": [
+    0,
+    35
+   ]
+  },
+  {
+   "from": "tok",
+   "to": "react",
+   "color": "yellow",
+   "dash": true
+  }
+ ],
+ "texts": [
+  {
+   "x": 60,
+   "y": 680,
+   "text": "M = MongoDB · E = Express · R = React · N = Node.js — one language, JSON in every layer.",
+   "size": 16,
+   "color": "yellow",
+   "anchor": "start"
+  }
+ ],
+ "legend": [
+  {
+   "shape": "arrow",
+   "color": "orange",
+   "text": "request"
+  },
+  {
+   "shape": "arrow",
+   "color": "green",
+   "text": "response"
+  },
+  {
+   "shape": "cyl",
+   "color": "green",
+   "text": "database"
+  }
+ ]
+}

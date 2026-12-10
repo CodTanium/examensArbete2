@@ -1,0 +1,168 @@
+{
+ "title": "Three gates before the work",
+ "subtitle": "Authentication first (who?), then authorization (may you?).",
+ "width": 1400,
+ "height": 740,
+ "nodes": [
+  {
+   "id": "rq",
+   "x": 40,
+   "y": 250,
+   "w": 170,
+   "h": 100,
+   "title": "DELETE /api/items/:id",
+   "sub": "",
+   "color": "gray",
+   "shape": "pill",
+   "size": 14
+  },
+  {
+   "id": "g1",
+   "x": 270,
+   "y": 220,
+   "w": 250,
+   "h": 160,
+   "title": "requireAuth",
+   "sub": "valid token?\nuser exists?",
+   "color": "orange",
+   "icon": "🪪"
+  },
+  {
+   "id": "g2",
+   "x": 590,
+   "y": 220,
+   "w": 250,
+   "h": 160,
+   "title": "requireRole",
+   "sub": "(admin routes)\nrole in list?",
+   "color": "purple",
+   "icon": "👑"
+  },
+  {
+   "id": "g3",
+   "x": 910,
+   "y": 220,
+   "w": 250,
+   "h": 160,
+   "title": "ownership",
+   "sub": "owner.equals(user._id)\nOR role admin?",
+   "color": "yellow",
+   "icon": "🔑"
+  },
+  {
+   "id": "w",
+   "x": 1210,
+   "y": 240,
+   "w": 160,
+   "h": 120,
+   "title": "work",
+   "sub": "deleteOne\n204",
+   "color": "green",
+   "shape": "box"
+  },
+  {
+   "id": "e1",
+   "x": 270,
+   "y": 470,
+   "w": 250,
+   "h": 90,
+   "title": "401 Please log in",
+   "sub": "",
+   "color": "red",
+   "shape": "note",
+   "icon": "⛔",
+   "size": 15
+  },
+  {
+   "id": "e2",
+   "x": 590,
+   "y": 470,
+   "w": 250,
+   "h": 90,
+   "title": "403 no permission",
+   "sub": "",
+   "color": "red",
+   "shape": "note",
+   "icon": "⛔",
+   "size": 15
+  },
+  {
+   "id": "e3",
+   "x": 910,
+   "y": 470,
+   "w": 250,
+   "h": 90,
+   "title": "403 not the owner",
+   "sub": "",
+   "color": "red",
+   "shape": "note",
+   "icon": "⛔",
+   "size": 15
+  }
+ ],
+ "arrows": [
+  {
+   "from": "rq",
+   "to": "g1",
+   "color": "gray"
+  },
+  {
+   "from": "g1",
+   "to": "g2",
+   "label": "pass",
+   "color": "green"
+  },
+  {
+   "from": "g2",
+   "to": "g3",
+   "label": "pass",
+   "color": "green"
+  },
+  {
+   "from": "g3",
+   "to": "w",
+   "label": "pass",
+   "color": "green"
+  },
+  {
+   "from": "g1",
+   "to": "e1",
+   "color": "red",
+   "dash": true
+  },
+  {
+   "from": "g2",
+   "to": "e2",
+   "color": "red",
+   "dash": true
+  },
+  {
+   "from": "g3",
+   "to": "e3",
+   "color": "red",
+   "dash": true
+  }
+ ],
+ "texts": [
+  {
+   "x": 40,
+   "y": 605,
+   "text": "401 = who are you?   403 = I know you. No.   The client may hide buttons; only these gates protect.",
+   "size": 16,
+   "color": "yellow",
+   "anchor": "start"
+  }
+ ],
+ "legend": [
+  {
+   "shape": "arrow",
+   "color": "green",
+   "text": "allowed"
+  },
+  {
+   "shape": "arrow",
+   "color": "red",
+   "text": "stopped"
+  }
+ ]
+}

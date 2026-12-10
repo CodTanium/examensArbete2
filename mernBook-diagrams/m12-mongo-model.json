@@ -1,0 +1,130 @@
+{
+ "title": "MongoDB and Mongoose",
+ "subtitle": "Database → collections → documents. Mongoose checks every write against the schema.",
+ "width": 1400,
+ "height": 780,
+ "zones": [
+  {
+   "id": "db",
+   "x": 620,
+   "y": 150,
+   "w": 740,
+   "h": 520,
+   "label": "database: mernlab",
+   "sub": "",
+   "color": "green"
+  },
+  {
+   "id": "app",
+   "x": 40,
+   "y": 150,
+   "w": 500,
+   "h": 520,
+   "label": "your app (Mongoose)",
+   "sub": "",
+   "color": "purple"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "sch",
+   "x": 70,
+   "y": 210,
+   "w": 440,
+   "h": 150,
+   "title": "Schema",
+   "sub": "name: String, required\ntype: enum armor|weapon|potion\nprice: Number, min 0",
+   "color": "purple",
+   "shape": "box",
+   "size": 14
+  },
+  {
+   "id": "mod",
+   "x": 70,
+   "y": 400,
+   "w": 440,
+   "h": 110,
+   "title": "Model 'Item'",
+   "sub": "Item.find(), Item.create()",
+   "color": "blue",
+   "shape": "box"
+  },
+  {
+   "id": "bad",
+   "x": 70,
+   "y": 550,
+   "w": 440,
+   "h": 90,
+   "title": "{ type: 'stick' } → ValidationError → 400",
+   "sub": "",
+   "color": "red",
+   "shape": "note",
+   "icon": "⚠️",
+   "size": 14
+  },
+  {
+   "id": "cu",
+   "x": 1010,
+   "y": 210,
+   "w": 320,
+   "h": 420,
+   "title": "collection: users",
+   "sub": "{ _id, name, email,\n  password (hash), role }",
+   "color": "cyan",
+   "shape": "box",
+   "size": 14
+  },
+  {
+   "id": "ci",
+   "x": 650,
+   "y": 210,
+   "w": 330,
+   "h": 420,
+   "title": "collection: items",
+   "sub": "{ _id, name, type,\n  price, power,\n  owner: ObjectId → users }",
+   "color": "orange",
+   "shape": "box",
+   "size": 14
+  }
+ ],
+ "arrows": [
+  {
+   "from": "sch",
+   "to": "mod",
+   "color": "purple"
+  },
+  {
+   "from": "mod",
+   "to": "ci",
+   "label": "valid → write",
+   "color": "green",
+   "toSide": "l"
+  },
+  {
+   "from": "ci",
+   "to": "cu",
+   "label": "owner ref",
+   "color": "yellow",
+   "dash": true,
+   "fromSide": "r",
+   "toSide": "l"
+  }
+ ],
+ "legend": [
+  {
+   "shape": "box",
+   "color": "purple",
+   "text": "schema/model"
+  },
+  {
+   "shape": "box",
+   "color": "orange",
+   "text": "collection"
+  },
+  {
+   "shape": "arrow",
+   "color": "yellow",
+   "text": "reference"
+  }
+ ]
+}

@@ -1,0 +1,130 @@
+{
+ "title": "A JSON Web Token, taken apart",
+ "subtitle": "header.payload.signature — readable by anyone, changeable by no one.",
+ "width": 1400,
+ "height": 760,
+ "nodes": [
+  {
+   "id": "tok",
+   "x": 60,
+   "y": 170,
+   "w": 1280,
+   "h": 70,
+   "title": "eyJhbGciOiJIUzI1NiJ9 . eyJyb2xlIjoidXNlciIsInN1YiI6IjZiMWEuLi4ifQ . 4Hk9…",
+   "sub": "",
+   "color": "gray",
+   "shape": "pill",
+   "size": 17
+  },
+  {
+   "id": "h",
+   "x": 60,
+   "y": 310,
+   "w": 380,
+   "h": 170,
+   "title": "HEADER",
+   "sub": "{ \"alg\": \"HS256\",\n  \"typ\": \"JWT\" }",
+   "color": "red",
+   "shape": "box",
+   "size": 15
+  },
+  {
+   "id": "p",
+   "x": 510,
+   "y": 310,
+   "w": 380,
+   "h": 170,
+   "title": "PAYLOAD (claims)",
+   "sub": "{ \"role\": \"user\",\n  \"sub\": \"6b1a…\",\n  \"iat\": …, \"exp\": … }",
+   "color": "purple",
+   "shape": "box",
+   "size": 15
+  },
+  {
+   "id": "s",
+   "x": 960,
+   "y": 310,
+   "w": 380,
+   "h": 170,
+   "title": "SIGNATURE",
+   "sub": "HMAC-SHA256(\n header.payload,\n JWT_SECRET)",
+   "color": "cyan",
+   "shape": "box",
+   "size": 15
+  },
+  {
+   "id": "n1",
+   "x": 60,
+   "y": 540,
+   "w": 830,
+   "h": 100,
+   "title": "only base64url-ENCODED: anyone can read it → never put secrets or passwords here",
+   "sub": "",
+   "color": "yellow",
+   "shape": "note",
+   "icon": "👀",
+   "size": 15
+  },
+  {
+   "id": "n2",
+   "x": 960,
+   "y": 540,
+   "w": 380,
+   "h": 100,
+   "title": "change 1 letter → signature fails → 401",
+   "sub": "",
+   "color": "green",
+   "shape": "note",
+   "icon": "🔏",
+   "size": 15
+  }
+ ],
+ "arrows": [
+  {
+   "from": "tok",
+   "to": "h",
+   "color": "red",
+   "fromSide": "b",
+   "toSide": "t",
+   "fromOff": [
+    -450,
+    0
+   ]
+  },
+  {
+   "from": "tok",
+   "to": "p",
+   "color": "purple",
+   "fromSide": "b",
+   "toSide": "t"
+  },
+  {
+   "from": "tok",
+   "to": "s",
+   "color": "cyan",
+   "fromSide": "b",
+   "toSide": "t",
+   "fromOff": [
+    450,
+    0
+   ]
+  }
+ ],
+ "legend": [
+  {
+   "shape": "box",
+   "color": "red",
+   "text": "header"
+  },
+  {
+   "shape": "box",
+   "color": "purple",
+   "text": "payload"
+  },
+  {
+   "shape": "box",
+   "color": "cyan",
+   "text": "signature"
+  }
+ ]
+}

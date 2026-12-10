@@ -1,0 +1,133 @@
+{
+ "title": "One module, many importers",
+ "subtitle": "A module runs ONCE. Every import gets the same exports. What is not exported stays private.",
+ "width": 1400,
+ "height": 720,
+ "zones": [
+  {
+   "id": "m",
+   "x": 480,
+   "y": 160,
+   "w": 440,
+   "h": 420,
+   "label": "inventory.js",
+   "sub": "runs once, then cached",
+   "color": "purple"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "priv",
+   "x": 520,
+   "y": 230,
+   "w": 360,
+   "h": 100,
+   "title": "const items = []",
+   "sub": "private: not exported",
+   "color": "gray",
+   "shape": "ghost"
+  },
+  {
+   "id": "exp",
+   "x": 520,
+   "y": 400,
+   "w": 360,
+   "h": 130,
+   "title": "export addItem, total\nexport default {…}",
+   "sub": "the public door",
+   "color": "green",
+   "shape": "box"
+  },
+  {
+   "id": "a",
+   "x": 60,
+   "y": 220,
+   "w": 330,
+   "h": 110,
+   "title": "ch02-modules.js",
+   "sub": "import { addItem, total }",
+   "color": "cyan"
+  },
+  {
+   "id": "b",
+   "x": 60,
+   "y": 420,
+   "w": 330,
+   "h": 110,
+   "title": "another file",
+   "sub": "import inv from './inventory.js'",
+   "color": "cyan"
+  },
+  {
+   "id": "cache",
+   "x": 1010,
+   "y": 300,
+   "w": 340,
+   "h": 140,
+   "title": "module cache",
+   "sub": "'…/inventory.js' → exports\nsecond import = same object",
+   "color": "yellow",
+   "shape": "cyl"
+  }
+ ],
+ "arrows": [
+  {
+   "from": "a",
+   "to": "exp",
+   "label": "first import → runs the file",
+   "n": 1,
+   "color": "orange",
+   "toSide": "l",
+   "toOff": [
+    0,
+    -30
+   ]
+  },
+  {
+   "from": "exp",
+   "to": "cache",
+   "label": "stored",
+   "n": 2,
+   "color": "yellow"
+  },
+  {
+   "from": "b",
+   "to": "exp",
+   "label": "later import → from cache",
+   "n": 3,
+   "color": "green",
+   "toSide": "l",
+   "toOff": [
+    0,
+    30
+   ]
+  }
+ ],
+ "texts": [
+  {
+   "x": 60,
+   "y": 612,
+   "text": "Fixed: ESM needs the extension — import './inventory.js', not './inventory'.",
+   "size": 16,
+   "color": "yellow",
+   "anchor": "start"
+  }
+ ],
+ "legend": [
+  {
+   "shape": "ghost",
+   "color": "gray",
+   "text": "private"
+  },
+  {
+   "shape": "box",
+   "color": "green",
+   "text": "exported"
+  },
+  {
+   "shape": "cyl",
+   "color": "yellow",
+   "text": "cache"
+  }
+ ]
+}

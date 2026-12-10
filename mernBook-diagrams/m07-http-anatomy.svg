@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="720" viewBox="0 0 1400 720">
+<defs>
+<radialGradient id="bg" cx="50%" cy="35%" r="80%"><stop offset="0" stop-color="#0d1f4a"/><stop offset="1" stop-color="#030817"/></radialGradient>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity=".035"/></pattern>
+<filter id="glow" filterUnits="userSpaceOnUse" x="0" y="0" width="1400" height="720"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<marker id="m94a3b8" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"/></marker>
+</defs>
+<style>text{font-family:'Segoe UI',Arial,sans-serif}.mono{font-family:Consolas,'Cascadia Mono',monospace}</style>
+<rect width="100%" height="100%" fill="url(#bg)"/><rect width="100%" height="100%" fill="url(#grid)"/>
+<text x="700" y="54" font-size="38" font-weight="800" fill="#f8fafc" text-anchor="middle" filter="url(#glow)">Anatomy of HTTP</text>
+<text x="700" y="88" font-size="18" fill="#67e8f9" text-anchor="middle">Start line → headers → blank line → body. Same shape both ways.</text>
+<rect x="40" y="150" width="640" height="470" rx="18" fill="#f59e0b" fill-opacity=".06" stroke="#f59e0b" stroke-width="2.5" filter="url(#glow)"/>
+<rect x="56" y="135" width="243.5" height="30" rx="9" fill="#f59e0b"/>
+<text x="69" y="156" font-size="15" font-weight="800" fill="#06102a">REQUEST (client → server)</text>
+<text x="60" y="186" font-size="13.5" fill="#cbd5e1" font-style="italic"></text>
+<rect x="720" y="150" width="640" height="470" rx="18" fill="#22c55e" fill-opacity=".06" stroke="#22c55e" stroke-width="2.5" filter="url(#glow)"/>
+<rect x="736" y="135" width="252.2" height="30" rx="9" fill="#22c55e"/>
+<text x="749" y="156" font-size="15" font-weight="800" fill="#06102a">RESPONSE (server → client)</text>
+<text x="740" y="186" font-size="13.5" fill="#cbd5e1" font-style="italic"></text>
+<path d="M650,245 L750,245" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" stroke-dasharray="8 6" marker-end="url(#m94a3b8)" filter="url(#glow)"/>
+<rect x="70" y="210" width="580" height="70" rx="10" fill="#0b1736" stroke="#f59e0b" stroke-width="1.5"/>
+<text x="360" y="238.5" font-size="16" font-weight="700" fill="#f8fafc" text-anchor="middle">POST /api/items HTTP/1.1</text>
+<text x="360" y="260.5" font-size="13.5" fill="#cbd5e1" text-anchor="middle">method · path · version</text>
+<rect x="70" y="300" width="580" height="110" rx="10" fill="#0b1736" stroke="#facc15" stroke-width="1.5"/>
+<text x="360" y="339.4" font-size="14" font-weight="700" fill="#f8fafc" text-anchor="middle">Content-Type: application/json</text>
+<text x="360" y="356.5" font-size="14" font-weight="700" fill="#f8fafc" text-anchor="middle">Authorization: Bearer eyJ…</text>
+<text x="360" y="377.8" font-size="13.5" fill="#cbd5e1" text-anchor="middle">headers</text>
+<rect x="70" y="430" width="580" height="140" rx="10" fill="#0b1736" stroke="#22d3ee" stroke-width="1.5"/>
+<text x="360" y="493.2" font-size="15" font-weight="700" fill="#f8fafc" text-anchor="middle">{&quot;name&quot;:&quot;Mana Potion&quot;,&quot;price&quot;:20}</text>
+<text x="360" y="514.9" font-size="13.5" fill="#cbd5e1" text-anchor="middle">body (after a blank line)</text>
+<rect x="750" y="210" width="580" height="70" rx="10" fill="#0b1736" stroke="#22c55e" stroke-width="1.5"/>
+<text x="1040" y="238.5" font-size="16" font-weight="700" fill="#f8fafc" text-anchor="middle">HTTP/1.1 201 Created</text>
+<text x="1040" y="260.5" font-size="13.5" fill="#cbd5e1" text-anchor="middle">version · status</text>
+<rect x="750" y="300" width="580" height="110" rx="10" fill="#0b1736" stroke="#facc15" stroke-width="1.5"/>
+<text x="1040" y="339.4" font-size="14" font-weight="700" fill="#f8fafc" text-anchor="middle">Content-Type: application/json</text>
+<text x="1040" y="356.5" font-size="14" font-weight="700" fill="#f8fafc" text-anchor="middle">Location: /api/items/6b1a…</text>
+<text x="1040" y="377.8" font-size="13.5" fill="#cbd5e1" text-anchor="middle">headers</text>
+<rect x="750" y="430" width="580" height="140" rx="10" fill="#0b1736" stroke="#22d3ee" stroke-width="1.5"/>
+<text x="1040" y="493.2" font-size="15" font-weight="700" fill="#f8fafc" text-anchor="middle">{&quot;item&quot;:{&quot;name&quot;:&quot;Mana Potion&quot;,…}}</text>
+<text x="1040" y="514.9" font-size="13.5" fill="#cbd5e1" text-anchor="middle">body</text>
+<text x="60" y="670" font-size="16" fill="#facc15" text-anchor="start">2xx = OK · 4xx = the client's fault (400, 401, 403, 404, 409, 429) · 5xx = the server's fault</text>
+<rect x="20" y="646" width="1360" height="44" rx="12" fill="#071233" stroke="#1e3a8a" stroke-width="1.5"/>
+<rect x="524.6" y="658" width="30" height="20" rx="5" fill="#f59e0b" fill-opacity=".3" stroke="#f59e0b" stroke-width="2"/>
+<text x="564.6" y="673" font-size="14" fill="#e2e8f0">start line</text>
+<rect x="663.4" y="658" width="30" height="20" rx="5" fill="#facc15" fill-opacity=".3" stroke="#facc15" stroke-width="2"/>
+<text x="703.4" y="673" font-size="14" fill="#e2e8f0">headers</text>
+<rect x="780.3" y="658" width="30" height="20" rx="5" fill="#22d3ee" fill-opacity=".3" stroke="#22d3ee" stroke-width="2"/>
+<text x="820.3" y="673" font-size="14" fill="#e2e8f0">body</text>
+</svg>

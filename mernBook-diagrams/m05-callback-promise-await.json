@@ -1,0 +1,112 @@
+{
+ "title": "One job, three ways",
+ "subtitle": "Read a file, then read another, then answer. Same work, different shape.",
+ "width": 1400,
+ "height": 760,
+ "zones": [
+  {
+   "id": "cb",
+   "x": 40,
+   "y": 150,
+   "w": 420,
+   "h": 400,
+   "label": "CALLBACK",
+   "sub": "error-first (err, data)",
+   "color": "red"
+  },
+  {
+   "id": "pr",
+   "x": 490,
+   "y": 150,
+   "w": 420,
+   "h": 400,
+   "label": "PROMISE",
+   "sub": ".then().catch()",
+   "color": "orange"
+  },
+  {
+   "id": "aw",
+   "x": 940,
+   "y": 150,
+   "w": 420,
+   "h": 400,
+   "label": "ASYNC / AWAIT",
+   "sub": "try / catch",
+   "color": "green"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "c1",
+   "x": 70,
+   "y": 220,
+   "w": 360,
+   "h": 300,
+   "title": "code",
+   "sub": "readFile(a, (err, x) => {\n  if (err) return …\n  readFile(b, (err, y) => {\n    if (err) return …\n    send(x + y)\n  })\n})",
+   "color": "red",
+   "shape": "terminal",
+   "size": 14
+  },
+  {
+   "id": "p1",
+   "x": 520,
+   "y": 220,
+   "w": 360,
+   "h": 300,
+   "title": "code",
+   "sub": "readFile(a)\n  .then(x => readFile(b)\n    .then(y => x + y))\n  .then(send)\n  .catch(handle)",
+   "color": "orange",
+   "shape": "terminal",
+   "size": 14
+  },
+  {
+   "id": "a1",
+   "x": 970,
+   "y": 220,
+   "w": 360,
+   "h": 300,
+   "title": "code",
+   "sub": "try {\n  const x = await readFile(a)\n  const y = await readFile(b)\n  send(x + y)\n} catch (err) {\n  handle(err)\n}",
+   "color": "green",
+   "shape": "terminal",
+   "size": 14
+  }
+ ],
+ "arrows": [
+  {
+   "from": "c1",
+   "to": "p1",
+   "label": "promisify",
+   "color": "gray"
+  },
+  {
+   "from": "p1",
+   "to": "a1",
+   "label": "await",
+   "color": "gray"
+  }
+ ],
+ "texts": [
+  {
+   "x": 60,
+   "y": 600,
+   "text": "Callback hell grows to the right. await reads top-down. Independent jobs → Promise.all.",
+   "size": 16,
+   "color": "yellow",
+   "anchor": "start"
+  }
+ ],
+ "legend": [
+  {
+   "shape": "zone",
+   "color": "red",
+   "text": "old"
+  },
+  {
+   "shape": "zone",
+   "color": "green",
+   "text": "write new code like this"
+  }
+ ]
+}

@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="760" viewBox="0 0 1400 760">
+<defs>
+<radialGradient id="bg" cx="50%" cy="35%" r="80%"><stop offset="0" stop-color="#0d1f4a"/><stop offset="1" stop-color="#030817"/></radialGradient>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity=".035"/></pattern>
+<filter id="glow" filterUnits="userSpaceOnUse" x="0" y="0" width="1400" height="760"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<marker id="m94a3b8" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"/></marker>
+<marker id="m3b82f6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3b82f6"/></marker>
+<marker id="mf59e0b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f59e0b"/></marker>
+<marker id="mef4444" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ef4444"/></marker>
+</defs>
+<style>text{font-family:'Segoe UI',Arial,sans-serif}.mono{font-family:Consolas,'Cascadia Mono',monospace}</style>
+<rect width="100%" height="100%" fill="url(#bg)"/><rect width="100%" height="100%" fill="url(#grid)"/>
+<text x="700" y="54" font-size="38" font-weight="800" fill="#f8fafc" text-anchor="middle" filter="url(#glow)">Middleware: the assembly line</text>
+<text x="700" y="88" font-size="18" fill="#67e8f9" text-anchor="middle">Each station answers or calls next(). next(err) or throw jumps to the error handler.</text>
+<path d="M180,245 L220,245" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" marker-end="url(#m94a3b8)" filter="url(#glow)"/>
+<path d="M390,245 L410,245" fill="none" stroke="#3b82f6" stroke-width="3" stroke-linejoin="round" marker-end="url(#m3b82f6)" filter="url(#glow)"/>
+<path d="M580,245 L600,245" fill="none" stroke="#3b82f6" stroke-width="3" stroke-linejoin="round" marker-end="url(#m3b82f6)" filter="url(#glow)"/>
+<path d="M770,245 L790,245" fill="none" stroke="#3b82f6" stroke-width="3" stroke-linejoin="round" marker-end="url(#m3b82f6)" filter="url(#glow)"/>
+<path d="M960,245 L980,245" fill="none" stroke="#f59e0b" stroke-width="3" stroke-linejoin="round" marker-end="url(#mf59e0b)" filter="url(#glow)"/>
+<path d="M1150,245 L1170,245" fill="none" stroke="#f59e0b" stroke-width="3" stroke-linejoin="round" marker-end="url(#mf59e0b)" filter="url(#glow)"/>
+<path d="M875,300 L870,480" fill="none" stroke="#ef4444" stroke-width="3" stroke-linejoin="round" stroke-dasharray="8 6" marker-end="url(#mef4444)" filter="url(#glow)"/>
+<path d="M1065,300 L970,480" fill="none" stroke="#ef4444" stroke-width="3" stroke-linejoin="round" stroke-dasharray="8 6" marker-end="url(#mef4444)" filter="url(#glow)"/>
+<path d="M1265,300 L1020,540" fill="none" stroke="#ef4444" stroke-width="3" stroke-linejoin="round" stroke-dasharray="8 6" marker-end="url(#mef4444)" filter="url(#glow)"/>
+<rect x="40" y="200" width="140" height="90" rx="45" fill="#94a3b8" fill-opacity=".22" stroke="#94a3b8" stroke-width="2" filter="url(#glow)"/>
+<text x="110" y="249.9" font-size="17" font-weight="700" fill="#f8fafc" text-anchor="middle">request</text>
+<rect x="220" y="190" width="170" height="110" rx="10" fill="#0b1736" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="305" y="238.8" font-size="17" font-weight="700" fill="#f8fafc" text-anchor="middle">helmet</text>
+<text x="305" y="261.1" font-size="13.5" fill="#cbd5e1" text-anchor="middle">headers</text>
+<rect x="410" y="190" width="170" height="110" rx="10" fill="#0b1736" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="495" y="238.8" font-size="17" font-weight="700" fill="#f8fafc" text-anchor="middle">cors</text>
+<text x="495" y="261.1" font-size="13.5" fill="#cbd5e1" text-anchor="middle">origin check</text>
+<rect x="600" y="190" width="170" height="110" rx="10" fill="#0b1736" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="685" y="238.8" font-size="17" font-weight="700" fill="#f8fafc" text-anchor="middle">json</text>
+<text x="685" y="261.1" font-size="13.5" fill="#cbd5e1" text-anchor="middle">req.body</text>
+<rect x="790" y="190" width="170" height="110" rx="10" fill="#0b1736" stroke="#f59e0b" stroke-width="1.5"/>
+<text x="875" y="238.8" font-size="17" font-weight="700" fill="#f8fafc" text-anchor="middle">requireAuth</text>
+<text x="875" y="261.1" font-size="13.5" fill="#cbd5e1" text-anchor="middle">401?</text>
+<rect x="980" y="190" width="170" height="110" rx="10" fill="#0b1736" stroke="#f59e0b" stroke-width="1.5"/>
+<text x="1065" y="238.8" font-size="17" font-weight="700" fill="#f8fafc" text-anchor="middle">requireRole</text>
+<text x="1065" y="261.1" font-size="13.5" fill="#cbd5e1" text-anchor="middle">403?</text>
+<rect x="1170" y="190" width="190" height="110" rx="10" fill="#0b1736" stroke="#22c55e" stroke-width="1.5"/>
+<text x="1265" y="238.8" font-size="17" font-weight="700" fill="#f8fafc" text-anchor="middle">controller</text>
+<text x="1265" y="261.1" font-size="13.5" fill="#cbd5e1" text-anchor="middle">res.json(…)</text>
+<rect x="600" y="480" width="420" height="120" rx="10" fill="#0b1736" stroke="#ef4444" stroke-width="1.5"/>
+<text x="810" y="529.5" font-size="28" text-anchor="middle">🧯</text>
+<text x="810" y="551.8" font-size="17" font-weight="700" fill="#f8fafc" text-anchor="middle">errorHandler(err, req, res, next)</text>
+<text x="810" y="574.1" font-size="13.5" fill="#cbd5e1" text-anchor="middle">the LAST app.use · maps err → status + JSON</text>
+<rect x="366.5" y="232" width="67" height="27" rx="9" fill="#071233" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="400" y="250" font-size="13.5" font-weight="700" fill="#f8fafc" text-anchor="middle">next()</text>
+<rect x="556.5" y="232" width="67" height="27" rx="9" fill="#071233" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="590" y="250" font-size="13.5" font-weight="700" fill="#f8fafc" text-anchor="middle">next()</text>
+<rect x="746.5" y="232" width="67" height="27" rx="9" fill="#071233" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="780" y="250" font-size="13.5" font-weight="700" fill="#f8fafc" text-anchor="middle">next()</text>
+<rect x="936.5" y="232" width="67" height="27" rx="9" fill="#071233" stroke="#f59e0b" stroke-width="1.5"/>
+<text x="970" y="250" font-size="13.5" font-weight="700" fill="#f8fafc" text-anchor="middle">next()</text>
+<rect x="1126.5" y="232" width="67" height="27" rx="9" fill="#071233" stroke="#f59e0b" stroke-width="1.5"/>
+<text x="1160" y="250" font-size="13.5" font-weight="700" fill="#f8fafc" text-anchor="middle">next()</text>
+<rect x="827.3" y="377" width="90.5" height="27" rx="9" fill="#071233" stroke="#ef4444" stroke-width="1.5"/>
+<text x="872.5" y="395" font-size="13.5" font-weight="700" fill="#f8fafc" text-anchor="middle">throw 401</text>
+<rect x="991.3" y="341" width="90.5" height="27" rx="9" fill="#071233" stroke="#ef4444" stroke-width="1.5"/>
+<text x="1036.5" y="359" font-size="13.5" font-weight="700" fill="#f8fafc" text-anchor="middle">throw 403</text>
+<rect x="1089.4" y="407" width="106.1" height="27" rx="9" fill="#071233" stroke="#ef4444" stroke-width="1.5"/>
+<text x="1142.5" y="425" font-size="13.5" font-weight="700" fill="#f8fafc" text-anchor="middle">async throw</text>
+<text x="60" y="680" font-size="16" fill="#facc15" text-anchor="start">Order of app.use lines = order of the stations. Forget next() and the request hangs.</text>
+<rect x="20" y="686" width="1360" height="44" rx="12" fill="#071233" stroke="#1e3a8a" stroke-width="1.5"/>
+<rect x="499.1" y="698" width="30" height="20" rx="5" fill="#3b82f6" fill-opacity=".3" stroke="#3b82f6" stroke-width="2"/>
+<text x="539.1" y="713" font-size="14" fill="#e2e8f0">global</text>
+<rect x="608.8" y="698" width="30" height="20" rx="5" fill="#f59e0b" fill-opacity=".3" stroke="#f59e0b" stroke-width="2"/>
+<text x="648.8" y="713" font-size="14" fill="#e2e8f0">route guards</text>
+<path d="M762.1,708 L792.1,708" stroke="#ef4444" stroke-width="3" marker-end="url(#mef4444)"/>
+<text x="802.1" y="713" font-size="14" fill="#e2e8f0">error path</text>
+</svg>

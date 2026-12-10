@@ -1,0 +1,211 @@
+{
+ "title": "One sign-in, ten steps, four layers",
+ "subtitle": "Find the broken step: Network tab (3–8), server log (5–8), React DevTools (9–10).",
+ "width": 1400,
+ "height": 840,
+ "nodes": [
+  {
+   "id": "s1",
+   "x": 50,
+   "y": 180,
+   "w": 250,
+   "h": 80,
+   "title": "1 AuthForm submit",
+   "sub": "",
+   "color": "cyan",
+   "shape": "box",
+   "size": 14
+  },
+  {
+   "id": "s2",
+   "x": 50,
+   "y": 290,
+   "w": 250,
+   "h": 80,
+   "title": "2 AuthContext.login",
+   "sub": "",
+   "color": "cyan",
+   "shape": "box",
+   "size": 14
+  },
+  {
+   "id": "s3",
+   "x": 50,
+   "y": 400,
+   "w": 250,
+   "h": 80,
+   "title": "3 api() → fetch",
+   "sub": "",
+   "color": "cyan",
+   "shape": "box",
+   "size": 14
+  },
+  {
+   "id": "s4",
+   "x": 390,
+   "y": 400,
+   "w": 250,
+   "h": 80,
+   "title": "4 Vite proxy",
+   "sub": "",
+   "color": "gray",
+   "shape": "box",
+   "size": 14
+  },
+  {
+   "id": "s5",
+   "x": 730,
+   "y": 180,
+   "w": 280,
+   "h": 80,
+   "title": "5 helmet → cors → json",
+   "sub": "",
+   "color": "blue",
+   "shape": "box",
+   "size": 14
+  },
+  {
+   "id": "s6",
+   "x": 730,
+   "y": 290,
+   "w": 280,
+   "h": 80,
+   "title": "6 rateLimit → validate",
+   "sub": "",
+   "color": "blue",
+   "shape": "box",
+   "size": 14
+  },
+  {
+   "id": "s7",
+   "x": 1090,
+   "y": 290,
+   "w": 270,
+   "h": 110,
+   "title": "7 findOne + compare",
+   "sub": "MongoDB",
+   "color": "green",
+   "shape": "cyl",
+   "size": 14
+  },
+  {
+   "id": "s8",
+   "x": 730,
+   "y": 400,
+   "w": 280,
+   "h": 80,
+   "title": "8 jwt.sign → 200",
+   "sub": "",
+   "color": "purple",
+   "shape": "box",
+   "size": 14
+  },
+  {
+   "id": "s9",
+   "x": 50,
+   "y": 560,
+   "w": 250,
+   "h": 80,
+   "title": "9 save token, setUser",
+   "sub": "",
+   "color": "yellow",
+   "shape": "box",
+   "size": 14
+  },
+  {
+   "id": "s10",
+   "x": 390,
+   "y": 560,
+   "w": 330,
+   "h": 80,
+   "title": "10 navigate + NavBar re-render",
+   "sub": "",
+   "color": "yellow",
+   "shape": "box",
+   "size": 14
+  }
+ ],
+ "arrows": [
+  {
+   "from": "s1",
+   "to": "s2"
+  },
+  {
+   "from": "s2",
+   "to": "s3"
+  },
+  {
+   "from": "s3",
+   "to": "s4",
+   "color": "orange"
+  },
+  {
+   "from": "s4",
+   "to": "s5",
+   "color": "orange",
+   "toSide": "l"
+  },
+  {
+   "from": "s5",
+   "to": "s6"
+  },
+  {
+   "from": "s6",
+   "to": "s7",
+   "color": "green"
+  },
+  {
+   "from": "s7",
+   "to": "s8",
+   "color": "green",
+   "fromSide": "b",
+   "toSide": "r"
+  },
+  {
+   "from": "s8",
+   "to": "s9",
+   "label": "{ user, token }",
+   "color": "green",
+   "fromSide": "b",
+   "toSide": "t",
+   "via": [
+    [
+     870,
+     520
+    ],
+    [
+     175,
+     520
+    ]
+   ],
+   "labelAt": 0.4
+  },
+  {
+   "from": "s9",
+   "to": "s10",
+   "color": "yellow"
+  }
+ ],
+ "legend": [
+  {
+   "shape": "box",
+   "color": "cyan",
+   "text": "React"
+  },
+  {
+   "shape": "box",
+   "color": "blue",
+   "text": "Express"
+  },
+  {
+   "shape": "cyl",
+   "color": "green",
+   "text": "MongoDB"
+  },
+  {
+   "shape": "box",
+   "color": "yellow",
+   "text": "back in React"
+  }
+ ]
+}

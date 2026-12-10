@@ -1,0 +1,139 @@
+{
+ "title": "How the API tests run",
+ "subtitle": "No port, no browser: supertest calls the app in memory against a throwaway database.",
+ "width": 1400,
+ "height": 700,
+ "nodes": [
+  {
+   "id": "cmd",
+   "x": 60,
+   "y": 190,
+   "w": 330,
+   "h": 130,
+   "title": "code",
+   "sub": "npm test\n= node --env-file=.env.test\n  --test",
+   "color": "gray",
+   "shape": "terminal",
+   "size": 14
+  },
+  {
+   "id": "t",
+   "x": 60,
+   "y": 380,
+   "w": 300,
+   "h": 150,
+   "title": "api.test.js",
+   "sub": "before: drop mernlab_test\n17 tests in order",
+   "color": "yellow",
+   "shape": "box",
+   "icon": "🧪"
+  },
+  {
+   "id": "st",
+   "x": 480,
+   "y": 380,
+   "w": 260,
+   "h": 150,
+   "title": "supertest",
+   "sub": "request(app)\n.post(url).send(body)",
+   "color": "purple",
+   "shape": "box"
+  },
+  {
+   "id": "app",
+   "x": 860,
+   "y": 380,
+   "w": 240,
+   "h": 150,
+   "title": "createApp()",
+   "sub": "the REAL app\nno listen()",
+   "color": "blue",
+   "shape": "box"
+  },
+  {
+   "id": "db",
+   "x": 1170,
+   "y": 360,
+   "w": 190,
+   "h": 190,
+   "title": "mernlab_test",
+   "sub": "wiped each run",
+   "color": "green",
+   "shape": "cyl"
+  },
+  {
+   "id": "as",
+   "x": 480,
+   "y": 200,
+   "w": 620,
+   "h": 110,
+   "title": "assert.equal(res.status, 403)",
+   "sub": "status + body checked",
+   "color": "green",
+   "shape": "note",
+   "icon": "✔️",
+   "size": 15
+  }
+ ],
+ "arrows": [
+  {
+   "from": "cmd",
+   "to": "t",
+   "color": "gray"
+  },
+  {
+   "from": "t",
+   "to": "st",
+   "n": 1,
+   "color": "orange"
+  },
+  {
+   "from": "st",
+   "to": "app",
+   "label": "in memory",
+   "n": 2,
+   "color": "orange"
+  },
+  {
+   "from": "app",
+   "to": "db",
+   "n": 3,
+   "color": "green"
+  },
+  {
+   "from": "st",
+   "to": "as",
+   "label": "res",
+   "n": 4,
+   "color": "green",
+   "fromSide": "t",
+   "toSide": "b",
+   "toOff": [
+    -180,
+    0
+   ]
+  }
+ ],
+ "texts": [
+  {
+   "x": 60,
+   "y": 600,
+   "text": "Safety line: assert.match(MONGO_URL, /_test$/) — the tests refuse to wipe your dev data.",
+   "size": 16,
+   "color": "yellow",
+   "anchor": "start"
+  }
+ ],
+ "legend": [
+  {
+   "shape": "arrow",
+   "color": "orange",
+   "text": "request"
+  },
+  {
+   "shape": "cyl",
+   "color": "green",
+   "text": "test database"
+  }
+ ]
+}

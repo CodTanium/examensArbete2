@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="780" viewBox="0 0 1400 780">
+<defs>
+<radialGradient id="bg" cx="50%" cy="35%" r="80%"><stop offset="0" stop-color="#0d1f4a"/><stop offset="1" stop-color="#030817"/></radialGradient>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity=".035"/></pattern>
+<filter id="glow" filterUnits="userSpaceOnUse" x="0" y="0" width="1400" height="780"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<marker id="ma855f7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a855f7"/></marker>
+<marker id="m22c55e" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#22c55e"/></marker>
+<marker id="mfacc15" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#facc15"/></marker>
+</defs>
+<style>text{font-family:'Segoe UI',Arial,sans-serif}.mono{font-family:Consolas,'Cascadia Mono',monospace}</style>
+<rect width="100%" height="100%" fill="url(#bg)"/><rect width="100%" height="100%" fill="url(#grid)"/>
+<text x="700" y="54" font-size="38" font-weight="800" fill="#f8fafc" text-anchor="middle" filter="url(#glow)">MongoDB and Mongoose</text>
+<text x="700" y="88" font-size="18" fill="#67e8f9" text-anchor="middle">Database → collections → documents. Mongoose checks every write against the schema.</text>
+<rect x="620" y="150" width="740" height="520" rx="18" fill="#22c55e" fill-opacity=".06" stroke="#22c55e" stroke-width="2.5" filter="url(#glow)"/>
+<rect x="636" y="135" width="173.9" height="30" rx="9" fill="#22c55e"/>
+<text x="649" y="156" font-size="15" font-weight="800" fill="#06102a">database: mernlab</text>
+<text x="640" y="186" font-size="13.5" fill="#cbd5e1" font-style="italic"></text>
+<rect x="40" y="150" width="500" height="520" rx="18" fill="#a855f7" fill-opacity=".06" stroke="#a855f7" stroke-width="2.5" filter="url(#glow)"/>
+<rect x="56" y="135" width="191.3" height="30" rx="9" fill="#a855f7"/>
+<text x="69" y="156" font-size="15" font-weight="800" fill="#06102a">your app (Mongoose)</text>
+<text x="60" y="186" font-size="13.5" fill="#cbd5e1" font-style="italic"></text>
+<path d="M290,360 L290,400" fill="none" stroke="#a855f7" stroke-width="3" stroke-linejoin="round" marker-end="url(#ma855f7)" filter="url(#glow)"/>
+<path d="M510,455 L650,420" fill="none" stroke="#22c55e" stroke-width="3" stroke-linejoin="round" marker-end="url(#m22c55e)" filter="url(#glow)"/>
+<path d="M980,420 L1010,420" fill="none" stroke="#facc15" stroke-width="3" stroke-linejoin="round" stroke-dasharray="8 6" marker-end="url(#mfacc15)" filter="url(#glow)"/>
+<rect x="70" y="210" width="440" height="150" rx="10" fill="#0b1736" stroke="#a855f7" stroke-width="1.5"/>
+<text x="290" y="259.7" font-size="14" font-weight="700" fill="#f8fafc" text-anchor="middle">Schema</text>
+<text x="290" y="281" font-size="13.5" fill="#cbd5e1" text-anchor="middle">name: String, required</text>
+<text x="290" y="299.3" font-size="13.5" fill="#cbd5e1" text-anchor="middle">type: enum armor|weapon|potion</text>
+<text x="290" y="317.5" font-size="13.5" fill="#cbd5e1" text-anchor="middle">price: Number, min 0</text>
+<rect x="70" y="400" width="440" height="110" rx="10" fill="#0b1736" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="290" y="448.8" font-size="17" font-weight="700" fill="#f8fafc" text-anchor="middle">Model 'Item'</text>
+<text x="290" y="471.1" font-size="13.5" fill="#cbd5e1" text-anchor="middle">Item.find(), Item.create()</text>
+<rect x="70" y="550" width="440" height="90" rx="10" fill="#ef4444" fill-opacity=".10" stroke="#ef4444" stroke-width="2"/>
+<text x="290" y="599.1" font-size="14" font-weight="700" fill="#f8fafc" text-anchor="middle">⚠️ { type: 'stick' } → ValidationError → 400</text>
+<rect x="1010" y="210" width="320" height="420" rx="10" fill="#0b1736" stroke="#22d3ee" stroke-width="1.5"/>
+<text x="1170" y="403.8" font-size="14" font-weight="700" fill="#f8fafc" text-anchor="middle">collection: users</text>
+<text x="1170" y="425.1" font-size="13.5" fill="#cbd5e1" text-anchor="middle">{ _id, name, email,</text>
+<text x="1170" y="443.4" font-size="13.5" fill="#cbd5e1" text-anchor="middle">password (hash), role }</text>
+<rect x="650" y="210" width="330" height="420" rx="10" fill="#0b1736" stroke="#f59e0b" stroke-width="1.5"/>
+<text x="815" y="394.7" font-size="14" font-weight="700" fill="#f8fafc" text-anchor="middle">collection: items</text>
+<text x="815" y="416" font-size="13.5" fill="#cbd5e1" text-anchor="middle">{ _id, name, type,</text>
+<text x="815" y="434.3" font-size="13.5" fill="#cbd5e1" text-anchor="middle">price, power,</text>
+<text x="815" y="452.5" font-size="13.5" fill="#cbd5e1" text-anchor="middle">owner: ObjectId → users }</text>
+<rect x="519.1" y="424.5" width="121.8" height="27" rx="9" fill="#071233" stroke="#22c55e" stroke-width="1.5"/>
+<text x="580" y="442.5" font-size="13.5" font-weight="700" fill="#f8fafc" text-anchor="middle">valid → write</text>
+<rect x="949.8" y="407" width="90.5" height="27" rx="9" fill="#071233" stroke="#facc15" stroke-width="1.5"/>
+<text x="995" y="425" font-size="13.5" font-weight="700" fill="#f8fafc" text-anchor="middle">owner ref</text>
+<rect x="20" y="706" width="1360" height="44" rx="12" fill="#071233" stroke="#1e3a8a" stroke-width="1.5"/>
+<rect x="488.2" y="718" width="30" height="20" rx="5" fill="#a855f7" fill-opacity=".3" stroke="#a855f7" stroke-width="2"/>
+<text x="528.2" y="733" font-size="14" fill="#e2e8f0">schema/model</text>
+<rect x="641.5" y="718" width="30" height="20" rx="5" fill="#f59e0b" fill-opacity=".3" stroke="#f59e0b" stroke-width="2"/>
+<text x="681.5" y="733" font-size="14" fill="#e2e8f0">collection</text>
+<path d="M780.3,728 L810.3,728" stroke="#facc15" stroke-width="3" marker-end="url(#mfacc15)"/>
+<text x="820.3" y="733" font-size="14" fill="#e2e8f0">reference</text>
+</svg>

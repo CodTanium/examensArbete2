@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="760" viewBox="0 0 1400 760">
+<defs>
+<radialGradient id="bg" cx="50%" cy="35%" r="80%"><stop offset="0" stop-color="#0d1f4a"/><stop offset="1" stop-color="#030817"/></radialGradient>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity=".035"/></pattern>
+<filter id="glow" filterUnits="userSpaceOnUse" x="0" y="0" width="1400" height="760"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<marker id="mf59e0b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f59e0b"/></marker>
+<marker id="mfacc15" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#facc15"/></marker>
+<marker id="mef4444" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ef4444"/></marker>
+<marker id="m3b82f6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3b82f6"/></marker>
+<marker id="m94a3b8" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"/></marker>
+</defs>
+<style>text{font-family:'Segoe UI',Arial,sans-serif}.mono{font-family:Consolas,'Cascadia Mono',monospace}</style>
+<rect width="100%" height="100%" fill="url(#bg)"/><rect width="100%" height="100%" fill="url(#grid)"/>
+<text x="700" y="54" font-size="38" font-weight="800" fill="#f8fafc" text-anchor="middle" filter="url(#glow)">The effect cycle</text>
+<text x="700" y="88" font-size="18" fill="#67e8f9" text-anchor="middle">Render → commit → effect. When deps change: cleanup, then the effect again.</text>
+<path d="M360,275 L560,275" fill="none" stroke="#f59e0b" stroke-width="3" stroke-linejoin="round" marker-end="url(#mf59e0b)" filter="url(#glow)"/>
+<path d="M840,275 L1040,275" fill="none" stroke="#f59e0b" stroke-width="3" stroke-linejoin="round" marker-end="url(#mf59e0b)" filter="url(#glow)"/>
+<path d="M1180,330 L1180,470" fill="none" stroke="#facc15" stroke-width="3" stroke-linejoin="round" marker-end="url(#mfacc15)" filter="url(#glow)"/>
+<path d="M1040,525 L840,525" fill="none" stroke="#ef4444" stroke-width="3" stroke-linejoin="round" marker-end="url(#mef4444)" filter="url(#glow)"/>
+<path d="M700,470 L220,330" fill="none" stroke="#3b82f6" stroke-width="3" stroke-linejoin="round" marker-end="url(#m3b82f6)" filter="url(#glow)"/>
+<path d="M360,525 L560,525" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" stroke-dasharray="8 6" marker-end="url(#m94a3b8)" filter="url(#glow)"/>
+<rect x="80" y="220" width="280" height="110" rx="14" fill="#3b82f6" fill-opacity=".16" stroke="#3b82f6" stroke-width="2" filter="url(#glow)"/>
+<text x="220" y="264.5" font-size="28" text-anchor="middle">🖌️</text>
+<text x="220" y="286.8" font-size="17" font-weight="700" fill="#f8fafc" text-anchor="middle">render</text>
+<text x="220" y="309.1" font-size="13.5" fill="#cbd5e1" text-anchor="middle">call ItemsPage()</text>
+<rect x="560" y="220" width="280" height="110" rx="14" fill="#22d3ee" fill-opacity=".16" stroke="#22d3ee" stroke-width="2" filter="url(#glow)"/>
+<text x="700" y="264.5" font-size="28" text-anchor="middle">🧱</text>
+<text x="700" y="286.8" font-size="17" font-weight="700" fill="#f8fafc" text-anchor="middle">commit</text>
+<text x="700" y="309.1" font-size="13.5" fill="#cbd5e1" text-anchor="middle">update the DOM</text>
+<rect x="1040" y="220" width="280" height="110" rx="14" fill="#22c55e" fill-opacity=".16" stroke="#22c55e" stroke-width="2" filter="url(#glow)"/>
+<text x="1180" y="264.5" font-size="28" text-anchor="middle">📡</text>
+<text x="1180" y="286.8" font-size="17" font-weight="700" fill="#f8fafc" text-anchor="middle">effect</text>
+<text x="1180" y="309.1" font-size="13.5" fill="#cbd5e1" text-anchor="middle">fetch /items?type=…</text>
+<rect x="1040" y="470" width="280" height="110" rx="10" fill="#facc15" fill-opacity=".10" stroke="#facc15" stroke-width="2"/>
+<text x="1180" y="514.5" font-size="28" text-anchor="middle">🔄</text>
+<text x="1180" y="536.8" font-size="17" font-weight="700" fill="#f8fafc" text-anchor="middle">deps change</text>
+<text x="1180" y="559.1" font-size="13.5" fill="#cbd5e1" text-anchor="middle">path is different</text>
+<rect x="560" y="470" width="280" height="110" rx="14" fill="#ef4444" fill-opacity=".16" stroke="#ef4444" stroke-width="2" filter="url(#glow)"/>
+<text x="700" y="514.5" font-size="28" text-anchor="middle">🧹</text>
+<text x="700" y="536.8" font-size="17" font-weight="700" fill="#f8fafc" text-anchor="middle">cleanup</text>
+<text x="700" y="559.1" font-size="13.5" fill="#cbd5e1" text-anchor="middle">controller.abort()</text>
+<rect x="80" y="470" width="280" height="110" rx="10" fill="#94a3b8" fill-opacity=".05" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="6 5"/>
+<text x="220" y="518.8" font-size="17" font-weight="700" fill="#f8fafc" text-anchor="middle">unmount</text>
+<text x="220" y="541.1" font-size="13.5" fill="#cbd5e1" text-anchor="middle">final cleanup</text>
+<circle cx="460" cy="275" r="13" fill="#f59e0b" stroke="#030817" stroke-width="2"/>
+<text x="460" y="280" font-size="14" font-weight="800" fill="#06102a" text-anchor="middle">1</text>
+<circle cx="940" cy="275" r="13" fill="#f59e0b" stroke="#030817" stroke-width="2"/>
+<text x="940" y="280" font-size="14" font-weight="800" fill="#06102a" text-anchor="middle">2</text>
+<rect x="1107.4" y="387" width="145.3" height="27" rx="9" fill="#071233" stroke="#facc15" stroke-width="1.5"/>
+<text x="1180" y="405" font-size="13.5" font-weight="700" fill="#f8fafc" text-anchor="middle">setType('armor')</text>
+<circle cx="1092.4" cy="400" r="13" fill="#facc15" stroke="#030817" stroke-width="2"/>
+<text x="1092.4" y="405" font-size="14" font-weight="800" fill="#06102a" text-anchor="middle">3</text>
+<circle cx="940" cy="525" r="13" fill="#ef4444" stroke="#030817" stroke-width="2"/>
+<text x="940" y="530" font-size="14" font-weight="800" fill="#06102a" text-anchor="middle">4</text>
+<rect x="403" y="387" width="114" height="27" rx="9" fill="#071233" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="460" y="405" font-size="13.5" font-weight="700" fill="#f8fafc" text-anchor="middle">render again</text>
+<circle cx="388" cy="400" r="13" fill="#3b82f6" stroke="#030817" stroke-width="2"/>
+<text x="388" y="405" font-size="14" font-weight="800" fill="#06102a" text-anchor="middle">5</text>
+<text x="60" y="670" font-size="16" fill="#facc15" text-anchor="start">[] = once · [path] = when path changes · no array = after every render. Return a cleanup!</text>
+<rect x="20" y="686" width="1360" height="44" rx="12" fill="#071233" stroke="#1e3a8a" stroke-width="1.5"/>
+<path d="M557.6,708 L587.6,708" stroke="#f59e0b" stroke-width="3" marker-end="url(#mf59e0b)"/>
+<text x="597.6" y="713" font-size="14" fill="#e2e8f0">first run</text>
+<path d="M689.1,708 L719.1,708" stroke="#ef4444" stroke-width="3" marker-end="url(#mef4444)"/>
+<text x="729.1" y="713" font-size="14" fill="#e2e8f0">cleanup path</text>
+</svg>

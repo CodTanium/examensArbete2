@@ -1,0 +1,111 @@
+{
+ "title": "Embed or reference?",
+ "subtitle": "Embed = data lives inside. Reference = an id that populate() fills in.",
+ "width": 1400,
+ "height": 740,
+ "zones": [
+  {
+   "id": "e",
+   "x": 40,
+   "y": 150,
+   "w": 620,
+   "h": 480,
+   "label": "EMBED",
+   "sub": "small, belongs to one parent",
+   "color": "teal"
+  },
+  {
+   "id": "r",
+   "x": 740,
+   "y": 150,
+   "w": 620,
+   "h": 480,
+   "label": "REFERENCE",
+   "sub": "shared, can grow",
+   "color": "orange"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "o",
+   "x": 70,
+   "y": 210,
+   "w": 560,
+   "h": 390,
+   "title": "code",
+   "sub": "order {\n  _id,\n  lines: [\n    { item: 'Iron Armor', qty: 1 },\n    { item: 'Mana Potion', qty: 3 }\n  ]\n}",
+   "color": "teal",
+   "shape": "terminal",
+   "size": 15
+  },
+  {
+   "id": "it",
+   "x": 770,
+   "y": 210,
+   "w": 270,
+   "h": 160,
+   "title": "item",
+   "sub": "{ name: 'Dragon Shield',\n  owner: '6b1a…' }",
+   "color": "orange",
+   "shape": "box",
+   "size": 14
+  },
+  {
+   "id": "us",
+   "x": 1070,
+   "y": 210,
+   "w": 260,
+   "h": 160,
+   "title": "user 6b1a…",
+   "sub": "{ name: 'Masoud' }",
+   "color": "cyan",
+   "shape": "box",
+   "size": 14
+  },
+  {
+   "id": "pop",
+   "x": 770,
+   "y": 430,
+   "w": 560,
+   "h": 150,
+   "title": "Item.find().populate('owner', 'name')",
+   "sub": "owner: { name: 'Masoud', id: '6b1a…' }",
+   "color": "green",
+   "shape": "note",
+   "icon": "🔗",
+   "size": 15
+  }
+ ],
+ "arrows": [
+  {
+   "from": "it",
+   "to": "us",
+   "label": "id",
+   "color": "yellow"
+  },
+  {
+   "from": "it",
+   "to": "pop",
+   "label": "2nd query fills it in",
+   "color": "green",
+   "fromSide": "b",
+   "toSide": "t",
+   "toOff": [
+    -140,
+    0
+   ]
+  }
+ ],
+ "legend": [
+  {
+   "shape": "zone",
+   "color": "teal",
+   "text": "embed"
+  },
+  {
+   "shape": "zone",
+   "color": "orange",
+   "text": "reference"
+  }
+ ]
+}

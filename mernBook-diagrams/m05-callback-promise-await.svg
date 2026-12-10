@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="760" viewBox="0 0 1400 760">
+<defs>
+<radialGradient id="bg" cx="50%" cy="35%" r="80%"><stop offset="0" stop-color="#0d1f4a"/><stop offset="1" stop-color="#030817"/></radialGradient>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity=".035"/></pattern>
+<filter id="glow" filterUnits="userSpaceOnUse" x="0" y="0" width="1400" height="760"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<marker id="m94a3b8" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"/></marker>
+</defs>
+<style>text{font-family:'Segoe UI',Arial,sans-serif}.mono{font-family:Consolas,'Cascadia Mono',monospace}</style>
+<rect width="100%" height="100%" fill="url(#bg)"/><rect width="100%" height="100%" fill="url(#grid)"/>
+<text x="700" y="54" font-size="38" font-weight="800" fill="#f8fafc" text-anchor="middle" filter="url(#glow)">One job, three ways</text>
+<text x="700" y="88" font-size="18" fill="#67e8f9" text-anchor="middle">Read a file, then read another, then answer. Same work, different shape.</text>
+<rect x="40" y="150" width="420" height="400" rx="18" fill="#ef4444" fill-opacity=".06" stroke="#ef4444" stroke-width="2.5" filter="url(#glow)"/>
+<rect x="56" y="135" width="95.6" height="30" rx="9" fill="#ef4444"/>
+<text x="69" y="156" font-size="15" font-weight="800" fill="#06102a">CALLBACK</text>
+<text x="60" y="186" font-size="13.5" fill="#cbd5e1" font-style="italic">error-first (err, data)</text>
+<rect x="490" y="150" width="420" height="400" rx="18" fill="#f59e0b" fill-opacity=".06" stroke="#f59e0b" stroke-width="2.5" filter="url(#glow)"/>
+<rect x="506" y="135" width="86.9" height="30" rx="9" fill="#f59e0b"/>
+<text x="519" y="156" font-size="15" font-weight="800" fill="#06102a">PROMISE</text>
+<text x="510" y="186" font-size="13.5" fill="#cbd5e1" font-style="italic">.then().catch()</text>
+<rect x="940" y="150" width="420" height="400" rx="18" fill="#22c55e" fill-opacity=".06" stroke="#22c55e" stroke-width="2.5" filter="url(#glow)"/>
+<rect x="956" y="135" width="139.1" height="30" rx="9" fill="#22c55e"/>
+<text x="969" y="156" font-size="15" font-weight="800" fill="#06102a">ASYNC / AWAIT</text>
+<text x="960" y="186" font-size="13.5" fill="#cbd5e1" font-style="italic">try / catch</text>
+<path d="M430,370 L520,370" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" marker-end="url(#m94a3b8)" filter="url(#glow)"/>
+<path d="M880,370 L970,370" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" marker-end="url(#m94a3b8)" filter="url(#glow)"/>
+<rect x="70" y="220" width="360" height="300" rx="10" fill="#020617" stroke="#ef4444" stroke-width="1.5"/>
+<circle cx="86" cy="235" r="4.5" fill="#ef4444"/>
+<circle cx="100" cy="235" r="4.5" fill="#facc15"/>
+<circle cx="114" cy="235" r="4.5" fill="#22c55e"/>
+<text x="132" y="240" font-size="14" font-weight="700" fill="#ef4444">code</text>
+<text x="84" y="266" font-size="13.5" fill="#e2e8f0" class="mono">readFile(a, (err, x) =&gt; {</text>
+<text x="84" y="286" font-size="13.5" fill="#e2e8f0" class="mono">  if (err) return …</text>
+<text x="84" y="306" font-size="13.5" fill="#e2e8f0" class="mono">  readFile(b, (err, y) =&gt; {</text>
+<text x="84" y="326" font-size="13.5" fill="#e2e8f0" class="mono">    if (err) return …</text>
+<text x="84" y="346" font-size="13.5" fill="#e2e8f0" class="mono">    send(x + y)</text>
+<text x="84" y="366" font-size="13.5" fill="#e2e8f0" class="mono">  })</text>
+<text x="84" y="386" font-size="13.5" fill="#e2e8f0" class="mono">})</text>
+<rect x="520" y="220" width="360" height="300" rx="10" fill="#020617" stroke="#f59e0b" stroke-width="1.5"/>
+<circle cx="536" cy="235" r="4.5" fill="#ef4444"/>
+<circle cx="550" cy="235" r="4.5" fill="#facc15"/>
+<circle cx="564" cy="235" r="4.5" fill="#22c55e"/>
+<text x="582" y="240" font-size="14" font-weight="700" fill="#f59e0b">code</text>
+<text x="534" y="266" font-size="13.5" fill="#e2e8f0" class="mono">readFile(a)</text>
+<text x="534" y="286" font-size="13.5" fill="#e2e8f0" class="mono">  .then(x =&gt; readFile(b)</text>
+<text x="534" y="306" font-size="13.5" fill="#e2e8f0" class="mono">    .then(y =&gt; x + y))</text>
+<text x="534" y="326" font-size="13.5" fill="#e2e8f0" class="mono">  .then(send)</text>
+<text x="534" y="346" font-size="13.5" fill="#e2e8f0" class="mono">  .catch(handle)</text>
+<rect x="970" y="220" width="360" height="300" rx="10" fill="#020617" stroke="#22c55e" stroke-width="1.5"/>
+<circle cx="986" cy="235" r="4.5" fill="#ef4444"/>
+<circle cx="1000" cy="235" r="4.5" fill="#facc15"/>
+<circle cx="1014" cy="235" r="4.5" fill="#22c55e"/>
+<text x="1032" y="240" font-size="14" font-weight="700" fill="#22c55e">code</text>
+<text x="984" y="266" font-size="13.5" fill="#e2e8f0" class="mono">try {</text>
+<text x="984" y="286" font-size="13.5" fill="#e2e8f0" class="mono">  const x = await readFile(a)</text>
+<text x="984" y="306" font-size="13.5" fill="#e2e8f0" class="mono">  const y = await readFile(b)</text>
+<text x="984" y="326" font-size="13.5" fill="#e2e8f0" class="mono">  send(x + y)</text>
+<text x="984" y="346" font-size="13.5" fill="#e2e8f0" class="mono">} catch (err) {</text>
+<text x="984" y="366" font-size="13.5" fill="#e2e8f0" class="mono">  handle(err)</text>
+<text x="984" y="386" font-size="13.5" fill="#e2e8f0" class="mono">}</text>
+<rect x="429.8" y="357" width="90.5" height="27" rx="9" fill="#071233" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="475" y="375" font-size="13.5" font-weight="700" fill="#f8fafc" text-anchor="middle">promisify</text>
+<rect x="895.4" y="357" width="59.2" height="27" rx="9" fill="#071233" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="925" y="375" font-size="13.5" font-weight="700" fill="#f8fafc" text-anchor="middle">await</text>
+<text x="60" y="600" font-size="16" fill="#facc15" text-anchor="start">Callback hell grows to the right. await reads top-down. Independent jobs → Promise.all.</text>
+<rect x="20" y="686" width="1360" height="44" rx="12" fill="#071233" stroke="#1e3a8a" stroke-width="1.5"/>
+<rect x="535.7" y="698" width="30" height="20" rx="4" fill="#ef4444" fill-opacity=".08" stroke="#ef4444" stroke-width="2.5"/>
+<text x="575.7" y="713" font-size="14" fill="#e2e8f0">old</text>
+<rect x="623.6" y="698" width="30" height="20" rx="4" fill="#22c55e" fill-opacity=".08" stroke="#22c55e" stroke-width="2.5"/>
+<text x="663.6" y="713" font-size="14" fill="#e2e8f0">write new code like this</text>
+</svg>

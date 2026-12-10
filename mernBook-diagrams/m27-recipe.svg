@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="860" viewBox="0 0 1400 860">
+<defs>
+<radialGradient id="bg" cx="50%" cy="35%" r="80%"><stop offset="0" stop-color="#0d1f4a"/><stop offset="1" stop-color="#030817"/></radialGradient>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity=".035"/></pattern>
+<filter id="glow" filterUnits="userSpaceOnUse" x="0" y="0" width="1400" height="860"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<marker id="mf59e0b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f59e0b"/></marker>
+</defs>
+<style>text{font-family:'Segoe UI',Arial,sans-serif}.mono{font-family:Consolas,'Cascadia Mono',monospace}</style>
+<rect width="100%" height="100%" fill="url(#bg)"/><rect width="100%" height="100%" fill="url(#grid)"/>
+<text x="700" y="54" font-size="38" font-weight="800" fill="#f8fafc" text-anchor="middle" filter="url(#glow)">The recipe: a new full-stack site</text>
+<text x="700" y="88" font-size="18" fill="#67e8f9" text-anchor="middle">Each step stands on the one below. End every step green before you climb.</text>
+<path d="M1060,175 L1205,300" fill="none" stroke="#f59e0b" stroke-width="3" stroke-linejoin="round" marker-end="url(#mf59e0b)" filter="url(#glow)"/>
+<path d="M1205,370 L1205,460" fill="none" stroke="#f59e0b" stroke-width="3" stroke-linejoin="round" marker-end="url(#mf59e0b)" filter="url(#glow)"/>
+<rect x="60" y="700" width="300" height="70" rx="10" fill="#0b1736" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="210" y="727.9" font-size="14" font-weight="700" fill="#f8fafc" text-anchor="middle">1 skeleton</text>
+<text x="210" y="749.3" font-size="13.5" fill="#cbd5e1" text-anchor="middle">npm init, type module</text>
+<rect x="160" y="620" width="300" height="70" rx="10" fill="#0b1736" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="310" y="647.9" font-size="14" font-weight="700" fill="#f8fafc" text-anchor="middle">2 config + app</text>
+<text x="310" y="669.3" font-size="13.5" fill="#cbd5e1" text-anchor="middle">env.js, createApp</text>
+<rect x="260" y="540" width="300" height="70" rx="10" fill="#0b1736" stroke="#22c55e" stroke-width="1.5"/>
+<text x="410" y="567.9" font-size="14" font-weight="700" fill="#f8fafc" text-anchor="middle">3 database</text>
+<text x="410" y="589.3" font-size="13.5" fill="#cbd5e1" text-anchor="middle">compose mongo, models</text>
+<rect x="360" y="460" width="300" height="70" rx="10" fill="#0b1736" stroke="#f59e0b" stroke-width="1.5"/>
+<text x="510" y="487.9" font-size="14" font-weight="700" fill="#f8fafc" text-anchor="middle">4 auth</text>
+<text x="510" y="509.3" font-size="13.5" fill="#cbd5e1" text-anchor="middle">bcrypt, JWT, requireAuth</text>
+<rect x="460" y="380" width="300" height="70" rx="10" fill="#0b1736" stroke="#a855f7" stroke-width="1.5"/>
+<text x="610" y="407.9" font-size="14" font-weight="700" fill="#f8fafc" text-anchor="middle">5 roles</text>
+<text x="610" y="429.3" font-size="13.5" fill="#cbd5e1" text-anchor="middle">requireRole, first admin</text>
+<rect x="560" y="300" width="300" height="70" rx="10" fill="#0b1736" stroke="#22d3ee" stroke-width="1.5"/>
+<text x="710" y="327.9" font-size="14" font-weight="700" fill="#f8fafc" text-anchor="middle">6 resources</text>
+<text x="710" y="349.3" font-size="13.5" fill="#cbd5e1" text-anchor="middle">model→controller→routes</text>
+<rect x="660" y="220" width="300" height="70" rx="10" fill="#0b1736" stroke="#ef4444" stroke-width="1.5"/>
+<text x="810" y="247.9" font-size="14" font-weight="700" fill="#f8fafc" text-anchor="middle">7 errors + security</text>
+<text x="810" y="269.3" font-size="13.5" fill="#cbd5e1" text-anchor="middle">AppError, validate, limits</text>
+<rect x="760" y="140" width="300" height="70" rx="10" fill="#0b1736" stroke="#facc15" stroke-width="1.5"/>
+<text x="910" y="167.9" font-size="14" font-weight="700" fill="#f8fafc" text-anchor="middle">8 tests</text>
+<text x="910" y="189.3" font-size="13.5" fill="#cbd5e1" text-anchor="middle">supertest, .env.test</text>
+<rect x="1060" y="300" width="290" height="70" rx="10" fill="#0b1736" stroke="#22d3ee" stroke-width="1.5"/>
+<text x="1205" y="327.9" font-size="14" font-weight="700" fill="#f8fafc" text-anchor="middle">9 client</text>
+<text x="1205" y="349.3" font-size="13.5" fill="#cbd5e1" text-anchor="middle">Vite, api.js, AuthContext</text>
+<rect x="1060" y="460" width="290" height="70" rx="10" fill="#0b1736" stroke="#22c55e" stroke-width="1.5"/>
+<text x="1205" y="487.9" font-size="14" font-weight="700" fill="#f8fafc" text-anchor="middle">10 ship</text>
+<text x="1205" y="509.3" font-size="13.5" fill="#cbd5e1" text-anchor="middle">Dockerfile, compose, HTTPS</text>
+<rect x="1060" y="620" width="290" height="110" rx="10" fill="#22c55e" fill-opacity=".10" stroke="#22c55e" stroke-width="2"/>
+<text x="1205" y="657.2" font-size="28" text-anchor="middle">✅</text>
+<text x="1205" y="676.8" font-size="14" font-weight="700" fill="#f8fafc" text-anchor="middle">✔ check each step</text>
+<text x="1205" y="698.1" font-size="13.5" fill="#cbd5e1" text-anchor="middle">server starts · tests pass</text>
+<text x="1205" y="716.4" font-size="13.5" fill="#cbd5e1" text-anchor="middle">page loads</text>
+<rect x="20" y="786" width="1360" height="44" rx="12" fill="#071233" stroke="#1e3a8a" stroke-width="1.5"/>
+<rect x="586.7" y="798" width="30" height="20" rx="5" fill="#f59e0b" fill-opacity=".3" stroke="#f59e0b" stroke-width="2"/>
+<text x="626.7" y="813" font-size="14" fill="#e2e8f0">step</text>
+<rect x="681.8" y="798" width="30" height="20" rx="5" fill="#22c55e" fill-opacity=".3" stroke="#22c55e" stroke-width="2"/>
+<text x="721.8" y="813" font-size="14" fill="#e2e8f0">done when</text>
+</svg>

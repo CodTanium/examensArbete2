@@ -1,0 +1,137 @@
+{
+ "title": "Anatomy of HTTP",
+ "subtitle": "Start line → headers → blank line → body. Same shape both ways.",
+ "width": 1400,
+ "height": 720,
+ "zones": [
+  {
+   "id": "rq",
+   "x": 40,
+   "y": 150,
+   "w": 640,
+   "h": 470,
+   "label": "REQUEST (client → server)",
+   "sub": "",
+   "color": "orange"
+  },
+  {
+   "id": "rs",
+   "x": 720,
+   "y": 150,
+   "w": 640,
+   "h": 470,
+   "label": "RESPONSE (server → client)",
+   "sub": "",
+   "color": "green"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "q1",
+   "x": 70,
+   "y": 210,
+   "w": 580,
+   "h": 70,
+   "title": "POST /api/items HTTP/1.1",
+   "sub": "method · path · version",
+   "color": "orange",
+   "shape": "box",
+   "size": 16
+  },
+  {
+   "id": "q2",
+   "x": 70,
+   "y": 300,
+   "w": 580,
+   "h": 110,
+   "title": "Content-Type: application/json\nAuthorization: Bearer eyJ…",
+   "sub": "headers",
+   "color": "yellow",
+   "shape": "box",
+   "size": 14
+  },
+  {
+   "id": "q3",
+   "x": 70,
+   "y": 430,
+   "w": 580,
+   "h": 140,
+   "title": "{\"name\":\"Mana Potion\",\"price\":20}",
+   "sub": "body (after a blank line)",
+   "color": "cyan",
+   "shape": "box",
+   "size": 15
+  },
+  {
+   "id": "r1",
+   "x": 750,
+   "y": 210,
+   "w": 580,
+   "h": 70,
+   "title": "HTTP/1.1 201 Created",
+   "sub": "version · status",
+   "color": "green",
+   "shape": "box",
+   "size": 16
+  },
+  {
+   "id": "r2",
+   "x": 750,
+   "y": 300,
+   "w": 580,
+   "h": 110,
+   "title": "Content-Type: application/json\nLocation: /api/items/6b1a…",
+   "sub": "headers",
+   "color": "yellow",
+   "shape": "box",
+   "size": 14
+  },
+  {
+   "id": "r3",
+   "x": 750,
+   "y": 430,
+   "w": 580,
+   "h": 140,
+   "title": "{\"item\":{\"name\":\"Mana Potion\",…}}",
+   "sub": "body",
+   "color": "cyan",
+   "shape": "box",
+   "size": 15
+  }
+ ],
+ "arrows": [
+  {
+   "from": "q1",
+   "to": "r1",
+   "color": "gray",
+   "dash": true
+  }
+ ],
+ "texts": [
+  {
+   "x": 60,
+   "y": 670,
+   "text": "2xx = OK · 4xx = the client's fault (400, 401, 403, 404, 409, 429) · 5xx = the server's fault",
+   "size": 16,
+   "color": "yellow",
+   "anchor": "start"
+  }
+ ],
+ "legend": [
+  {
+   "shape": "box",
+   "color": "orange",
+   "text": "start line"
+  },
+  {
+   "shape": "box",
+   "color": "yellow",
+   "text": "headers"
+  },
+  {
+   "shape": "box",
+   "color": "cyan",
+   "text": "body"
+  }
+ ]
+}

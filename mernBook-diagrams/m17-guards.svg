@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="740" viewBox="0 0 1400 740">
+<defs>
+<radialGradient id="bg" cx="50%" cy="35%" r="80%"><stop offset="0" stop-color="#0d1f4a"/><stop offset="1" stop-color="#030817"/></radialGradient>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity=".035"/></pattern>
+<filter id="glow" filterUnits="userSpaceOnUse" x="0" y="0" width="1400" height="740"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<marker id="m94a3b8" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"/></marker>
+<marker id="m22c55e" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#22c55e"/></marker>
+<marker id="mef4444" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ef4444"/></marker>
+</defs>
+<style>text{font-family:'Segoe UI',Arial,sans-serif}.mono{font-family:Consolas,'Cascadia Mono',monospace}</style>
+<rect width="100%" height="100%" fill="url(#bg)"/><rect width="100%" height="100%" fill="url(#grid)"/>
+<text x="700" y="54" font-size="38" font-weight="800" fill="#f8fafc" text-anchor="middle" filter="url(#glow)">Three gates before the work</text>
+<text x="700" y="88" font-size="18" fill="#67e8f9" text-anchor="middle">Authentication first (who?), then authorization (may you?).</text>
+<path d="M210,300 L270,300" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" marker-end="url(#m94a3b8)" filter="url(#glow)"/>
+<path d="M520,300 L590,300" fill="none" stroke="#22c55e" stroke-width="3" stroke-linejoin="round" marker-end="url(#m22c55e)" filter="url(#glow)"/>
+<path d="M840,300 L910,300" fill="none" stroke="#22c55e" stroke-width="3" stroke-linejoin="round" marker-end="url(#m22c55e)" filter="url(#glow)"/>
+<path d="M1160,300 L1210,300" fill="none" stroke="#22c55e" stroke-width="3" stroke-linejoin="round" marker-end="url(#m22c55e)" filter="url(#glow)"/>
+<path d="M395,380 L395,470" fill="none" stroke="#ef4444" stroke-width="3" stroke-linejoin="round" stroke-dasharray="8 6" marker-end="url(#mef4444)" filter="url(#glow)"/>
+<path d="M715,380 L715,470" fill="none" stroke="#ef4444" stroke-width="3" stroke-linejoin="round" stroke-dasharray="8 6" marker-end="url(#mef4444)" filter="url(#glow)"/>
+<path d="M1035,380 L1035,470" fill="none" stroke="#ef4444" stroke-width="3" stroke-linejoin="round" stroke-dasharray="8 6" marker-end="url(#mef4444)" filter="url(#glow)"/>
+<rect x="40" y="250" width="170" height="100" rx="50" fill="#94a3b8" fill-opacity=".22" stroke="#94a3b8" stroke-width="2" filter="url(#glow)"/>
+<text x="125" y="295.5" font-size="14" font-weight="700" fill="#f8fafc" text-anchor="middle">DELETE</text>
+<text x="125" y="312.6" font-size="14" font-weight="700" fill="#f8fafc" text-anchor="middle">/api/items/:id</text>
+<rect x="270" y="220" width="250" height="160" rx="14" fill="#f59e0b" fill-opacity=".16" stroke="#f59e0b" stroke-width="2" filter="url(#glow)"/>
+<text x="395" y="280.4" font-size="28" text-anchor="middle">🪪</text>
+<text x="395" y="302.7" font-size="17" font-weight="700" fill="#f8fafc" text-anchor="middle">requireAuth</text>
+<text x="395" y="325" font-size="13.5" fill="#cbd5e1" text-anchor="middle">valid token?</text>
+<text x="395" y="343.2" font-size="13.5" fill="#cbd5e1" text-anchor="middle">user exists?</text>
+<rect x="590" y="220" width="250" height="160" rx="14" fill="#a855f7" fill-opacity=".16" stroke="#a855f7" stroke-width="2" filter="url(#glow)"/>
+<text x="715" y="280.4" font-size="28" text-anchor="middle">👑</text>
+<text x="715" y="302.7" font-size="17" font-weight="700" fill="#f8fafc" text-anchor="middle">requireRole</text>
+<text x="715" y="325" font-size="13.5" fill="#cbd5e1" text-anchor="middle">(admin routes)</text>
+<text x="715" y="343.2" font-size="13.5" fill="#cbd5e1" text-anchor="middle">role in list?</text>
+<rect x="910" y="220" width="250" height="160" rx="14" fill="#facc15" fill-opacity=".16" stroke="#facc15" stroke-width="2" filter="url(#glow)"/>
+<text x="1035" y="280.4" font-size="28" text-anchor="middle">🔑</text>
+<text x="1035" y="302.7" font-size="17" font-weight="700" fill="#f8fafc" text-anchor="middle">ownership</text>
+<text x="1035" y="325" font-size="13.5" fill="#cbd5e1" text-anchor="middle">owner.equals(user._id)</text>
+<text x="1035" y="343.2" font-size="13.5" fill="#cbd5e1" text-anchor="middle">OR role admin?</text>
+<rect x="1210" y="240" width="160" height="120" rx="10" fill="#0b1736" stroke="#22c55e" stroke-width="1.5"/>
+<text x="1290" y="284.7" font-size="17" font-weight="700" fill="#f8fafc" text-anchor="middle">work</text>
+<text x="1290" y="307" font-size="13.5" fill="#cbd5e1" text-anchor="middle">deleteOne</text>
+<text x="1290" y="325.2" font-size="13.5" fill="#cbd5e1" text-anchor="middle">204</text>
+<rect x="270" y="470" width="250" height="90" rx="10" fill="#ef4444" fill-opacity=".10" stroke="#ef4444" stroke-width="2"/>
+<text x="395" y="519.4" font-size="15" font-weight="700" fill="#f8fafc" text-anchor="middle">⛔ 401 Please log in</text>
+<rect x="590" y="470" width="250" height="90" rx="10" fill="#ef4444" fill-opacity=".10" stroke="#ef4444" stroke-width="2"/>
+<text x="715" y="519.4" font-size="15" font-weight="700" fill="#f8fafc" text-anchor="middle">⛔ 403 no permission</text>
+<rect x="910" y="470" width="250" height="90" rx="10" fill="#ef4444" fill-opacity=".10" stroke="#ef4444" stroke-width="2"/>
+<text x="1035" y="519.4" font-size="15" font-weight="700" fill="#f8fafc" text-anchor="middle">⛔ 403 not the owner</text>
+<rect x="529.3" y="287" width="51.3" height="27" rx="9" fill="#071233" stroke="#22c55e" stroke-width="1.5"/>
+<text x="555" y="305" font-size="13.5" font-weight="700" fill="#f8fafc" text-anchor="middle">pass</text>
+<rect x="849.3" y="287" width="51.3" height="27" rx="9" fill="#071233" stroke="#22c55e" stroke-width="1.5"/>
+<text x="875" y="305" font-size="13.5" font-weight="700" fill="#f8fafc" text-anchor="middle">pass</text>
+<rect x="1159.3" y="287" width="51.3" height="27" rx="9" fill="#071233" stroke="#22c55e" stroke-width="1.5"/>
+<text x="1185" y="305" font-size="13.5" font-weight="700" fill="#f8fafc" text-anchor="middle">pass</text>
+<text x="40" y="605" font-size="16" fill="#facc15" text-anchor="start">401 = who are you?   403 = I know you. No.   The client may hide buttons; only these gates protect.</text>
+<rect x="20" y="666" width="1360" height="44" rx="12" fill="#071233" stroke="#1e3a8a" stroke-width="1.5"/>
+<path d="M583,688 L613,688" stroke="#22c55e" stroke-width="3" marker-end="url(#m22c55e)"/>
+<text x="623" y="693" font-size="14" fill="#e2e8f0">allowed</text>
+<path d="M700,688 L730,688" stroke="#ef4444" stroke-width="3" marker-end="url(#mef4444)"/>
+<text x="740" y="693" font-size="14" fill="#e2e8f0">stopped</text>
+</svg>

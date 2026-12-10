@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="640" viewBox="0 0 1400 640">
+<defs>
+<radialGradient id="bg" cx="50%" cy="35%" r="80%"><stop offset="0" stop-color="#0d1f4a"/><stop offset="1" stop-color="#030817"/></radialGradient>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity=".035"/></pattern>
+<filter id="glow" filterUnits="userSpaceOnUse" x="0" y="0" width="1400" height="640"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<marker id="mf59e0b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f59e0b"/></marker>
+<marker id="m94a3b8" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"/></marker>
+</defs>
+<style>text{font-family:'Segoe UI',Arial,sans-serif}.mono{font-family:Consolas,'Cascadia Mono',monospace}</style>
+<rect width="100%" height="100%" fill="url(#bg)"/><rect width="100%" height="100%" fill="url(#grid)"/>
+<text x="700" y="54" font-size="38" font-weight="800" fill="#f8fafc" text-anchor="middle" filter="url(#glow)">Streams: data in chunks</text>
+<text x="700" y="88" font-size="18" fill="#67e8f9" text-anchor="middle">pipeline(source, transform, target): back-pressure and errors handled for you.</text>
+<path d="M360,295 L550,295" fill="none" stroke="#f59e0b" stroke-width="3" stroke-linejoin="round" marker-end="url(#mf59e0b)" filter="url(#glow)"/>
+<path d="M850,295 L1040,295" fill="none" stroke="#f59e0b" stroke-width="3" stroke-linejoin="round" marker-end="url(#mf59e0b)" filter="url(#glow)"/>
+<path d="M1190,360 L1190,405 L210,405 L210,360" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" stroke-dasharray="8 6" marker-end="url(#m94a3b8)" filter="url(#glow)"/>
+<rect x="60" y="230" width="300" height="130" rx="14" fill="#22d3ee" fill-opacity=".16" stroke="#22d3ee" stroke-width="2" filter="url(#glow)"/>
+<text x="210" y="275.4" font-size="28" text-anchor="middle">📤</text>
+<text x="210" y="297.7" font-size="17" font-weight="700" fill="#f8fafc" text-anchor="middle">Readable</text>
+<text x="210" y="320" font-size="13.5" fill="#cbd5e1" text-anchor="middle">file, request body</text>
+<text x="210" y="338.2" font-size="13.5" fill="#cbd5e1" text-anchor="middle">Readable.from([...])</text>
+<rect x="550" y="230" width="300" height="130" rx="14" fill="#a855f7" fill-opacity=".16" stroke="#a855f7" stroke-width="2" filter="url(#glow)"/>
+<text x="700" y="275.4" font-size="28" text-anchor="middle">⚙️</text>
+<text x="700" y="297.7" font-size="17" font-weight="700" fill="#f8fafc" text-anchor="middle">Transform</text>
+<text x="700" y="320" font-size="13.5" fill="#cbd5e1" text-anchor="middle">toUpperCase()</text>
+<text x="700" y="338.2" font-size="13.5" fill="#cbd5e1" text-anchor="middle">gzip, parse CSV</text>
+<rect x="1040" y="230" width="300" height="130" rx="14" fill="#22c55e" fill-opacity=".16" stroke="#22c55e" stroke-width="2" filter="url(#glow)"/>
+<text x="1190" y="275.4" font-size="28" text-anchor="middle">📥</text>
+<text x="1190" y="297.7" font-size="17" font-weight="700" fill="#f8fafc" text-anchor="middle">Writable</text>
+<text x="1190" y="320" font-size="13.5" fill="#cbd5e1" text-anchor="middle">file, response,</text>
+<text x="1190" y="338.2" font-size="13.5" fill="#cbd5e1" text-anchor="middle">collector</text>
+<rect x="390" y="170" width="130" height="50" rx="25" fill="#facc15" fill-opacity=".22" stroke="#facc15" stroke-width="2" filter="url(#glow)"/>
+<text x="455" y="198.8" font-size="13" font-weight="700" fill="#f8fafc" text-anchor="middle">'armor\n'</text>
+<rect x="880" y="170" width="130" height="50" rx="25" fill="#facc15" fill-opacity=".22" stroke="#facc15" stroke-width="2" filter="url(#glow)"/>
+<text x="945" y="198.8" font-size="13" font-weight="700" fill="#f8fafc" text-anchor="middle">'ARMOR\n'</text>
+<rect x="550" y="450" width="300" height="100" rx="10" fill="#ef4444" fill-opacity=".10" stroke="#ef4444" stroke-width="2"/>
+<text x="700" y="482.2" font-size="28" text-anchor="middle">⚠️</text>
+<text x="700" y="501.8" font-size="14" font-weight="700" fill="#f8fafc" text-anchor="middle">error anywhere</text>
+<text x="700" y="523.1" font-size="13.5" fill="#cbd5e1" text-anchor="middle">pipeline closes ALL parts</text>
+<text x="700" y="541.4" font-size="13.5" fill="#cbd5e1" text-anchor="middle">and rejects</text>
+<rect x="425.4" y="282" width="59.2" height="27" rx="9" fill="#071233" stroke="#f59e0b" stroke-width="1.5"/>
+<text x="455" y="300" font-size="13.5" font-weight="700" fill="#f8fafc" text-anchor="middle">chunk</text>
+<circle cx="410.4" cy="295" r="13" fill="#f59e0b" stroke="#030817" stroke-width="2"/>
+<text x="410.4" y="300" font-size="14" font-weight="800" fill="#06102a" text-anchor="middle">1</text>
+<rect x="915.4" y="282" width="59.2" height="27" rx="9" fill="#071233" stroke="#f59e0b" stroke-width="1.5"/>
+<text x="945" y="300" font-size="13.5" font-weight="700" fill="#f8fafc" text-anchor="middle">chunk</text>
+<circle cx="900.4" cy="295" r="13" fill="#f59e0b" stroke="#030817" stroke-width="2"/>
+<text x="900.4" y="300" font-size="14" font-weight="800" fill="#06102a" text-anchor="middle">2</text>
+<rect x="592.1" y="392" width="215.8" height="27" rx="9" fill="#071233" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="700" y="410" font-size="13.5" font-weight="700" fill="#f8fafc" text-anchor="middle">slow down (back-pressure)</text>
+<rect x="20" y="566" width="1360" height="44" rx="12" fill="#071233" stroke="#1e3a8a" stroke-width="1.5"/>
+<rect x="520.9" y="579" width="30" height="18" rx="9" fill="#facc15" fill-opacity=".3" stroke="#facc15" stroke-width="2"/>
+<text x="560.9" y="593" font-size="14" fill="#e2e8f0">chunk</text>
+<path d="M623.3,588 L653.3,588" stroke="#f59e0b" stroke-width="3" marker-end="url(#mf59e0b)"/>
+<text x="663.3" y="593" font-size="14" fill="#e2e8f0">data</text>
+<path d="M718.4,588 L748.4,588" stroke="#94a3b8" stroke-width="3" marker-end="url(#m94a3b8)"/>
+<text x="758.4" y="593" font-size="14" fill="#e2e8f0">back-pressure</text>
+</svg>

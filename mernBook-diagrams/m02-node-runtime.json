@@ -1,0 +1,188 @@
+{
+ "title": "What Node.js is",
+ "subtitle": "Your JavaScript runs on ONE thread. Slow work goes to libuv's helpers and comes back as a callback.",
+ "width": 1400,
+ "height": 760,
+ "zones": [
+  {
+   "id": "main",
+   "x": 40,
+   "y": 150,
+   "w": 560,
+   "h": 470,
+   "label": "ONE THREAD",
+   "sub": "V8 runs your code",
+   "color": "blue"
+  },
+  {
+   "id": "bg",
+   "x": 780,
+   "y": 150,
+   "w": 580,
+   "h": 470,
+   "label": "BACKGROUND (libuv)",
+   "sub": "OS + thread pool",
+   "color": "purple"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "code",
+   "x": 70,
+   "y": 210,
+   "w": 500,
+   "h": 100,
+   "title": "your code",
+   "sub": "app.get('/items', async (req, res) => …)",
+   "color": "blue",
+   "icon": "📜"
+  },
+  {
+   "id": "loop",
+   "x": 70,
+   "y": 370,
+   "w": 500,
+   "h": 110,
+   "title": "event loop",
+   "sub": "takes the next finished job\nand runs its callback",
+   "color": "cyan",
+   "icon": "🔁"
+  },
+  {
+   "id": "q",
+   "x": 70,
+   "y": 520,
+   "w": 500,
+   "h": 70,
+   "title": "queues: microtasks · timers · I/O · immediates",
+   "sub": "",
+   "color": "yellow",
+   "shape": "pill",
+   "size": 15
+  },
+  {
+   "id": "fs",
+   "x": 810,
+   "y": 210,
+   "w": 240,
+   "h": 90,
+   "title": "files",
+   "sub": "fs.readFile",
+   "color": "purple",
+   "shape": "box"
+  },
+  {
+   "id": "net",
+   "x": 1090,
+   "y": 210,
+   "w": 240,
+   "h": 90,
+   "title": "network",
+   "sub": "sockets, http",
+   "color": "purple",
+   "shape": "box"
+  },
+  {
+   "id": "cry",
+   "x": 810,
+   "y": 360,
+   "w": 240,
+   "h": 90,
+   "title": "crypto",
+   "sub": "bcrypt.hash",
+   "color": "purple",
+   "shape": "box"
+  },
+  {
+   "id": "tim",
+   "x": 1090,
+   "y": 360,
+   "w": 240,
+   "h": 90,
+   "title": "timers",
+   "sub": "setTimeout",
+   "color": "purple",
+   "shape": "box"
+  },
+  {
+   "id": "blk",
+   "x": 810,
+   "y": 500,
+   "w": 520,
+   "h": 90,
+   "title": "BLOCKING = a long loop on the one thread",
+   "sub": "nobody else is served meanwhile",
+   "color": "red",
+   "shape": "note",
+   "icon": "⚠️",
+   "size": 15
+  }
+ ],
+ "arrows": [
+  {
+   "from": "code",
+   "to": "fs",
+   "label": "start job, don't wait",
+   "n": 1,
+   "color": "orange"
+  },
+  {
+   "from": "cry",
+   "to": "q",
+   "label": "done → queue",
+   "n": 2,
+   "color": "green",
+   "fromSide": "l",
+   "toSide": "r",
+   "via": [
+    [
+     680,
+     405
+    ],
+    [
+     680,
+     555
+    ]
+   ]
+  },
+  {
+   "from": "q",
+   "to": "loop",
+   "n": 3,
+   "color": "cyan",
+   "fromSide": "t",
+   "toSide": "b"
+  },
+  {
+   "from": "loop",
+   "to": "code",
+   "label": "run callback",
+   "n": 4,
+   "color": "cyan",
+   "fromSide": "t",
+   "toSide": "b"
+  }
+ ],
+ "legend": [
+  {
+   "shape": "zone",
+   "color": "blue",
+   "text": "your thread"
+  },
+  {
+   "shape": "zone",
+   "color": "purple",
+   "text": "helpers"
+  },
+  {
+   "shape": "arrow",
+   "color": "orange",
+   "text": "hand off"
+  },
+  {
+   "shape": "arrow",
+   "color": "green",
+   "text": "result comes back"
+  }
+ ]
+}

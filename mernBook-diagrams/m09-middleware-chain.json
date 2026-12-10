@@ -1,0 +1,197 @@
+{
+ "title": "Middleware: the assembly line",
+ "subtitle": "Each station answers or calls next(). next(err) or throw jumps to the error handler.",
+ "width": 1400,
+ "height": 760,
+ "nodes": [
+  {
+   "id": "in",
+   "x": 40,
+   "y": 200,
+   "w": 140,
+   "h": 90,
+   "title": "request",
+   "sub": "",
+   "color": "gray",
+   "shape": "pill"
+  },
+  {
+   "id": "h",
+   "x": 220,
+   "y": 190,
+   "w": 170,
+   "h": 110,
+   "title": "helmet",
+   "sub": "headers",
+   "color": "blue",
+   "shape": "box"
+  },
+  {
+   "id": "c",
+   "x": 410,
+   "y": 190,
+   "w": 170,
+   "h": 110,
+   "title": "cors",
+   "sub": "origin check",
+   "color": "blue",
+   "shape": "box"
+  },
+  {
+   "id": "j",
+   "x": 600,
+   "y": 190,
+   "w": 170,
+   "h": 110,
+   "title": "json",
+   "sub": "req.body",
+   "color": "blue",
+   "shape": "box"
+  },
+  {
+   "id": "ra",
+   "x": 790,
+   "y": 190,
+   "w": 170,
+   "h": 110,
+   "title": "requireAuth",
+   "sub": "401?",
+   "color": "orange",
+   "shape": "box"
+  },
+  {
+   "id": "rr",
+   "x": 980,
+   "y": 190,
+   "w": 170,
+   "h": 110,
+   "title": "requireRole",
+   "sub": "403?",
+   "color": "orange",
+   "shape": "box"
+  },
+  {
+   "id": "ctl",
+   "x": 1170,
+   "y": 190,
+   "w": 190,
+   "h": 110,
+   "title": "controller",
+   "sub": "res.json(…)",
+   "color": "green",
+   "shape": "box"
+  },
+  {
+   "id": "eh",
+   "x": 600,
+   "y": 480,
+   "w": 420,
+   "h": 120,
+   "title": "errorHandler(err, req, res, next)",
+   "sub": "the LAST app.use · maps err → status + JSON",
+   "color": "red",
+   "shape": "box",
+   "icon": "🧯"
+  }
+ ],
+ "arrows": [
+  {
+   "from": "in",
+   "to": "h",
+   "color": "gray"
+  },
+  {
+   "from": "h",
+   "to": "c",
+   "label": "next()",
+   "color": "blue"
+  },
+  {
+   "from": "c",
+   "to": "j",
+   "label": "next()",
+   "color": "blue"
+  },
+  {
+   "from": "j",
+   "to": "ra",
+   "label": "next()",
+   "color": "blue"
+  },
+  {
+   "from": "ra",
+   "to": "rr",
+   "label": "next()",
+   "color": "orange"
+  },
+  {
+   "from": "rr",
+   "to": "ctl",
+   "label": "next()",
+   "color": "orange"
+  },
+  {
+   "from": "ra",
+   "to": "eh",
+   "label": "throw 401",
+   "color": "red",
+   "dash": true,
+   "fromSide": "b",
+   "toSide": "t",
+   "toOff": [
+    60,
+    0
+   ]
+  },
+  {
+   "from": "rr",
+   "to": "eh",
+   "label": "throw 403",
+   "color": "red",
+   "dash": true,
+   "fromSide": "b",
+   "toSide": "t",
+   "toOff": [
+    160,
+    0
+   ],
+   "labelAt": 0.3
+  },
+  {
+   "from": "ctl",
+   "to": "eh",
+   "label": "async throw",
+   "color": "red",
+   "dash": true,
+   "fromSide": "b",
+   "toSide": "r"
+  }
+ ],
+ "texts": [
+  {
+   "x": 60,
+   "y": 680,
+   "text": "Order of app.use lines = order of the stations. Forget next() and the request hangs.",
+   "size": 16,
+   "color": "yellow",
+   "anchor": "start"
+  }
+ ],
+ "legend": [
+  {
+   "shape": "box",
+   "color": "blue",
+   "text": "global"
+  },
+  {
+   "shape": "box",
+   "color": "orange",
+   "text": "route guards"
+  },
+  {
+   "shape": "arrow",
+   "color": "red",
+   "text": "error path"
+  }
+ ]
+}

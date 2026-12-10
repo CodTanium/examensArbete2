@@ -1,0 +1,113 @@
+{
+ "title": "Defense in layers",
+ "subtitle": "A request must pass every ring before it touches the data.",
+ "width": 1400,
+ "height": 820,
+ "nodes": [
+  {
+   "id": "l1",
+   "x": 100,
+   "y": 170,
+   "w": 1200,
+   "h": 70,
+   "title": "HTTPS (reverse proxy) — passwords and tokens travel encrypted",
+   "sub": "",
+   "color": "gray",
+   "shape": "box",
+   "size": 15
+  },
+  {
+   "id": "l2",
+   "x": 160,
+   "y": 255,
+   "w": 1080,
+   "h": 70,
+   "title": "helmet headers · CORS allow-list · body limit 10 kb",
+   "sub": "",
+   "color": "blue",
+   "shape": "box",
+   "size": 15
+  },
+  {
+   "id": "l3",
+   "x": 220,
+   "y": 340,
+   "w": 960,
+   "h": 70,
+   "title": "rate limit on login/register (429)",
+   "sub": "",
+   "color": "cyan",
+   "shape": "box",
+   "size": 15
+  },
+  {
+   "id": "l4",
+   "x": 280,
+   "y": 425,
+   "w": 840,
+   "h": 70,
+   "title": "validation: types (no {$gt:''}), allow-lists, pick fields (no mass assignment)",
+   "sub": "",
+   "color": "yellow",
+   "shape": "box",
+   "size": 15
+  },
+  {
+   "id": "l5",
+   "x": 340,
+   "y": 510,
+   "w": 720,
+   "h": 70,
+   "title": "requireAuth (401) · requireRole / ownership (403)",
+   "sub": "",
+   "color": "orange",
+   "shape": "box",
+   "size": 15
+  },
+  {
+   "id": "l6",
+   "x": 400,
+   "y": 595,
+   "w": 600,
+   "h": 80,
+   "title": "DATA: bcrypt hashes · select:false · toJSON removes password",
+   "sub": "",
+   "color": "green",
+   "shape": "cyl",
+   "size": 15
+  }
+ ],
+ "arrows": [],
+ "texts": [
+  {
+   "x": 60,
+   "y": 712,
+   "text": "Secrets (JWT_SECRET) live in the environment, never in git, never in the token payload.",
+   "size": 16,
+   "color": "yellow",
+   "anchor": "start"
+  }
+ ],
+ "legend": [
+  {
+   "shape": "box",
+   "color": "blue",
+   "text": "transport + headers"
+  },
+  {
+   "shape": "box",
+   "color": "yellow",
+   "text": "input"
+  },
+  {
+   "shape": "box",
+   "color": "orange",
+   "text": "access"
+  },
+  {
+   "shape": "cyl",
+   "color": "green",
+   "text": "data"
+  }
+ ]
+}
