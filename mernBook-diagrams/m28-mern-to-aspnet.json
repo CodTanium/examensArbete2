@@ -1,0 +1,229 @@
+{
+ "title": "Same house, different bricks",
+ "subtitle": "mernLab (left) and your ASP.NET Core exam project (right): the same layers, one twin per part.",
+ "width": 1400,
+ "height": 860,
+ "zones": [
+  {
+   "id": "l",
+   "x": 40,
+   "y": 150,
+   "w": 560,
+   "h": 590,
+   "label": "mernLab (Node)",
+   "sub": "what you practise",
+   "color": "green"
+  },
+  {
+   "id": "r",
+   "x": 800,
+   "y": 150,
+   "w": 560,
+   "h": 590,
+   "label": "exam project (ASP.NET Core .NET 10)",
+   "sub": "what you build",
+   "color": "blue"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "l1",
+   "x": 70,
+   "y": 210,
+   "w": 500,
+   "h": 70,
+   "title": "React client (api.js, AuthContext)",
+   "sub": "",
+   "color": "cyan",
+   "shape": "box",
+   "size": 15
+  },
+  {
+   "id": "l2",
+   "x": 70,
+   "y": 300,
+   "w": 500,
+   "h": 70,
+   "title": "app.js middleware line",
+   "sub": "",
+   "color": "green",
+   "shape": "box",
+   "size": 15
+  },
+  {
+   "id": "l3",
+   "x": 70,
+   "y": 390,
+   "w": 500,
+   "h": 70,
+   "title": "requireAuth / requireRole('admin')",
+   "sub": "",
+   "color": "orange",
+   "shape": "box",
+   "size": 15
+  },
+  {
+   "id": "l4",
+   "x": 70,
+   "y": 480,
+   "w": 500,
+   "h": 70,
+   "title": "routes + controllers",
+   "sub": "",
+   "color": "green",
+   "shape": "box",
+   "size": 15
+  },
+  {
+   "id": "l5",
+   "x": 70,
+   "y": 570,
+   "w": 500,
+   "h": 70,
+   "title": "Mongoose models",
+   "sub": "",
+   "color": "purple",
+   "shape": "box",
+   "size": 15
+  },
+  {
+   "id": "l6",
+   "x": 70,
+   "y": 660,
+   "w": 500,
+   "h": 60,
+   "title": "MongoDB",
+   "sub": "",
+   "color": "green",
+   "shape": "pill",
+   "size": 15
+  },
+  {
+   "id": "r1",
+   "x": 830,
+   "y": 210,
+   "w": 500,
+   "h": 70,
+   "title": "the SAME React client (+ TypeScript)",
+   "sub": "",
+   "color": "cyan",
+   "shape": "box",
+   "size": 15
+  },
+  {
+   "id": "r2",
+   "x": 830,
+   "y": 300,
+   "w": 500,
+   "h": 70,
+   "title": "Program.cs pipeline",
+   "sub": "",
+   "color": "blue",
+   "shape": "box",
+   "size": 15
+  },
+  {
+   "id": "r3",
+   "x": 830,
+   "y": 390,
+   "w": 500,
+   "h": 70,
+   "title": "[Authorize] / [Authorize(Roles = \"admin\")]",
+   "sub": "",
+   "color": "orange",
+   "shape": "box",
+   "size": 15
+  },
+  {
+   "id": "r4",
+   "x": 830,
+   "y": 480,
+   "w": 500,
+   "h": 70,
+   "title": "Controllers or Minimal API",
+   "sub": "",
+   "color": "blue",
+   "shape": "box",
+   "size": 15
+  },
+  {
+   "id": "r5",
+   "x": 830,
+   "y": 570,
+   "w": 500,
+   "h": 70,
+   "title": "EF Core entities + DbContext + migrations",
+   "sub": "",
+   "color": "purple",
+   "shape": "box",
+   "size": 15
+  },
+  {
+   "id": "r6",
+   "x": 830,
+   "y": 660,
+   "w": 500,
+   "h": 60,
+   "title": "PostgreSQL / SQL Server",
+   "sub": "",
+   "color": "blue",
+   "shape": "pill",
+   "size": 15
+  }
+ ],
+ "arrows": [
+  {
+   "from": "l1",
+   "to": "r1",
+   "label": "same",
+   "color": "cyan"
+  },
+  {
+   "from": "l2",
+   "to": "r2",
+   "label": "twin",
+   "color": "gray"
+  },
+  {
+   "from": "l3",
+   "to": "r3",
+   "label": "401 / 403 same",
+   "color": "orange"
+  },
+  {
+   "from": "l4",
+   "to": "r4",
+   "label": "twin",
+   "color": "gray"
+  },
+  {
+   "from": "l5",
+   "to": "r5",
+   "label": "translate",
+   "color": "purple"
+  },
+  {
+   "from": "l6",
+   "to": "r6",
+   "label": "translate",
+   "color": "gray"
+  }
+ ],
+ "legend": [
+  {
+   "shape": "zone",
+   "color": "green",
+   "text": "practice"
+  },
+  {
+   "shape": "zone",
+   "color": "blue",
+   "text": "exam"
+  },
+  {
+   "shape": "arrow",
+   "color": "orange",
+   "text": "same rule"
+  }
+ ]
+}
