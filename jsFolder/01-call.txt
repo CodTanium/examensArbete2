@@ -1,0 +1,72 @@
+01-call.txt  ·  JavaScript: .call()
+Date: 2026-12-10
+Background: lesson in teach mode (red line, picture, real case, traps, check question),
+            written for the owner's way of learning (dyslexia + ADHD: one idea at a time, short chunks).
+Links: next: 02-this.txt · code: test.js
+==========================================================================================
+
+HOW THESE LESSONS ARE WRITTEN (the owner's learning profile)
+- Dyslexia + ADHD: one idea at a time, a TL;DR first, short chunks, no walls of text.
+- Teach mode: red line -> picture (analogy or drawing) -> real case -> check question.
+- Analogies work best (like the Nginx "box on an assembly line").
+- Easy English. Use the owner's own code when possible.
+
+------------------------------------------------------------------------------------------
+RED LINE
+.call() runs a function RIGHT NOW and lets YOU choose what `this` is inside it.
+
+    fn.call(thisValue, arg1, arg2, ...)
+
+------------------------------------------------------------------------------------------
+PICTURE: the borrowed stamp
+A function is a STAMP that says "Hello, I am ___". The blank is `this`.
+Normally the stamp fills the blank with its owner.
+.call() lets you HAND the stamp to someone else: "stamp it with YOUR name."
+
+    greet  --.call(anna)-->  "Hi, I am Anna"
+    greet  --.call(bob) -->  "Hi, I am Bob"
+           (same function, different "this")
+
+------------------------------------------------------------------------------------------
+REAL CASE (paste into test.js)
+
+    function greet(greeting) {
+      return greeting + ", I am " + this.name;
+    }
+
+    const anna = { name: "Anna" };
+    const bob  = { name: "Bob" };
+
+    console.log(greet.call(anna, "Hi"));    // Hi, I am Anna
+    console.log(greet.call(bob, "Hello"));  // Hello, I am Bob
+
+- The first argument (anna) becomes `this`.
+- The other arguments ("Hi") are normal parameters.
+
+Borrowing a method (the most common real use):
+
+    const dog = { name: "Rex", speak() { return this.name + " says woof"; } };
+    const cat = { name: "Tom" };
+
+    console.log(dog.speak.call(cat));  // Tom says woof
+
+The cat has no speak(), so it borrows the dog's.
+
+------------------------------------------------------------------------------------------
+TWO TRAPS
+1. Arrow functions ignore .call()'s `this`. They have no `this` of their own; they keep the outer one.
+2. call / apply / bind look the same:
+     call(obj, a, b)    runs now, arguments with commas
+     apply(obj, [a, b]) runs now, arguments in an ARRAY
+     bind(obj)          does NOT run; RETURNS a new function for later
+
+MEMORY HOOK:  Call = Commas · Apply = Array · Bind = Back later
+
+------------------------------------------------------------------------------------------
+CHECK QUESTION
+What does this print, and why?
+
+    function show() { return this.x; }
+    console.log(show.call({ x: 42 }));
+
+(Answer: 42, because .call() makes { x: 42 } the `this` inside show.)

@@ -1,0 +1,80 @@
+02-this.txt  ·  JavaScript: the keyword `this`
+Date: 2026-12-10
+Background: lesson in teach mode (red line, picture, real case, traps, check question),
+            same learning profile as 01-call.txt (dyslexia + ADHD: one idea at a time, short chunks).
+Links: before: 01-call.txt · code: test.js
+==========================================================================================
+
+RED LINE
+`this` = "WHO called me?"
+It is not decided where the function is WRITTEN. It is decided where the function is CALLED.
+Look LEFT of the dot at the moment of the call.
+
+------------------------------------------------------------------------------------------
+PICTURE: the word "I" on a phone
+A script says "Hello, I am ___ speaking."
+The script is the same for everyone. "I" means whoever is holding the phone right now.
+
+    anna.speak()   ->  the holder is anna  ->  this = anna
+    bob.speak()    ->  the holder is bob   ->  this = bob
+    speak()        ->  nobody holds it     ->  this = undefined (strict) / window (old mode)
+
+------------------------------------------------------------------------------------------
+THE 4 RULES (check them from top to bottom; the first match wins)
+
+    | # | How it is called         | this =                        |
+    |---|--------------------------|-------------------------------|
+    | 1 | new Person()             | the brand-new object          |
+    | 2 | fn.call(obj) / apply /   | obj (you choose it)           |
+    |   | bind                     |                               |
+    | 3 | obj.fn()                 | obj (left of the dot)         |
+    | 4 | fn()  (plain call)       | undefined in strict mode,     |
+    |   |                          | the global object otherwise   |
+
+    Special: arrow functions skip all 4 rules. They take `this` from the code around them.
+
+------------------------------------------------------------------------------------------
+REAL CASE (paste into test.js)
+
+    const anna = {
+      name: "Anna",
+      speak() { return "I am " + this.name; }
+    };
+
+    console.log(anna.speak());          // I am Anna       (rule 3: left of the dot)
+
+    const bob = { name: "Bob", speak: anna.speak };
+    console.log(bob.speak());           // I am Bob        (same function, new holder)
+
+    const lost = anna.speak;
+    console.log(lost());                // error or "I am undefined" (rule 4: no dot!)
+
+    console.log(anna.speak.call(bob));  // I am Bob        (rule 2: see 01-call.txt)
+
+    function Person(name) { this.name = name; }
+    const p = new Person("Sara");
+    console.log(p.name);                // Sara            (rule 1: new)
+
+------------------------------------------------------------------------------------------
+TWO TRAPS
+1. Losing `this`: passing a method as a callback loses its dot.
+       setTimeout(anna.speak, 100);          // this is lost
+       setTimeout(() => anna.speak(), 100);  // fix: keep the dot
+       setTimeout(anna.speak.bind(anna), 100); // fix: bind it
+
+2. Arrow function as a method:
+       const x = { name: "X", hi: () => this.name };
+       x.hi();   // undefined: the arrow took `this` from OUTSIDE the object
+
+MEMORY HOOK:  "this = who's holding the phone"  ·  look LEFT of the dot
+
+------------------------------------------------------------------------------------------
+CHECK QUESTION
+What does this print, and why?
+
+    const car = { brand: "Volvo", show() { return this.brand; } };
+    const f = car.show;
+    console.log(car.show());
+    console.log(f());
+
+(Answer: "Volvo", then undefined or an error, because f() has no dot, so nobody holds the phone.)
