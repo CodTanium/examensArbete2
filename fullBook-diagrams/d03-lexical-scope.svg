@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="800" viewBox="0 0 1400 800">
+<defs>
+<radialGradient id="bg" cx="50%" cy="35%" r="80%"><stop offset="0" stop-color="#0d1f4a"/><stop offset="1" stop-color="#030817"/></radialGradient>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity=".035"/></pattern>
+<filter id="glow" filterUnits="userSpaceOnUse" x="0" y="0" width="1400" height="800"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<marker id="m22c55e" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#22c55e"/></marker>
+<marker id="mef4444" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ef4444"/></marker>
+</defs>
+<style>text{font-family:'Segoe UI',Arial,sans-serif}.mono{font-family:Consolas,'Cascadia Mono',monospace}</style>
+<rect width="100%" height="100%" fill="url(#bg)"/><rect width="100%" height="100%" fill="url(#grid)"/>
+<text x="700" y="54" font-size="38" font-weight="800" fill="#f8fafc" text-anchor="middle" filter="url(#glow)">Lexical scope: boxes inside boxes</text>
+<text x="700" y="88" font-size="18" fill="#67e8f9" text-anchor="middle">Code can look OUT of its box into every outer box, never INTO an inner one. Where code is WRITTEN decides it.</text>
+<rect x="40" y="150" width="1320" height="520" rx="18" fill="#3b82f6" fill-opacity=".06" stroke="#3b82f6" stroke-width="2.5" filter="url(#glow)"/>
+<rect x="56" y="135" width="130.4" height="30" rx="9" fill="#3b82f6"/>
+<text x="69" y="156" font-size="15" font-weight="800" fill="#06102a">GLOBAL scope</text>
+<text x="60" y="186" font-size="13.5" fill="#cbd5e1" font-style="italic">let x = 10;</text>
+<rect x="340" y="220" width="980" height="410" rx="18" fill="#a855f7" fill-opacity=".06" stroke="#a855f7" stroke-width="2.5" filter="url(#glow)"/>
+<rect x="356" y="205" width="226.1" height="30" rx="9" fill="#a855f7"/>
+<text x="369" y="226" font-size="15" font-weight="800" fill="#06102a">FUNCTION halve(n) scope</text>
+<text x="360" y="256" font-size="13.5" fill="#cbd5e1" font-style="italic">parameter n, let result</text>
+<rect x="720" y="300" width="560" height="290" rx="18" fill="#14b8a6" fill-opacity=".06" stroke="#14b8a6" stroke-width="2.5" filter="url(#glow)"/>
+<rect x="736" y="285" width="156.5" height="30" rx="9" fill="#14b8a6"/>
+<text x="749" y="306" font-size="15" font-weight="800" fill="#06102a">BLOCK { } scope</text>
+<text x="740" y="336" font-size="13.5" fill="#cbd5e1" font-style="italic">let y = 1;</text>
+<path d="M760,450 L640,350" fill="none" stroke="#22c55e" stroke-width="3" stroke-linejoin="round" marker-end="url(#m22c55e)" filter="url(#glow)"/>
+<path d="M1000,390 L1000,200 L190,200 L190,260" fill="none" stroke="#22c55e" stroke-width="3" stroke-linejoin="round" marker-end="url(#m22c55e)" filter="url(#glow)"/>
+<path d="M300,575 L720,575" fill="none" stroke="#ef4444" stroke-width="3" stroke-linejoin="round" stroke-dasharray="8 6" marker-end="url(#mef4444)" filter="url(#glow)"/>
+<rect x="80" y="260" width="220" height="100" rx="10" fill="#0b1736" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="190" y="303.8" font-size="17" font-weight="700" fill="#f8fafc" text-anchor="middle">x = 10</text>
+<text x="190" y="326.1" font-size="13.5" fill="#cbd5e1" text-anchor="middle">global binding</text>
+<rect x="380" y="300" width="260" height="100" rx="10" fill="#0b1736" stroke="#a855f7" stroke-width="1.5"/>
+<text x="510" y="343.8" font-size="17" font-weight="700" fill="#f8fafc" text-anchor="middle">n = 100</text>
+<text x="510" y="366.1" font-size="13.5" fill="#cbd5e1" text-anchor="middle">parameter of halve</text>
+<rect x="760" y="390" width="480" height="120" rx="10" fill="#f59e0b" fill-opacity=".10" stroke="#f59e0b" stroke-width="2"/>
+<text x="1000" y="439.5" font-size="28" text-anchor="middle">📝</text>
+<text x="1000" y="461.8" font-size="17" font-weight="700" fill="#f8fafc" text-anchor="middle">console.log(y + n + x)</text>
+<text x="1000" y="484.1" font-size="13.5" fill="#cbd5e1" text-anchor="middle">looks up y, then n, then x</text>
+<rect x="80" y="520" width="220" height="110" rx="10" fill="#ef4444" fill-opacity=".10" stroke="#ef4444" stroke-width="2"/>
+<text x="190" y="556.6" font-size="28" text-anchor="middle">⚠️</text>
+<text x="190" y="577.1" font-size="15" font-weight="700" fill="#f8fafc" text-anchor="middle">console.log(y)</text>
+<text x="190" y="598.8" font-size="13.5" fill="#cbd5e1" text-anchor="middle">at global level →</text>
+<text x="190" y="617" font-size="13.5" fill="#cbd5e1" text-anchor="middle">ReferenceError</text>
+<rect x="564.7" y="387" width="270.6" height="27" rx="9" fill="#071233" stroke="#22c55e" stroke-width="1.5"/>
+<text x="700" y="405" font-size="13.5" font-weight="700" fill="#f8fafc" text-anchor="middle">not in block → look out: n found</text>
+<circle cx="549.7" cy="400" r="13" fill="#22c55e" stroke="#030817" stroke-width="2"/>
+<text x="549.7" y="405" font-size="14" font-weight="800" fill="#06102a" text-anchor="middle">2</text>
+<rect x="314.5" y="187" width="160.9" height="27" rx="9" fill="#071233" stroke="#22c55e" stroke-width="1.5"/>
+<text x="395" y="205" font-size="13.5" font-weight="700" fill="#f8fafc" text-anchor="middle">out again: x found</text>
+<circle cx="299.5" cy="200" r="13" fill="#22c55e" stroke="#030817" stroke-width="2"/>
+<text x="299.5" y="205" font-size="14" font-weight="800" fill="#06102a" text-anchor="middle">3</text>
+<rect x="449.1" y="562" width="121.8" height="27" rx="9" fill="#071233" stroke="#ef4444" stroke-width="1.5"/>
+<text x="510" y="580" font-size="13.5" font-weight="700" fill="#f8fafc" text-anchor="middle">can't look IN</text>
+<text x="760" y="560" font-size="14" fill="#14b8a6" text-anchor="start">1 y is found in its own block</text>
+<rect x="20" y="726" width="1360" height="44" rx="12" fill="#071233" stroke="#1e3a8a" stroke-width="1.5"/>
+<rect x="389.6" y="738" width="30" height="20" rx="4" fill="#3b82f6" fill-opacity=".08" stroke="#3b82f6" stroke-width="2.5"/>
+<text x="429.6" y="753" font-size="14" fill="#e2e8f0">scope (box)</text>
+<rect x="535.7" y="738" width="30" height="20" rx="5" fill="#a855f7" fill-opacity=".3" stroke="#a855f7" stroke-width="2"/>
+<text x="575.7" y="753" font-size="14" fill="#e2e8f0">binding</text>
+<path d="M652.7,748 L682.7,748" stroke="#22c55e" stroke-width="3" marker-end="url(#m22c55e)"/>
+<text x="692.7" y="753" font-size="14" fill="#e2e8f0">lookup goes outward</text>
+<path d="M857,748 L887,748" stroke="#ef4444" stroke-width="3" stroke-dasharray="6 4" marker-end="url(#mef4444)"/>
+<text x="897" y="753" font-size="14" fill="#e2e8f0">never inward</text>
+</svg>

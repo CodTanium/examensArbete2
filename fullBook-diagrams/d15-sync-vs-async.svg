@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="800" viewBox="0 0 1400 800">
+<defs>
+<radialGradient id="bg" cx="50%" cy="35%" r="80%"><stop offset="0" stop-color="#0d1f4a"/><stop offset="1" stop-color="#030817"/></radialGradient>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity=".035"/></pattern>
+<filter id="glow" filterUnits="userSpaceOnUse" x="0" y="0" width="1400" height="800"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<marker id="m94a3b8" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"/></marker>
+<marker id="m22c55e" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#22c55e"/></marker>
+</defs>
+<style>text{font-family:'Segoe UI',Arial,sans-serif}.mono{font-family:Consolas,'Cascadia Mono',monospace}</style>
+<rect width="100%" height="100%" fill="url(#bg)"/><rect width="100%" height="100%" fill="url(#grid)"/>
+<text x="700" y="54" font-size="38" font-weight="800" fill="#f8fafc" text-anchor="middle" filter="url(#glow)">Two network requests: three ways to wait</text>
+<text x="700" y="88" font-size="18" fill="#67e8f9" text-anchor="middle">Time runs left → right. Thick bars = the program is busy; dashed = waiting for the network.</text>
+<rect x="30" y="150" width="1340" height="160" rx="18" fill="#ef4444" fill-opacity=".06" stroke="#ef4444" stroke-width="2.5" filter="url(#glow)"/>
+<rect x="46" y="135" width="382.7" height="30" rx="9" fill="#ef4444"/>
+<text x="59" y="156" font-size="15" font-weight="800" fill="#06102a">1 SYNCHRONOUS: one thread, waits for each</text>
+<text x="50" y="186" font-size="13.5" fill="#cbd5e1" font-style="italic"></text>
+<rect x="30" y="330" width="1340" height="170" rx="18" fill="#a855f7" fill-opacity=".06" stroke="#a855f7" stroke-width="2.5" filter="url(#glow)"/>
+<rect x="46" y="315" width="539.3" height="30" rx="9" fill="#a855f7"/>
+<text x="59" y="336" font-size="15" font-weight="800" fill="#06102a">2 TWO THREADS: each waits on its own (harder to coordinate)</text>
+<text x="50" y="366" font-size="13.5" fill="#cbd5e1" font-style="italic"></text>
+<rect x="30" y="520" width="1340" height="160" rx="18" fill="#22c55e" fill-opacity=".06" stroke="#22c55e" stroke-width="2.5" filter="url(#glow)"/>
+<rect x="46" y="505" width="556.7" height="30" rx="9" fill="#22c55e"/>
+<text x="59" y="526" font-size="15" font-weight="800" fill="#06102a">3 ASYNCHRONOUS: start both, get called back when each is done</text>
+<text x="50" y="556" font-size="13.5" fill="#cbd5e1" font-style="italic"></text>
+<path d="M200,240 L210,240" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" marker-end="url(#m94a3b8)" filter="url(#glow)"/>
+<path d="M590,240 L600,240" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" marker-end="url(#m94a3b8)" filter="url(#glow)"/>
+<path d="M740,240 L750,240" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" marker-end="url(#m94a3b8)" filter="url(#glow)"/>
+<path d="M1130,240 L1140,240" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" marker-end="url(#m94a3b8)" filter="url(#glow)"/>
+<path d="M590,415 L600,440" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" marker-end="url(#m94a3b8)" filter="url(#glow)"/>
+<path d="M590,470 L600,440" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" marker-end="url(#m94a3b8)" filter="url(#glow)"/>
+<path d="M590,610 L600,610" fill="none" stroke="#22c55e" stroke-width="3" stroke-linejoin="round" marker-end="url(#m22c55e)" filter="url(#glow)"/>
+<rect x="60" y="210" width="140" height="60" rx="10" fill="#0b1736" stroke="#f59e0b" stroke-width="1.5"/>
+<text x="130" y="244.1" font-size="14" font-weight="700" fill="#f8fafc" text-anchor="middle">start A</text>
+<rect x="210" y="210" width="380" height="60" rx="10" fill="#94a3b8" fill-opacity=".05" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="6 5"/>
+<text x="400" y="244.1" font-size="14" font-weight="700" fill="#f8fafc" text-anchor="middle">waiting for A … blocked</text>
+<rect x="600" y="210" width="140" height="60" rx="10" fill="#0b1736" stroke="#f59e0b" stroke-width="1.5"/>
+<text x="670" y="244.1" font-size="14" font-weight="700" fill="#f8fafc" text-anchor="middle">start B</text>
+<rect x="750" y="210" width="380" height="60" rx="10" fill="#94a3b8" fill-opacity=".05" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="6 5"/>
+<text x="940" y="244.1" font-size="14" font-weight="700" fill="#f8fafc" text-anchor="middle">waiting for B … blocked</text>
+<rect x="1140" y="210" width="200" height="60" rx="30" fill="#ef4444" fill-opacity=".22" stroke="#ef4444" stroke-width="2" filter="url(#glow)"/>
+<text x="1240" y="244.1" font-size="14" font-weight="700" fill="#f8fafc" text-anchor="middle">done (slow)</text>
+<rect x="60" y="390" width="140" height="50" rx="10" fill="#0b1736" stroke="#f59e0b" stroke-width="1.5"/>
+<text x="130" y="418.8" font-size="13" font-weight="700" fill="#f8fafc" text-anchor="middle">thread 1: A</text>
+<rect x="210" y="390" width="380" height="50" rx="10" fill="#94a3b8" fill-opacity=".05" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="6 5"/>
+<text x="400" y="418.8" font-size="13" font-weight="700" fill="#f8fafc" text-anchor="middle">waiting for A</text>
+<rect x="60" y="445" width="140" height="50" rx="10" fill="#0b1736" stroke="#f59e0b" stroke-width="1.5"/>
+<text x="130" y="473.8" font-size="13" font-weight="700" fill="#f8fafc" text-anchor="middle">thread 2: B</text>
+<rect x="210" y="445" width="380" height="50" rx="10" fill="#94a3b8" fill-opacity=".05" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="6 5"/>
+<text x="400" y="473.8" font-size="13" font-weight="700" fill="#f8fafc" text-anchor="middle">waiting for B</text>
+<rect x="600" y="410" width="200" height="60" rx="30" fill="#a855f7" fill-opacity=".22" stroke="#a855f7" stroke-width="2" filter="url(#glow)"/>
+<text x="700" y="444.1" font-size="14" font-weight="700" fill="#f8fafc" text-anchor="middle">done</text>
+<rect x="60" y="580" width="140" height="60" rx="10" fill="#0b1736" stroke="#f59e0b" stroke-width="1.5"/>
+<text x="130" y="614.1" font-size="14" font-weight="700" fill="#f8fafc" text-anchor="middle">start A+B</text>
+<rect x="210" y="580" width="380" height="60" rx="10" fill="#0b1736" stroke="#22c55e" stroke-width="1.5"/>
+<text x="400" y="614.1" font-size="14" font-weight="700" fill="#f8fafc" text-anchor="middle">free for other work ✓</text>
+<rect x="600" y="580" width="200" height="60" rx="30" fill="#22c55e" fill-opacity=".22" stroke="#22c55e" stroke-width="2" filter="url(#glow)"/>
+<text x="700" y="614.1" font-size="14" font-weight="700" fill="#f8fafc" text-anchor="middle">callbacks run</text>
+<text x="830" y="610" font-size="16" fill="#facc15" text-anchor="start">JavaScript does 3: one thread, never blocked.</text>
+<rect x="20" y="726" width="1360" height="44" rx="12" fill="#071233" stroke="#1e3a8a" stroke-width="1.5"/>
+<rect x="546.4" y="738" width="30" height="20" rx="5" fill="#f59e0b" fill-opacity=".3" stroke="#f59e0b" stroke-width="2"/>
+<text x="586.4" y="753" font-size="14" fill="#e2e8f0">busy</text>
+<rect x="641.5" y="738" width="30" height="20" rx="4" fill="none" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="4 3"/>
+<text x="681.5" y="753" font-size="14" fill="#e2e8f0">waiting</text>
+<rect x="758.5" y="739" width="30" height="18" rx="9" fill="#22c55e" fill-opacity=".3" stroke="#22c55e" stroke-width="2"/>
+<text x="798.5" y="753" font-size="14" fill="#e2e8f0">done</text>
+</svg>

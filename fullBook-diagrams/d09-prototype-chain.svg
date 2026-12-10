@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="760" viewBox="0 0 1400 760">
+<defs>
+<radialGradient id="bg" cx="50%" cy="35%" r="80%"><stop offset="0" stop-color="#0d1f4a"/><stop offset="1" stop-color="#030817"/></radialGradient>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity=".035"/></pattern>
+<filter id="glow" filterUnits="userSpaceOnUse" x="0" y="0" width="1400" height="760"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<marker id="mf59e0b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f59e0b"/></marker>
+</defs>
+<style>text{font-family:'Segoe UI',Arial,sans-serif}.mono{font-family:Consolas,'Cascadia Mono',monospace}</style>
+<rect width="100%" height="100%" fill="url(#bg)"/><rect width="100%" height="100%" fill="url(#grid)"/>
+<text x="700" y="54" font-size="38" font-weight="800" fill="#f8fafc" text-anchor="middle" filter="url(#glow)">The prototype chain: ask, then ask the parent</text>
+<text x="700" y="88" font-size="18" fill="#67e8f9" text-anchor="middle">A missing property is looked up in the prototype, then in ITS prototype, until null.</text>
+<path d="M280,310 L420,310" fill="none" stroke="#f59e0b" stroke-width="3" stroke-linejoin="round" marker-end="url(#mf59e0b)" filter="url(#glow)"/>
+<path d="M680,310 L820,310" fill="none" stroke="#f59e0b" stroke-width="3" stroke-linejoin="round" marker-end="url(#mf59e0b)" filter="url(#glow)"/>
+<path d="M1080,310 L1200,310" fill="none" stroke="#f59e0b" stroke-width="3" stroke-linejoin="round" marker-end="url(#mf59e0b)" filter="url(#glow)"/>
+<rect x="40" y="230" width="240" height="160" rx="14" fill="#22d3ee" fill-opacity=".16" stroke="#22d3ee" stroke-width="2" filter="url(#glow)"/>
+<text x="160" y="303.8" font-size="17" font-weight="700" fill="#f8fafc" text-anchor="middle">killerRabbit</text>
+<text x="160" y="326.1" font-size="13.5" fill="#cbd5e1" text-anchor="middle">own: type = &quot;killer&quot;</text>
+<rect x="420" y="230" width="260" height="160" rx="10" fill="#0b1736" stroke="#a855f7" stroke-width="1.5"/>
+<text x="550" y="303.8" font-size="17" font-weight="700" fill="#f8fafc" text-anchor="middle">Rabbit.prototype</text>
+<text x="550" y="326.1" font-size="13.5" fill="#cbd5e1" text-anchor="middle">speak(line)</text>
+<rect x="820" y="230" width="260" height="160" rx="10" fill="#0b1736" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="950" y="294.7" font-size="17" font-weight="700" fill="#f8fafc" text-anchor="middle">Object.prototype</text>
+<text x="950" y="317" font-size="13.5" fill="#cbd5e1" text-anchor="middle">toString()</text>
+<text x="950" y="335.2" font-size="13.5" fill="#cbd5e1" text-anchor="middle">hasOwnProperty()</text>
+<rect x="1200" y="260" width="160" height="100" rx="50" fill="#94a3b8" fill-opacity=".22" stroke="#94a3b8" stroke-width="2" filter="url(#glow)"/>
+<text x="1280" y="303.8" font-size="17" font-weight="700" fill="#f8fafc" text-anchor="middle">null</text>
+<text x="1280" y="326.1" font-size="13.5" fill="#cbd5e1" text-anchor="middle">end of the chain</text>
+<rect x="40" y="470" width="400" height="110" rx="10" fill="#22c55e" fill-opacity=".10" stroke="#22c55e" stroke-width="2"/>
+<text x="240" y="515.7" font-size="28" text-anchor="middle">🔍</text>
+<text x="240" y="536.2" font-size="15" font-weight="700" fill="#f8fafc" text-anchor="middle">killerRabbit.speak(&quot;SKREEE!&quot;)</text>
+<text x="240" y="557.9" font-size="13.5" fill="#cbd5e1" text-anchor="middle">1 not own → 2 found in Rabbit.prototype</text>
+<rect x="480" y="470" width="400" height="110" rx="10" fill="#22c55e" fill-opacity=".10" stroke="#22c55e" stroke-width="2"/>
+<text x="680" y="515.7" font-size="28" text-anchor="middle">🔍</text>
+<text x="680" y="536.2" font-size="15" font-weight="700" fill="#f8fafc" text-anchor="middle">killerRabbit.toString()</text>
+<text x="680" y="557.9" font-size="13.5" fill="#cbd5e1" text-anchor="middle">1 not own → 2 not there → 3 Object.prototype</text>
+<rect x="920" y="470" width="400" height="110" rx="10" fill="#ef4444" fill-opacity=".10" stroke="#ef4444" stroke-width="2"/>
+<text x="1120" y="515.7" font-size="28" text-anchor="middle">🔍</text>
+<text x="1120" y="536.2" font-size="15" font-weight="700" fill="#f8fafc" text-anchor="middle">killerRabbit.fly</text>
+<text x="1120" y="557.9" font-size="13.5" fill="#cbd5e1" text-anchor="middle">… → null → undefined</text>
+<rect x="289.1" y="297" width="121.8" height="27" rx="9" fill="#071233" stroke="#f59e0b" stroke-width="1.5"/>
+<text x="350" y="315" font-size="13.5" font-weight="700" fill="#f8fafc" text-anchor="middle">[[Prototype]]</text>
+<circle cx="274.1" cy="310" r="13" fill="#f59e0b" stroke="#030817" stroke-width="2"/>
+<text x="274.1" y="315" font-size="14" font-weight="800" fill="#06102a" text-anchor="middle">1</text>
+<rect x="689.1" y="297" width="121.8" height="27" rx="9" fill="#071233" stroke="#f59e0b" stroke-width="1.5"/>
+<text x="750" y="315" font-size="13.5" font-weight="700" fill="#f8fafc" text-anchor="middle">[[Prototype]]</text>
+<circle cx="674.1" cy="310" r="13" fill="#f59e0b" stroke="#030817" stroke-width="2"/>
+<text x="674.1" y="315" font-size="14" font-weight="800" fill="#06102a" text-anchor="middle">2</text>
+<circle cx="1140" cy="310" r="13" fill="#f59e0b" stroke="#030817" stroke-width="2"/>
+<text x="1140" y="315" font-size="14" font-weight="800" fill="#06102a" text-anchor="middle">3</text>
+<text x="40" y="640" font-size="15" fill="#facc15" text-anchor="start">class Rabbit { speak(line) {...} }  →  methods live ONCE on Rabbit.prototype, shared by every rabbit.</text>
+<rect x="20" y="686" width="1360" height="44" rx="12" fill="#071233" stroke="#1e3a8a" stroke-width="1.5"/>
+<rect x="404.4" y="698" width="30" height="20" rx="5" fill="#a855f7" fill-opacity=".3" stroke="#a855f7" stroke-width="2"/>
+<text x="444.4" y="713" font-size="14" fill="#e2e8f0">prototype object</text>
+<path d="M586.9,708 L616.9,708" stroke="#f59e0b" stroke-width="3" marker-end="url(#mf59e0b)"/>
+<text x="626.9" y="713" font-size="14" fill="#e2e8f0">lookup goes up the chain</text>
+<rect x="827.6" y="698" width="30" height="20" rx="5" fill="#22c55e" fill-opacity=".3" stroke="#22c55e" stroke-width="2"/>
+<text x="867.6" y="713" font-size="14" fill="#e2e8f0">lookup example</text>
+</svg>

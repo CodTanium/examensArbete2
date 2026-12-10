@@ -1,0 +1,266 @@
+{
+ "title": "Breadth-first search: rings around the start",
+ "subtitle": "findRoute(graph, \"Post Office\", \"Daria's House\"): the work list grows ring by ring; the first ring that reaches the goal wins = shortest route.",
+ "width": 1400,
+ "height": 820,
+ "zones": [
+  {
+   "id": "r0",
+   "x": 30,
+   "y": 150,
+   "w": 220,
+   "h": 520,
+   "label": "ring 0",
+   "sub": "",
+   "color": "cyan"
+  },
+  {
+   "id": "r1",
+   "x": 280,
+   "y": 150,
+   "w": 260,
+   "h": 520,
+   "label": "ring 1",
+   "sub": "",
+   "color": "purple"
+  },
+  {
+   "id": "r2",
+   "x": 570,
+   "y": 150,
+   "w": 300,
+   "h": 520,
+   "label": "ring 2",
+   "sub": "",
+   "color": "blue"
+  },
+  {
+   "id": "r3",
+   "x": 900,
+   "y": 150,
+   "w": 260,
+   "h": 520,
+   "label": "ring 3",
+   "sub": "",
+   "color": "teal"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "po",
+   "x": 55,
+   "y": 370,
+   "w": 170,
+   "h": 80,
+   "title": "Post Office",
+   "sub": "start",
+   "color": "cyan",
+   "shape": "pill",
+   "size": 15
+  },
+  {
+   "id": "al",
+   "x": 305,
+   "y": 250,
+   "w": 210,
+   "h": 80,
+   "title": "Alice's House",
+   "sub": "",
+   "color": "purple",
+   "shape": "pill",
+   "size": 15
+  },
+  {
+   "id": "mk",
+   "x": 305,
+   "y": 470,
+   "w": 210,
+   "h": 80,
+   "title": "Marketplace",
+   "sub": "",
+   "color": "purple",
+   "shape": "pill",
+   "size": 15
+  },
+  {
+   "id": "bo",
+   "x": 595,
+   "y": 200,
+   "w": 250,
+   "h": 70,
+   "title": "Bob's House",
+   "sub": "",
+   "color": "blue",
+   "shape": "pill",
+   "size": 14
+  },
+  {
+   "id": "ca",
+   "x": 595,
+   "y": 290,
+   "w": 250,
+   "h": 70,
+   "title": "Cabin",
+   "sub": "",
+   "color": "blue",
+   "shape": "pill",
+   "size": 14
+  },
+  {
+   "id": "fa",
+   "x": 595,
+   "y": 380,
+   "w": 250,
+   "h": 70,
+   "title": "Farm",
+   "sub": "",
+   "color": "blue",
+   "shape": "pill",
+   "size": 14
+  },
+  {
+   "id": "sh",
+   "x": 595,
+   "y": 470,
+   "w": 250,
+   "h": 70,
+   "title": "Shop",
+   "sub": "",
+   "color": "blue",
+   "shape": "pill",
+   "size": 14
+  },
+  {
+   "id": "th",
+   "x": 595,
+   "y": 560,
+   "w": 250,
+   "h": 70,
+   "title": "Town Hall",
+   "sub": "",
+   "color": "blue",
+   "shape": "pill",
+   "size": 14
+  },
+  {
+   "id": "gr",
+   "x": 925,
+   "y": 380,
+   "w": 210,
+   "h": 70,
+   "title": "Grete's House",
+   "sub": "",
+   "color": "teal",
+   "shape": "pill",
+   "size": 14
+  },
+  {
+   "id": "da",
+   "x": 925,
+   "y": 560,
+   "w": 210,
+   "h": 70,
+   "title": "Daria's House ✓",
+   "sub": "goal",
+   "color": "green",
+   "shape": "pill",
+   "size": 14
+  },
+  {
+   "id": "wl",
+   "x": 1190,
+   "y": 180,
+   "w": 180,
+   "h": 450,
+   "title": "work list\n\n{at, route}\n\nPO []\nAlice [Alice]\nMarket [Market]\nBob …\n…\nDaria [Market,\n TownHall,\n Daria]",
+   "sub": "",
+   "color": "yellow",
+   "shape": "note",
+   "icon": "📋",
+   "size": 13
+  }
+ ],
+ "arrows": [
+  {
+   "from": "po",
+   "to": "al",
+   "n": 1,
+   "color": "orange"
+  },
+  {
+   "from": "po",
+   "to": "mk",
+   "n": 2,
+   "color": "orange"
+  },
+  {
+   "from": "al",
+   "to": "bo",
+   "n": 3,
+   "color": "gray"
+  },
+  {
+   "from": "al",
+   "to": "ca",
+   "n": 4,
+   "color": "gray"
+  },
+  {
+   "from": "mk",
+   "to": "fa",
+   "n": 5,
+   "color": "gray"
+  },
+  {
+   "from": "mk",
+   "to": "sh",
+   "n": 6,
+   "color": "gray"
+  },
+  {
+   "from": "mk",
+   "to": "th",
+   "n": 7,
+   "color": "orange"
+  },
+  {
+   "from": "fa",
+   "to": "gr",
+   "n": 8,
+   "color": "gray"
+  },
+  {
+   "from": "th",
+   "to": "da",
+   "n": 9,
+   "color": "orange"
+  }
+ ],
+ "texts": [
+  {
+   "x": 30,
+   "y": 700,
+   "text": "Places already in the work list are skipped (no loops). Orange = the winning route: Marketplace → Town Hall → Daria's House.",
+   "size": 15,
+   "color": "yellow",
+   "anchor": "start"
+  }
+ ],
+ "legend": [
+  {
+   "shape": "zone",
+   "color": "purple",
+   "text": "ring = distance from start"
+  },
+  {
+   "shape": "arrow",
+   "color": "orange",
+   "text": "winning route"
+  },
+  {
+   "shape": "arrow",
+   "color": "gray",
+   "text": "explored"
+  }
+ ]
+}

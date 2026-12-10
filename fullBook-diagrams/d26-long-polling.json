@@ -1,0 +1,198 @@
+{
+ "title": "Long polling: the server holds the request open",
+ "subtitle": "Fatma's browser always has one GET /talks waiting. When Iman posts, the server answers Fatma's waiting request at once.",
+ "width": 1400,
+ "height": 840,
+ "zones": [
+  {
+   "id": "f",
+   "x": 40,
+   "y": 150,
+   "w": 300,
+   "h": 600,
+   "label": "Fatma's browser",
+   "sub": "",
+   "color": "cyan"
+  },
+  {
+   "id": "s",
+   "x": 550,
+   "y": 150,
+   "w": 300,
+   "h": 600,
+   "label": "Server (version 4)",
+   "sub": "waiting = [ ]",
+   "color": "blue"
+  },
+  {
+   "id": "i",
+   "x": 1060,
+   "y": 150,
+   "w": 300,
+   "h": 600,
+   "label": "Iman's browser",
+   "sub": "",
+   "color": "pink"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "f1",
+   "x": 70,
+   "y": 210,
+   "w": 240,
+   "h": 100,
+   "title": "GET /talks",
+   "sub": "If-None-Match: \"4\"\nPrefer: wait=90",
+   "color": "orange",
+   "shape": "note",
+   "icon": "📝",
+   "size": 13
+  },
+  {
+   "id": "s1",
+   "x": 580,
+   "y": 210,
+   "w": 240,
+   "h": 100,
+   "title": "version 4 = hers",
+   "sub": "park resolve in waiting",
+   "color": "blue",
+   "shape": "box",
+   "size": 14
+  },
+  {
+   "id": "i1",
+   "x": 1090,
+   "y": 340,
+   "w": 240,
+   "h": 100,
+   "title": "PUT /talks/Extreme…",
+   "sub": "{presenter, summary}",
+   "color": "orange",
+   "shape": "note",
+   "icon": "📝",
+   "size": 13
+  },
+  {
+   "id": "s2",
+   "x": 580,
+   "y": 340,
+   "w": 240,
+   "h": 100,
+   "title": "updated()",
+   "sub": "version → 5\nresolve all waiting",
+   "color": "purple",
+   "shape": "box",
+   "size": 14
+  },
+  {
+   "id": "f2",
+   "x": 70,
+   "y": 470,
+   "w": 240,
+   "h": 100,
+   "title": "200 + talks",
+   "sub": "ETag: \"5\" → redraw",
+   "color": "green",
+   "shape": "note",
+   "icon": "📝",
+   "size": 13
+  },
+  {
+   "id": "f3",
+   "x": 70,
+   "y": 620,
+   "w": 240,
+   "h": 100,
+   "title": "GET /talks",
+   "sub": "If-None-Match: \"5\"\n(waits again)",
+   "color": "orange",
+   "shape": "note",
+   "icon": "📝",
+   "size": 13
+  },
+  {
+   "id": "s3",
+   "x": 580,
+   "y": 620,
+   "w": 240,
+   "h": 100,
+   "title": "no change in 90 s?",
+   "sub": "answer 304 → client asks again",
+   "color": "gray",
+   "shape": "box",
+   "size": 14
+  }
+ ],
+ "arrows": [
+  {
+   "from": "f1",
+   "to": "s1",
+   "label": "ask, then wait",
+   "n": 1,
+   "color": "orange"
+  },
+  {
+   "from": "i1",
+   "to": "s2",
+   "label": "new talk",
+   "n": 2,
+   "color": "orange"
+  },
+  {
+   "from": "s2",
+   "to": "f2",
+   "label": "answer the parked request",
+   "n": 3,
+   "color": "green",
+   "fromSide": "l",
+   "toSide": "r",
+   "via": [
+    [
+     450,
+     390
+    ],
+    [
+     450,
+     520
+    ]
+   ]
+  },
+  {
+   "from": "f2",
+   "to": "f3",
+   "label": "ask again at once",
+   "n": 4,
+   "color": "orange"
+  },
+  {
+   "from": "f3",
+   "to": "s3",
+   "n": 5,
+   "color": "orange"
+  }
+ ],
+ "legend": [
+  {
+   "shape": "zone",
+   "color": "cyan",
+   "text": "client"
+  },
+  {
+   "shape": "zone",
+   "color": "blue",
+   "text": "server"
+  },
+  {
+   "shape": "arrow",
+   "color": "orange",
+   "text": "request"
+  },
+  {
+   "shape": "arrow",
+   "color": "green",
+   "text": "response"
+  }
+ ]
+}

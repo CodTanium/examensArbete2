@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="760" viewBox="0 0 1400 760">
+<defs>
+<radialGradient id="bg" cx="50%" cy="35%" r="80%"><stop offset="0" stop-color="#0d1f4a"/><stop offset="1" stop-color="#030817"/></radialGradient>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity=".035"/></pattern>
+<filter id="glow" filterUnits="userSpaceOnUse" x="0" y="0" width="1400" height="760"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<marker id="mf59e0b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f59e0b"/></marker>
+<marker id="m94a3b8" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"/></marker>
+<marker id="m22c55e" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#22c55e"/></marker>
+</defs>
+<style>text{font-family:'Segoe UI',Arial,sans-serif}.mono{font-family:Consolas,'Cascadia Mono',monospace}</style>
+<rect width="100%" height="100%" fill="url(#bg)"/><rect width="100%" height="100%" fill="url(#grid)"/>
+<text x="700" y="54" font-size="38" font-weight="800" fill="#f8fafc" text-anchor="middle" filter="url(#glow)">Bindings are tentacles, not boxes</text>
+<text x="700" y="88" font-size="18" fill="#67e8f9" text-anchor="middle">A binding GRASPS a value. = moves the tentacle to another value; the old value is not changed.</text>
+<rect x="40" y="150" width="470" height="480" rx="18" fill="#22d3ee" fill-opacity=".06" stroke="#22d3ee" stroke-width="2.5" filter="url(#glow)"/>
+<rect x="56" y="135" width="165.2" height="30" rx="9" fill="#22d3ee"/>
+<text x="69" y="156" font-size="15" font-weight="800" fill="#06102a">BINDINGS = names</text>
+<text x="60" y="186" font-size="13.5" fill="#cbd5e1" font-style="italic">let caught = 5 * 5; let debt = 140; debt = debt - 35;</text>
+<rect x="760" y="150" width="600" height="480" rx="18" fill="#a855f7" fill-opacity=".06" stroke="#a855f7" stroke-width="2.5" filter="url(#glow)"/>
+<rect x="776" y="135" width="243.5" height="30" rx="9" fill="#a855f7"/>
+<text x="789" y="156" font-size="15" font-weight="800" fill="#06102a">VALUES = things in memory</text>
+<text x="780" y="186" font-size="13.5" fill="#cbd5e1" font-style="italic">numbers never change; bindings point at them</text>
+<path d="M450,280 L820,280" fill="none" stroke="#f59e0b" stroke-width="3" stroke-linejoin="round" marker-end="url(#mf59e0b)" filter="url(#glow)"/>
+<path d="M450,490 L820,445" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" stroke-dasharray="8 6" marker-end="url(#m94a3b8)" filter="url(#glow)"/>
+<path d="M450,490 L620,490 L620,550 L1090,550" fill="none" stroke="#22c55e" stroke-width="3" stroke-linejoin="round" marker-end="url(#m22c55e)" filter="url(#glow)"/>
+<rect x="90" y="230" width="360" height="100" rx="14" fill="#22d3ee" fill-opacity=".16" stroke="#22d3ee" stroke-width="2" filter="url(#glow)"/>
+<text x="270" y="269.5" font-size="28" text-anchor="middle">🐙</text>
+<text x="270" y="291.8" font-size="17" font-weight="700" fill="#f8fafc" text-anchor="middle">caught</text>
+<text x="270" y="314.1" font-size="13.5" fill="#cbd5e1" text-anchor="middle">let caught = 5 * 5</text>
+<rect x="90" y="440" width="360" height="100" rx="14" fill="#22d3ee" fill-opacity=".16" stroke="#22d3ee" stroke-width="2" filter="url(#glow)"/>
+<text x="270" y="479.5" font-size="28" text-anchor="middle">🐙</text>
+<text x="270" y="501.8" font-size="17" font-weight="700" fill="#f8fafc" text-anchor="middle">debt</text>
+<text x="270" y="524.1" font-size="13.5" fill="#cbd5e1" text-anchor="middle">let debt = 140 → debt = debt - 35</text>
+<rect x="820" y="230" width="220" height="100" rx="10" fill="#0b1736" stroke="#a855f7" stroke-width="1.5"/>
+<text x="930" y="273.8" font-size="17" font-weight="700" fill="#f8fafc" text-anchor="middle">25</text>
+<text x="930" y="296.1" font-size="13.5" fill="#cbd5e1" text-anchor="middle">number</text>
+<rect x="820" y="400" width="220" height="90" rx="10" fill="#94a3b8" fill-opacity=".05" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="6 5"/>
+<text x="930" y="438.8" font-size="17" font-weight="700" fill="#f8fafc" text-anchor="middle">140</text>
+<text x="930" y="461.1" font-size="13.5" fill="#cbd5e1" text-anchor="middle">old value (still a number)</text>
+<rect x="1090" y="500" width="220" height="100" rx="10" fill="#0b1736" stroke="#22c55e" stroke-width="1.5"/>
+<text x="1200" y="543.8" font-size="17" font-weight="700" fill="#f8fafc" text-anchor="middle">105</text>
+<text x="1200" y="566.1" font-size="13.5" fill="#cbd5e1" text-anchor="middle">new value</text>
+<rect x="601.5" y="267" width="67" height="27" rx="9" fill="#071233" stroke="#f59e0b" stroke-width="1.5"/>
+<text x="635" y="285" font-size="13.5" font-weight="700" fill="#f8fafc" text-anchor="middle">grasps</text>
+<circle cx="586.5" cy="280" r="13" fill="#f59e0b" stroke="#030817" stroke-width="2"/>
+<text x="586.5" y="285" font-size="14" font-weight="800" fill="#06102a" text-anchor="middle">1</text>
+<rect x="601.5" y="454.5" width="67" height="27" rx="9" fill="#071233" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="635" y="472.5" font-size="13.5" font-weight="700" fill="#f8fafc" text-anchor="middle">before</text>
+<circle cx="586.5" cy="467.5" r="13" fill="#94a3b8" stroke="#030817" stroke-width="2"/>
+<text x="586.5" y="472.5" font-size="14" font-weight="800" fill="#06102a" text-anchor="middle">2</text>
+<rect x="643.9" y="537" width="192.3" height="27" rx="9" fill="#071233" stroke="#22c55e" stroke-width="1.5"/>
+<text x="740" y="555" font-size="13.5" font-weight="700" fill="#f8fafc" text-anchor="middle">after debt = debt - 35</text>
+<circle cx="628.9" cy="550" r="13" fill="#22c55e" stroke="#030817" stroke-width="2"/>
+<text x="628.9" y="555" font-size="14" font-weight="800" fill="#06102a" text-anchor="middle">3</text>
+<text x="60" y="670" font-size="15" fill="#facc15" text-anchor="start">Trap fixed: &quot;=&quot; does not mean equal; it means: point the tentacle at this value now.</text>
+<rect x="20" y="686" width="1360" height="44" rx="12" fill="#071233" stroke="#1e3a8a" stroke-width="1.5"/>
+<rect x="298.4" y="698" width="30" height="20" rx="4" fill="#22d3ee" fill-opacity=".08" stroke="#22d3ee" stroke-width="2.5"/>
+<text x="338.4" y="713" font-size="14" fill="#e2e8f0">binding (name)</text>
+<rect x="466.3" y="698" width="30" height="20" rx="5" fill="#a855f7" fill-opacity=".3" stroke="#a855f7" stroke-width="2"/>
+<text x="506.3" y="713" font-size="14" fill="#e2e8f0">value</text>
+<rect x="568.7" y="698" width="30" height="20" rx="4" fill="none" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="4 3"/>
+<text x="608.7" y="713" font-size="14" fill="#e2e8f0">no longer grasped</text>
+<path d="M758.5,708 L788.5,708" stroke="#f59e0b" stroke-width="3" marker-end="url(#mf59e0b)"/>
+<text x="798.5" y="713" font-size="14" fill="#e2e8f0">first grasp</text>
+<path d="M904.6,708 L934.6,708" stroke="#22c55e" stroke-width="3" marker-end="url(#m22c55e)"/>
+<text x="944.6" y="713" font-size="14" fill="#e2e8f0">after reassignment</text>
+</svg>

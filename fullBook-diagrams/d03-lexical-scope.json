@@ -1,0 +1,163 @@
+{
+ "title": "Lexical scope: boxes inside boxes",
+ "subtitle": "Code can look OUT of its box into every outer box, never INTO an inner one. Where code is WRITTEN decides it.",
+ "width": 1400,
+ "height": 800,
+ "zones": [
+  {
+   "id": "g",
+   "x": 40,
+   "y": 150,
+   "w": 1320,
+   "h": 520,
+   "label": "GLOBAL scope",
+   "sub": "let x = 10;",
+   "color": "blue"
+  },
+  {
+   "id": "f",
+   "x": 340,
+   "y": 220,
+   "w": 980,
+   "h": 410,
+   "label": "FUNCTION halve(n) scope",
+   "sub": "parameter n, let result",
+   "color": "purple"
+  },
+  {
+   "id": "blk",
+   "x": 720,
+   "y": 300,
+   "w": 560,
+   "h": 290,
+   "label": "BLOCK { } scope",
+   "sub": "let y = 1;",
+   "color": "teal"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "x",
+   "x": 80,
+   "y": 260,
+   "w": 220,
+   "h": 100,
+   "title": "x = 10",
+   "sub": "global binding",
+   "color": "blue",
+   "shape": "box"
+  },
+  {
+   "id": "n",
+   "x": 380,
+   "y": 300,
+   "w": 260,
+   "h": 100,
+   "title": "n = 100",
+   "sub": "parameter of halve",
+   "color": "purple",
+   "shape": "box"
+  },
+  {
+   "id": "code",
+   "x": 760,
+   "y": 390,
+   "w": 480,
+   "h": 120,
+   "title": "console.log(y + n + x)",
+   "sub": "looks up y, then n, then x",
+   "color": "orange",
+   "shape": "note",
+   "icon": "📝"
+  },
+  {
+   "id": "out",
+   "x": 80,
+   "y": 520,
+   "w": 220,
+   "h": 110,
+   "title": "console.log(y)",
+   "sub": "at global level →\nReferenceError",
+   "color": "red",
+   "shape": "note",
+   "icon": "⚠️",
+   "size": 15
+  }
+ ],
+ "arrows": [
+  {
+   "from": "code",
+   "to": "n",
+   "label": "not in block → look out: n found",
+   "n": 2,
+   "color": "green",
+   "fromSide": "l",
+   "toSide": "r"
+  },
+  {
+   "from": "code",
+   "to": "x",
+   "label": "out again: x found",
+   "n": 3,
+   "color": "green",
+   "fromSide": "t",
+   "toSide": "t",
+   "via": [
+    [
+     1000,
+     200
+    ],
+    [
+     190,
+     200
+    ]
+   ],
+   "labelAt": 0.75
+  },
+  {
+   "from": "out",
+   "to": "blk",
+   "label": "can't look IN",
+   "color": "red",
+   "dash": true,
+   "fromSide": "r",
+   "toSide": "l",
+   "toOff": [
+    0,
+    130
+   ]
+  }
+ ],
+ "texts": [
+  {
+   "x": 760,
+   "y": 560,
+   "text": "1 y is found in its own block",
+   "size": 14,
+   "color": "teal",
+   "anchor": "start"
+  }
+ ],
+ "legend": [
+  {
+   "shape": "zone",
+   "color": "blue",
+   "text": "scope (box)"
+  },
+  {
+   "shape": "box",
+   "color": "purple",
+   "text": "binding"
+  },
+  {
+   "shape": "arrow",
+   "color": "green",
+   "text": "lookup goes outward"
+  },
+  {
+   "shape": "dash",
+   "color": "red",
+   "text": "never inward"
+  }
+ ]
+}

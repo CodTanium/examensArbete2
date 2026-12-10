@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="820" viewBox="0 0 1400 820">
+<defs>
+<radialGradient id="bg" cx="50%" cy="35%" r="80%"><stop offset="0" stop-color="#0d1f4a"/><stop offset="1" stop-color="#030817"/></radialGradient>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity=".035"/></pattern>
+<filter id="glow" filterUnits="userSpaceOnUse" x="0" y="0" width="1400" height="820"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<marker id="mf59e0b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f59e0b"/></marker>
+<marker id="m94a3b8" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"/></marker>
+</defs>
+<style>text{font-family:'Segoe UI',Arial,sans-serif}.mono{font-family:Consolas,'Cascadia Mono',monospace}</style>
+<rect width="100%" height="100%" fill="url(#bg)"/><rect width="100%" height="100%" fill="url(#grid)"/>
+<text x="700" y="54" font-size="38" font-weight="800" fill="#f8fafc" text-anchor="middle" filter="url(#glow)">Breadth-first search: rings around the start</text>
+<text x="700" y="88" font-size="18" fill="#67e8f9" text-anchor="middle">findRoute(graph, &quot;Post Office&quot;, &quot;Daria's House&quot;): the work list grows ring by ring; the first ring that reaches the goal wins = shortest route.</text>
+<rect x="30" y="150" width="220" height="520" rx="18" fill="#22d3ee" fill-opacity=".06" stroke="#22d3ee" stroke-width="2.5" filter="url(#glow)"/>
+<rect x="46" y="135" width="78.2" height="30" rx="9" fill="#22d3ee"/>
+<text x="59" y="156" font-size="15" font-weight="800" fill="#06102a">ring 0</text>
+<text x="50" y="186" font-size="13.5" fill="#cbd5e1" font-style="italic"></text>
+<rect x="280" y="150" width="260" height="520" rx="18" fill="#a855f7" fill-opacity=".06" stroke="#a855f7" stroke-width="2.5" filter="url(#glow)"/>
+<rect x="296" y="135" width="78.2" height="30" rx="9" fill="#a855f7"/>
+<text x="309" y="156" font-size="15" font-weight="800" fill="#06102a">ring 1</text>
+<text x="300" y="186" font-size="13.5" fill="#cbd5e1" font-style="italic"></text>
+<rect x="570" y="150" width="300" height="520" rx="18" fill="#3b82f6" fill-opacity=".06" stroke="#3b82f6" stroke-width="2.5" filter="url(#glow)"/>
+<rect x="586" y="135" width="78.2" height="30" rx="9" fill="#3b82f6"/>
+<text x="599" y="156" font-size="15" font-weight="800" fill="#06102a">ring 2</text>
+<text x="590" y="186" font-size="13.5" fill="#cbd5e1" font-style="italic"></text>
+<rect x="900" y="150" width="260" height="520" rx="18" fill="#14b8a6" fill-opacity=".06" stroke="#14b8a6" stroke-width="2.5" filter="url(#glow)"/>
+<rect x="916" y="135" width="78.2" height="30" rx="9" fill="#14b8a6"/>
+<text x="929" y="156" font-size="15" font-weight="800" fill="#06102a">ring 3</text>
+<text x="920" y="186" font-size="13.5" fill="#cbd5e1" font-style="italic"></text>
+<path d="M225,410 L410,330" fill="none" stroke="#f59e0b" stroke-width="3" stroke-linejoin="round" marker-end="url(#mf59e0b)" filter="url(#glow)"/>
+<path d="M225,410 L305,510" fill="none" stroke="#f59e0b" stroke-width="3" stroke-linejoin="round" marker-end="url(#mf59e0b)" filter="url(#glow)"/>
+<path d="M515,290 L595,235" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" marker-end="url(#m94a3b8)" filter="url(#glow)"/>
+<path d="M515,290 L595,325" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" marker-end="url(#m94a3b8)" filter="url(#glow)"/>
+<path d="M515,510 L720,450" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" marker-end="url(#m94a3b8)" filter="url(#glow)"/>
+<path d="M515,510 L595,505" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" marker-end="url(#m94a3b8)" filter="url(#glow)"/>
+<path d="M515,510 L595,595" fill="none" stroke="#f59e0b" stroke-width="3" stroke-linejoin="round" marker-end="url(#mf59e0b)" filter="url(#glow)"/>
+<path d="M845,415 L925,415" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" marker-end="url(#m94a3b8)" filter="url(#glow)"/>
+<path d="M845,595 L925,595" fill="none" stroke="#f59e0b" stroke-width="3" stroke-linejoin="round" marker-end="url(#mf59e0b)" filter="url(#glow)"/>
+<rect x="55" y="370" width="170" height="80" rx="40" fill="#22d3ee" fill-opacity=".22" stroke="#22d3ee" stroke-width="2" filter="url(#glow)"/>
+<text x="140" y="403.2" font-size="15" font-weight="700" fill="#f8fafc" text-anchor="middle">Post Office</text>
+<text x="140" y="424.9" font-size="13.5" fill="#cbd5e1" text-anchor="middle">start</text>
+<rect x="305" y="250" width="210" height="80" rx="40" fill="#a855f7" fill-opacity=".22" stroke="#a855f7" stroke-width="2" filter="url(#glow)"/>
+<text x="410" y="294.4" font-size="15" font-weight="700" fill="#f8fafc" text-anchor="middle">Alice's House</text>
+<rect x="305" y="470" width="210" height="80" rx="40" fill="#a855f7" fill-opacity=".22" stroke="#a855f7" stroke-width="2" filter="url(#glow)"/>
+<text x="410" y="514.4" font-size="15" font-weight="700" fill="#f8fafc" text-anchor="middle">Marketplace</text>
+<rect x="595" y="200" width="250" height="70" rx="35" fill="#3b82f6" fill-opacity=".22" stroke="#3b82f6" stroke-width="2" filter="url(#glow)"/>
+<text x="720" y="239.1" font-size="14" font-weight="700" fill="#f8fafc" text-anchor="middle">Bob's House</text>
+<rect x="595" y="290" width="250" height="70" rx="35" fill="#3b82f6" fill-opacity=".22" stroke="#3b82f6" stroke-width="2" filter="url(#glow)"/>
+<text x="720" y="329.1" font-size="14" font-weight="700" fill="#f8fafc" text-anchor="middle">Cabin</text>
+<rect x="595" y="380" width="250" height="70" rx="35" fill="#3b82f6" fill-opacity=".22" stroke="#3b82f6" stroke-width="2" filter="url(#glow)"/>
+<text x="720" y="419.1" font-size="14" font-weight="700" fill="#f8fafc" text-anchor="middle">Farm</text>
+<rect x="595" y="470" width="250" height="70" rx="35" fill="#3b82f6" fill-opacity=".22" stroke="#3b82f6" stroke-width="2" filter="url(#glow)"/>
+<text x="720" y="509.1" font-size="14" font-weight="700" fill="#f8fafc" text-anchor="middle">Shop</text>
+<rect x="595" y="560" width="250" height="70" rx="35" fill="#3b82f6" fill-opacity=".22" stroke="#3b82f6" stroke-width="2" filter="url(#glow)"/>
+<text x="720" y="599.1" font-size="14" font-weight="700" fill="#f8fafc" text-anchor="middle">Town Hall</text>
+<rect x="925" y="380" width="210" height="70" rx="35" fill="#14b8a6" fill-opacity=".22" stroke="#14b8a6" stroke-width="2" filter="url(#glow)"/>
+<text x="1030" y="419.1" font-size="14" font-weight="700" fill="#f8fafc" text-anchor="middle">Grete's House</text>
+<rect x="925" y="560" width="210" height="70" rx="35" fill="#22c55e" fill-opacity=".22" stroke="#22c55e" stroke-width="2" filter="url(#glow)"/>
+<text x="1030" y="587.9" font-size="14" font-weight="700" fill="#f8fafc" text-anchor="middle">Daria's House ✓</text>
+<text x="1030" y="609.3" font-size="13.5" fill="#cbd5e1" text-anchor="middle">goal</text>
+<rect x="1190" y="180" width="180" height="450" rx="10" fill="#facc15" fill-opacity=".10" stroke="#facc15" stroke-width="2"/>
+<text x="1280" y="320.8" font-size="28" text-anchor="middle">📋</text>
+<text x="1280" y="339.5" font-size="13" font-weight="700" fill="#f8fafc" text-anchor="middle">work list</text>
+<text x="1280" y="355.4" font-size="13" font-weight="700" fill="#f8fafc" text-anchor="middle"></text>
+<text x="1280" y="371.3" font-size="13" font-weight="700" fill="#f8fafc" text-anchor="middle">{at, route}</text>
+<text x="1280" y="387.1" font-size="13" font-weight="700" fill="#f8fafc" text-anchor="middle"></text>
+<text x="1280" y="403" font-size="13" font-weight="700" fill="#f8fafc" text-anchor="middle">PO []</text>
+<text x="1280" y="418.8" font-size="13" font-weight="700" fill="#f8fafc" text-anchor="middle">Alice [Alice]</text>
+<text x="1280" y="434.7" font-size="13" font-weight="700" fill="#f8fafc" text-anchor="middle">Market [Market]</text>
+<text x="1280" y="450.6" font-size="13" font-weight="700" fill="#f8fafc" text-anchor="middle">Bob …</text>
+<text x="1280" y="466.4" font-size="13" font-weight="700" fill="#f8fafc" text-anchor="middle">…</text>
+<text x="1280" y="482.3" font-size="13" font-weight="700" fill="#f8fafc" text-anchor="middle">Daria [Market,</text>
+<text x="1280" y="498.1" font-size="13" font-weight="700" fill="#f8fafc" text-anchor="middle">TownHall,</text>
+<text x="1280" y="514" font-size="13" font-weight="700" fill="#f8fafc" text-anchor="middle">Daria]</text>
+<circle cx="317.5" cy="370" r="13" fill="#f59e0b" stroke="#030817" stroke-width="2"/>
+<text x="317.5" y="375" font-size="14" font-weight="800" fill="#06102a" text-anchor="middle">1</text>
+<circle cx="265" cy="460" r="13" fill="#f59e0b" stroke="#030817" stroke-width="2"/>
+<text x="265" y="465" font-size="14" font-weight="800" fill="#06102a" text-anchor="middle">2</text>
+<circle cx="555" cy="262.5" r="13" fill="#94a3b8" stroke="#030817" stroke-width="2"/>
+<text x="555" y="267.5" font-size="14" font-weight="800" fill="#06102a" text-anchor="middle">3</text>
+<circle cx="555" cy="307.5" r="13" fill="#94a3b8" stroke="#030817" stroke-width="2"/>
+<text x="555" y="312.5" font-size="14" font-weight="800" fill="#06102a" text-anchor="middle">4</text>
+<circle cx="617.5" cy="480" r="13" fill="#94a3b8" stroke="#030817" stroke-width="2"/>
+<text x="617.5" y="485" font-size="14" font-weight="800" fill="#06102a" text-anchor="middle">5</text>
+<circle cx="555" cy="507.5" r="13" fill="#94a3b8" stroke="#030817" stroke-width="2"/>
+<text x="555" y="512.5" font-size="14" font-weight="800" fill="#06102a" text-anchor="middle">6</text>
+<circle cx="555" cy="552.5" r="13" fill="#f59e0b" stroke="#030817" stroke-width="2"/>
+<text x="555" y="557.5" font-size="14" font-weight="800" fill="#06102a" text-anchor="middle">7</text>
+<circle cx="885" cy="415" r="13" fill="#94a3b8" stroke="#030817" stroke-width="2"/>
+<text x="885" y="420" font-size="14" font-weight="800" fill="#06102a" text-anchor="middle">8</text>
+<circle cx="885" cy="595" r="13" fill="#f59e0b" stroke="#030817" stroke-width="2"/>
+<text x="885" y="600" font-size="14" font-weight="800" fill="#06102a" text-anchor="middle">9</text>
+<text x="30" y="700" font-size="15" fill="#facc15" text-anchor="start">Places already in the work list are skipped (no loops). Orange = the winning route: Marketplace → Town Hall → Daria's House.</text>
+<rect x="20" y="746" width="1360" height="44" rx="12" fill="#071233" stroke="#1e3a8a" stroke-width="1.5"/>
+<rect x="429.9" y="758" width="30" height="20" rx="4" fill="#a855f7" fill-opacity=".08" stroke="#a855f7" stroke-width="2.5"/>
+<text x="469.9" y="773" font-size="14" fill="#e2e8f0">ring = distance from start</text>
+<path d="M685.2,768 L715.2,768" stroke="#f59e0b" stroke-width="3" marker-end="url(#mf59e0b)"/>
+<text x="725.2" y="773" font-size="14" fill="#e2e8f0">winning route</text>
+<path d="M845.8,768 L875.8,768" stroke="#94a3b8" stroke-width="3" marker-end="url(#m94a3b8)"/>
+<text x="885.8" y="773" font-size="14" fill="#e2e8f0">explored</text>
+</svg>

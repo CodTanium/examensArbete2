@@ -1,0 +1,135 @@
+{
+ "title": "A promise has three states and settles once",
+ "subtitle": "pending → fulfilled (with a value) or rejected (with a reason). then/catch return NEW promises: a pipeline.",
+ "width": 1400,
+ "height": 760,
+ "nodes": [
+  {
+   "id": "p",
+   "x": 60,
+   "y": 300,
+   "w": 280,
+   "h": 140,
+   "title": "pending",
+   "sub": "new Promise((resolve, reject) => …)\nfetch(url)",
+   "color": "yellow",
+   "icon": "⏳",
+   "size": 16
+  },
+  {
+   "id": "f",
+   "x": 520,
+   "y": 170,
+   "w": 320,
+   "h": 130,
+   "title": "fulfilled",
+   "sub": "resolve(value)",
+   "color": "green",
+   "icon": "✅"
+  },
+  {
+   "id": "r",
+   "x": 520,
+   "y": 440,
+   "w": 320,
+   "h": 130,
+   "title": "rejected",
+   "sub": "reject(reason) or throw",
+   "color": "red",
+   "icon": "❌"
+  },
+  {
+   "id": "t",
+   "x": 980,
+   "y": 170,
+   "w": 360,
+   "h": 130,
+   "title": ".then(value => next)",
+   "sub": "runs; returns a NEW promise",
+   "color": "green",
+   "shape": "box",
+   "size": 16
+  },
+  {
+   "id": "c",
+   "x": 980,
+   "y": 440,
+   "w": 360,
+   "h": 130,
+   "title": ".catch(reason => fix)",
+   "sub": "runs; returns a NEW promise",
+   "color": "red",
+   "shape": "box",
+   "size": 16
+  }
+ ],
+ "arrows": [
+  {
+   "from": "p",
+   "to": "f",
+   "label": "resolve",
+   "n": 1,
+   "color": "green"
+  },
+  {
+   "from": "p",
+   "to": "r",
+   "label": "reject / throw",
+   "n": 2,
+   "color": "red"
+  },
+  {
+   "from": "f",
+   "to": "t",
+   "label": "value",
+   "n": 3,
+   "color": "green"
+  },
+  {
+   "from": "r",
+   "to": "c",
+   "label": "reason",
+   "n": 4,
+   "color": "red"
+  },
+  {
+   "from": "r",
+   "to": "t",
+   "label": "then is skipped",
+   "color": "gray",
+   "dash": true
+  }
+ ],
+ "texts": [
+  {
+   "x": 60,
+   "y": 640,
+   "text": "Settled = final. A second resolve() or reject() is ignored. await p = wait for the state, get the value or throw the reason.",
+   "size": 15,
+   "color": "yellow",
+   "anchor": "start"
+  }
+ ],
+ "legend": [
+  {
+   "shape": "box",
+   "color": "yellow",
+   "text": "state"
+  },
+  {
+   "shape": "arrow",
+   "color": "green",
+   "text": "success path"
+  },
+  {
+   "shape": "arrow",
+   "color": "red",
+   "text": "failure path"
+  },
+  {
+   "shape": "dash",
+   "color": "gray",
+   "text": "skipped"
+  }
+ ]
+}

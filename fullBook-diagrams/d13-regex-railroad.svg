@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="720" viewBox="0 0 1400 720">
+<defs>
+<radialGradient id="bg" cx="50%" cy="35%" r="80%"><stop offset="0" stop-color="#0d1f4a"/><stop offset="1" stop-color="#030817"/></radialGradient>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity=".035"/></pattern>
+<filter id="glow" filterUnits="userSpaceOnUse" x="0" y="0" width="1400" height="720"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<marker id="m22c55e" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#22c55e"/></marker>
+<marker id="mf59e0b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f59e0b"/></marker>
+</defs>
+<style>text{font-family:'Segoe UI',Arial,sans-serif}.mono{font-family:Consolas,'Cascadia Mono',monospace}</style>
+<rect width="100%" height="100%" fill="url(#bg)"/><rect width="100%" height="100%" fill="url(#grid)"/>
+<text x="700" y="54" font-size="38" font-weight="800" fill="#f8fafc" text-anchor="middle" filter="url(#glow)">Reading a regex as a railroad</text>
+<text x="700" y="88" font-size="18" fill="#67e8f9" text-anchor="middle">/\b\d+ (pig|cow|chicken)s?\b/  — the text matches if a train can drive from start to end along the tracks.</text>
+<path d="M140,365 L170,365" fill="none" stroke="#22c55e" stroke-width="3" stroke-linejoin="round" marker-end="url(#m22c55e)" filter="url(#glow)"/>
+<path d="M310,365 L350,365" fill="none" stroke="#22c55e" stroke-width="3" stroke-linejoin="round" marker-end="url(#m22c55e)" filter="url(#glow)"/>
+<path d="M500,365 L540,365" fill="none" stroke="#22c55e" stroke-width="3" stroke-linejoin="round" marker-end="url(#m22c55e)" filter="url(#glow)"/>
+<path d="M455,330 L460,270 L390,270 L395,330" fill="none" stroke="#f59e0b" stroke-width="3" stroke-linejoin="round" marker-end="url(#mf59e0b)" filter="url(#glow)"/>
+<path d="M660,365 L720,235" fill="none" stroke="#22c55e" stroke-width="3" stroke-linejoin="round" marker-end="url(#m22c55e)" filter="url(#glow)"/>
+<path d="M660,365 L720,365" fill="none" stroke="#22c55e" stroke-width="3" stroke-linejoin="round" marker-end="url(#m22c55e)" filter="url(#glow)"/>
+<path d="M660,365 L720,495" fill="none" stroke="#22c55e" stroke-width="3" stroke-linejoin="round" marker-end="url(#m22c55e)" filter="url(#glow)"/>
+<path d="M900,235 L960,365" fill="none" stroke="#22c55e" stroke-width="3" stroke-linejoin="round" marker-end="url(#m22c55e)" filter="url(#glow)"/>
+<path d="M900,365 L960,365" fill="none" stroke="#22c55e" stroke-width="3" stroke-linejoin="round" marker-end="url(#m22c55e)" filter="url(#glow)"/>
+<path d="M900,495 L960,365" fill="none" stroke="#22c55e" stroke-width="3" stroke-linejoin="round" marker-end="url(#m22c55e)" filter="url(#glow)"/>
+<path d="M1080,365 L1120,365" fill="none" stroke="#22c55e" stroke-width="3" stroke-linejoin="round" marker-end="url(#m22c55e)" filter="url(#glow)"/>
+<path d="M930,365 L930,570 L1185,570 L1185,400" fill="none" stroke="#f59e0b" stroke-width="3" stroke-linejoin="round" stroke-dasharray="8 6" marker-end="url(#mf59e0b)" filter="url(#glow)"/>
+<rect x="30" y="330" width="110" height="70" rx="35" fill="#94a3b8" fill-opacity=".22" stroke="#94a3b8" stroke-width="2" filter="url(#glow)"/>
+<text x="85" y="369.1" font-size="14" font-weight="700" fill="#f8fafc" text-anchor="middle">start</text>
+<rect x="170" y="330" width="140" height="70" rx="10" fill="#0b1736" stroke="#14b8a6" stroke-width="1.5"/>
+<text x="240" y="358.2" font-size="15" font-weight="700" fill="#f8fafc" text-anchor="middle">\b</text>
+<text x="240" y="379.9" font-size="13.5" fill="#cbd5e1" text-anchor="middle">word boundary</text>
+<rect x="350" y="330" width="150" height="70" rx="10" fill="#0b1736" stroke="#22d3ee" stroke-width="1.5"/>
+<text x="425" y="358.2" font-size="15" font-weight="700" fill="#f8fafc" text-anchor="middle">\d</text>
+<text x="425" y="379.9" font-size="13.5" fill="#cbd5e1" text-anchor="middle">a digit</text>
+<rect x="540" y="330" width="120" height="70" rx="10" fill="#0b1736" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="600" y="358.2" font-size="15" font-weight="700" fill="#f8fafc" text-anchor="middle">&quot; &quot;</text>
+<text x="600" y="379.9" font-size="13.5" fill="#cbd5e1" text-anchor="middle">a space</text>
+<rect x="720" y="200" width="180" height="70" rx="10" fill="#0b1736" stroke="#a855f7" stroke-width="1.5"/>
+<text x="810" y="239.4" font-size="15" font-weight="700" fill="#f8fafc" text-anchor="middle">pig</text>
+<rect x="720" y="330" width="180" height="70" rx="10" fill="#0b1736" stroke="#a855f7" stroke-width="1.5"/>
+<text x="810" y="369.4" font-size="15" font-weight="700" fill="#f8fafc" text-anchor="middle">cow</text>
+<rect x="720" y="460" width="180" height="70" rx="10" fill="#0b1736" stroke="#a855f7" stroke-width="1.5"/>
+<text x="810" y="499.4" font-size="15" font-weight="700" fill="#f8fafc" text-anchor="middle">chicken</text>
+<rect x="960" y="330" width="120" height="70" rx="10" fill="#0b1736" stroke="#f59e0b" stroke-width="1.5"/>
+<text x="1020" y="358.2" font-size="15" font-weight="700" fill="#f8fafc" text-anchor="middle">s</text>
+<text x="1020" y="379.9" font-size="13.5" fill="#cbd5e1" text-anchor="middle">optional</text>
+<rect x="1120" y="330" width="130" height="70" rx="10" fill="#0b1736" stroke="#14b8a6" stroke-width="1.5"/>
+<text x="1185" y="358.2" font-size="15" font-weight="700" fill="#f8fafc" text-anchor="middle">\b</text>
+<text x="1185" y="379.9" font-size="13.5" fill="#cbd5e1" text-anchor="middle">boundary</text>
+<rect x="1280" y="330" width="100" height="70" rx="35" fill="#94a3b8" fill-opacity=".22" stroke="#94a3b8" stroke-width="2" filter="url(#glow)"/>
+<text x="1330" y="369.1" font-size="14" font-weight="700" fill="#f8fafc" text-anchor="middle">end</text>
+<rect x="332.8" y="257" width="184.4" height="27" rx="9" fill="#071233" stroke="#f59e0b" stroke-width="1.5"/>
+<text x="425" y="275" font-size="13.5" font-weight="700" fill="#f8fafc" text-anchor="middle">+ = loop: one or more</text>
+<rect x="920.4" y="557" width="239.2" height="27" rx="9" fill="#071233" stroke="#f59e0b" stroke-width="1.5"/>
+<text x="1040" y="575" font-size="13.5" font-weight="700" fill="#f8fafc" text-anchor="middle">? = bypass: s may be missing</text>
+<text x="30" y="630" font-size="16" fill="#facc15" text-anchor="start">Matches: &quot;15 pigs&quot;, &quot;1 cow&quot;, &quot;3 chickens&quot;.   No match: &quot;15pigs&quot; (no space), &quot;two cows&quot; (\d needs a digit).</text>
+<rect x="20" y="646" width="1360" height="44" rx="12" fill="#071233" stroke="#1e3a8a" stroke-width="1.5"/>
+<rect x="364.2" y="658" width="30" height="20" rx="5" fill="#22d3ee" fill-opacity=".3" stroke="#22d3ee" stroke-width="2"/>
+<text x="404.2" y="673" font-size="14" fill="#e2e8f0">one character test</text>
+<rect x="561.2" y="658" width="30" height="20" rx="5" fill="#a855f7" fill-opacity=".3" stroke="#a855f7" stroke-width="2"/>
+<text x="601.2" y="673" font-size="14" fill="#e2e8f0">| = choose one track</text>
+<path d="M772.8,668 L802.8,668" stroke="#f59e0b" stroke-width="3" marker-end="url(#mf59e0b)"/>
+<text x="812.8" y="673" font-size="14" fill="#e2e8f0">loop / bypass</text>
+<path d="M933.4,668 L963.4,668" stroke="#22c55e" stroke-width="3" marker-end="url(#m22c55e)"/>
+<text x="973.4" y="673" font-size="14" fill="#e2e8f0">track</text>
+</svg>

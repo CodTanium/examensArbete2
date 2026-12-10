@@ -1,0 +1,158 @@
+{
+ "title": "Bindings are tentacles, not boxes",
+ "subtitle": "A binding GRASPS a value. = moves the tentacle to another value; the old value is not changed.",
+ "width": 1400,
+ "height": 760,
+ "zones": [
+  {
+   "id": "b",
+   "x": 40,
+   "y": 150,
+   "w": 470,
+   "h": 480,
+   "label": "BINDINGS = names",
+   "sub": "let caught = 5 * 5; let debt = 140; debt = debt - 35;",
+   "color": "cyan"
+  },
+  {
+   "id": "v",
+   "x": 760,
+   "y": 150,
+   "w": 600,
+   "h": 480,
+   "label": "VALUES = things in memory",
+   "sub": "numbers never change; bindings point at them",
+   "color": "purple"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "caught",
+   "x": 90,
+   "y": 230,
+   "w": 360,
+   "h": 100,
+   "title": "caught",
+   "sub": "let caught = 5 * 5",
+   "color": "cyan",
+   "icon": "🐙"
+  },
+  {
+   "id": "debt",
+   "x": 90,
+   "y": 440,
+   "w": 360,
+   "h": 100,
+   "title": "debt",
+   "sub": "let debt = 140 → debt = debt - 35",
+   "color": "cyan",
+   "icon": "🐙"
+  },
+  {
+   "id": "v25",
+   "x": 820,
+   "y": 230,
+   "w": 220,
+   "h": 100,
+   "title": "25",
+   "sub": "number",
+   "color": "purple",
+   "shape": "box"
+  },
+  {
+   "id": "v140",
+   "x": 820,
+   "y": 400,
+   "w": 220,
+   "h": 90,
+   "title": "140",
+   "sub": "old value (still a number)",
+   "color": "gray",
+   "shape": "ghost"
+  },
+  {
+   "id": "v105",
+   "x": 1090,
+   "y": 500,
+   "w": 220,
+   "h": 100,
+   "title": "105",
+   "sub": "new value",
+   "color": "green",
+   "shape": "box"
+  }
+ ],
+ "arrows": [
+  {
+   "from": "caught",
+   "to": "v25",
+   "label": "grasps",
+   "n": 1,
+   "color": "orange"
+  },
+  {
+   "from": "debt",
+   "to": "v140",
+   "label": "before",
+   "n": 2,
+   "color": "gray",
+   "dash": true
+  },
+  {
+   "from": "debt",
+   "to": "v105",
+   "label": "after debt = debt - 35",
+   "n": 3,
+   "color": "green",
+   "fromSide": "r",
+   "toSide": "l",
+   "via": [
+    [
+     620,
+     490
+    ],
+    [
+     620,
+     550
+    ]
+   ]
+  }
+ ],
+ "texts": [
+  {
+   "x": 60,
+   "y": 670,
+   "text": "Trap fixed: \"=\" does not mean equal; it means: point the tentacle at this value now.",
+   "size": 15,
+   "color": "yellow",
+   "anchor": "start"
+  }
+ ],
+ "legend": [
+  {
+   "shape": "zone",
+   "color": "cyan",
+   "text": "binding (name)"
+  },
+  {
+   "shape": "box",
+   "color": "purple",
+   "text": "value"
+  },
+  {
+   "shape": "ghost",
+   "color": "gray",
+   "text": "no longer grasped"
+  },
+  {
+   "shape": "arrow",
+   "color": "orange",
+   "text": "first grasp"
+  },
+  {
+   "shape": "arrow",
+   "color": "green",
+   "text": "after reassignment"
+  }
+ ]
+}

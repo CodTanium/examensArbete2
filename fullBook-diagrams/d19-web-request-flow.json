@@ -1,0 +1,237 @@
+{
+ "title": "What happens when you type a URL",
+ "subtitle": "https://eloquentjavascript.net/18_http.html  — one request's journey from the browser to the server and back",
+ "width": 1400,
+ "height": 800,
+ "zones": [
+  {
+   "id": "pc",
+   "x": 30,
+   "y": 150,
+   "w": 400,
+   "h": 520,
+   "label": "YOUR COMPUTER",
+   "sub": "",
+   "color": "cyan"
+  },
+  {
+   "id": "net",
+   "x": 470,
+   "y": 150,
+   "w": 380,
+   "h": 520,
+   "label": "THE INTERNET",
+   "sub": "",
+   "color": "purple"
+  },
+  {
+   "id": "srv",
+   "x": 890,
+   "y": 150,
+   "w": 480,
+   "h": 520,
+   "label": "THE SERVER",
+   "sub": "eloquentjavascript.net",
+   "color": "blue"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "br",
+   "x": 70,
+   "y": 210,
+   "w": 320,
+   "h": 120,
+   "title": "Browser",
+   "sub": "address bar → URL",
+   "color": "cyan",
+   "icon": "🌐"
+  },
+  {
+   "id": "render",
+   "x": 70,
+   "y": 500,
+   "w": 320,
+   "h": 140,
+   "title": "Render the HTML",
+   "sub": "then GET css, js, images\n(many requests at once)",
+   "color": "cyan",
+   "shape": "box",
+   "size": 15
+  },
+  {
+   "id": "dns",
+   "x": 510,
+   "y": 210,
+   "w": 300,
+   "h": 110,
+   "title": "DNS",
+   "sub": "name → IP address",
+   "color": "purple",
+   "shape": "box",
+   "icon": "📖"
+  },
+  {
+   "id": "tcp",
+   "x": 510,
+   "y": 380,
+   "w": 300,
+   "h": 90,
+   "title": "TCP connection",
+   "sub": "port 443 (https) / 80 (http)",
+   "color": "purple",
+   "shape": "pill",
+   "size": 15
+  },
+  {
+   "id": "req",
+   "x": 930,
+   "y": 210,
+   "w": 400,
+   "h": 130,
+   "title": "GET /18_http.html HTTP/1.1\nHost: eloquentjavascript.net",
+   "sub": "request line + headers",
+   "color": "orange",
+   "shape": "note",
+   "icon": "📝",
+   "size": 15
+  },
+  {
+   "id": "app",
+   "x": 930,
+   "y": 370,
+   "w": 400,
+   "h": 90,
+   "title": "server program",
+   "sub": "reads a file or builds the page",
+   "color": "blue"
+  },
+  {
+   "id": "res",
+   "x": 930,
+   "y": 490,
+   "w": 400,
+   "h": 150,
+   "title": "HTTP/1.1 200 OK\nContent-Type: text/html\n\n<!doctype html> …",
+   "sub": "status + headers + BODY",
+   "color": "green",
+   "shape": "note",
+   "icon": "📝",
+   "size": 15
+  }
+ ],
+ "arrows": [
+  {
+   "from": "br",
+   "to": "dns",
+   "label": "where is …?",
+   "n": 1,
+   "color": "orange",
+   "fromSide": "r",
+   "toSide": "l",
+   "fromOff": [
+    0,
+    -30
+   ],
+   "toOff": [
+    0,
+    -25
+   ]
+  },
+  {
+   "from": "dns",
+   "to": "br",
+   "label": "IP address",
+   "n": 2,
+   "color": "green",
+   "fromSide": "l",
+   "toSide": "r",
+   "fromOff": [
+    0,
+    25
+   ],
+   "toOff": [
+    0,
+    25
+   ]
+  },
+  {
+   "from": "br",
+   "to": "tcp",
+   "label": "open pipe",
+   "n": 3,
+   "color": "orange",
+   "fromSide": "b",
+   "toSide": "l",
+   "via": [
+    [
+     230,
+     425
+    ]
+   ]
+  },
+  {
+   "from": "tcp",
+   "to": "req",
+   "label": "send request",
+   "n": 4,
+   "color": "orange",
+   "fromSide": "r",
+   "toSide": "l"
+  },
+  {
+   "from": "req",
+   "to": "app",
+   "n": 5,
+   "color": "orange"
+  },
+  {
+   "from": "app",
+   "to": "res",
+   "n": 6,
+   "color": "green"
+  },
+  {
+   "from": "res",
+   "to": "render",
+   "label": "response over the same pipe",
+   "n": 7,
+   "color": "green",
+   "fromSide": "l",
+   "toSide": "r",
+   "via": [
+    [
+     870,
+     600
+    ],
+    [
+     430,
+     600
+    ]
+   ],
+   "labelAt": 0.5
+  }
+ ],
+ "legend": [
+  {
+   "shape": "zone",
+   "color": "cyan",
+   "text": "machine"
+  },
+  {
+   "shape": "arrow",
+   "color": "orange",
+   "text": "request"
+  },
+  {
+   "shape": "arrow",
+   "color": "green",
+   "text": "response"
+  },
+  {
+   "shape": "pill",
+   "color": "purple",
+   "text": "connection"
+  }
+ ]
+}

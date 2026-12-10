@@ -1,0 +1,171 @@
+{
+ "title": "Exceptions fall down the stack into the net",
+ "subtitle": "throw stops the current function AND every caller, plate by plate, until a try/catch catches it.",
+ "width": 1400,
+ "height": 780,
+ "zones": [
+  {
+   "id": "s",
+   "x": 60,
+   "y": 150,
+   "w": 600,
+   "h": 500,
+   "label": "CALL STACK",
+   "sub": "",
+   "color": "blue"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "p3",
+   "x": 100,
+   "y": 200,
+   "w": 520,
+   "h": 100,
+   "title": "promptDirection(\"Which way?\")",
+   "sub": "throw new Error(\"Invalid direction: up\")",
+   "color": "red"
+  },
+  {
+   "id": "p2",
+   "x": 100,
+   "y": 320,
+   "w": 520,
+   "h": 100,
+   "title": "look()",
+   "sub": "skipped: the if after the call never runs",
+   "color": "gray",
+   "shape": "ghost"
+  },
+  {
+   "id": "p1",
+   "x": 100,
+   "y": 450,
+   "w": 520,
+   "h": 150,
+   "title": "try { console.log(\"You see\", look()); }\ncatch (error) { … }",
+   "sub": "the net",
+   "color": "green",
+   "icon": "🥅"
+  },
+  {
+   "id": "res",
+   "x": 740,
+   "y": 200,
+   "w": 600,
+   "h": 120,
+   "title": "console.log(\"Something went wrong: \" + error)",
+   "sub": "→ Something went wrong: Error: Invalid direction: up",
+   "color": "green",
+   "shape": "note",
+   "icon": "📝",
+   "size": 15
+  },
+  {
+   "id": "no",
+   "x": 740,
+   "y": 380,
+   "w": 600,
+   "h": 140,
+   "title": "No try/catch anywhere?",
+   "sub": "the exception reaches the bottom → the program stops\nand the console shows the error + stack trace",
+   "color": "red",
+   "shape": "note",
+   "icon": "⚠️",
+   "size": 15
+  },
+  {
+   "id": "fin",
+   "x": 740,
+   "y": 560,
+   "w": 600,
+   "h": 90,
+   "title": "finally { … }",
+   "sub": "runs in BOTH cases: clean up (close a file, reset state)",
+   "color": "yellow",
+   "shape": "box",
+   "size": 15
+  }
+ ],
+ "arrows": [
+  {
+   "from": "p3",
+   "to": "p2",
+   "label": "falls",
+   "n": 1,
+   "color": "red",
+   "fromSide": "l",
+   "toSide": "l",
+   "via": [
+    [
+     80,
+     250
+    ],
+    [
+     80,
+     370
+    ]
+   ]
+  },
+  {
+   "from": "p2",
+   "to": "p1",
+   "label": "falls",
+   "n": 2,
+   "color": "red",
+   "fromSide": "l",
+   "toSide": "l",
+   "via": [
+    [
+     80,
+     370
+    ],
+    [
+     80,
+     520
+    ]
+   ]
+  },
+  {
+   "from": "p1",
+   "to": "res",
+   "label": "caught",
+   "n": 3,
+   "color": "green",
+   "fromSide": "r",
+   "toSide": "l",
+   "via": [
+    [
+     700,
+     525
+    ],
+    [
+     700,
+     260
+    ]
+   ]
+  }
+ ],
+ "legend": [
+  {
+   "shape": "box",
+   "color": "red",
+   "text": "throws"
+  },
+  {
+   "shape": "ghost",
+   "color": "gray",
+   "text": "unwound (skipped)"
+  },
+  {
+   "shape": "box",
+   "color": "green",
+   "text": "catch = the net"
+  },
+  {
+   "shape": "arrow",
+   "color": "red",
+   "text": "exception falls"
+  }
+ ]
+}

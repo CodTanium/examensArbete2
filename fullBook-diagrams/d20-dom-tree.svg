@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="820" viewBox="0 0 1400 820">
+<defs>
+<radialGradient id="bg" cx="50%" cy="35%" r="80%"><stop offset="0" stop-color="#0d1f4a"/><stop offset="1" stop-color="#030817"/></radialGradient>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity=".035"/></pattern>
+<filter id="glow" filterUnits="userSpaceOnUse" x="0" y="0" width="1400" height="820"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<marker id="m94a3b8" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"/></marker>
+</defs>
+<style>text{font-family:'Segoe UI',Arial,sans-serif}.mono{font-family:Consolas,'Cascadia Mono',monospace}</style>
+<rect width="100%" height="100%" fill="url(#bg)"/><rect width="100%" height="100%" fill="url(#grid)"/>
+<text x="700" y="54" font-size="38" font-weight="800" fill="#f8fafc" text-anchor="middle" filter="url(#glow)">The DOM is a tree</text>
+<text x="700" y="88" font-size="18" fill="#67e8f9" text-anchor="middle">Element nodes branch; text nodes are the leaves. document.documentElement = &lt;html&gt;; every node has parentNode and childNodes.</text>
+<path d="M700,220 L430,305" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" marker-end="url(#m94a3b8)" filter="url(#glow)"/>
+<path d="M700,220 L1000,270" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" marker-end="url(#m94a3b8)" filter="url(#glow)"/>
+<path d="M330,340 L330,390" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" marker-end="url(#m94a3b8)" filter="url(#glow)"/>
+<path d="M330,460 L330,520" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" marker-end="url(#m94a3b8)" filter="url(#glow)"/>
+<path d="M900,305 L740,425" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" marker-end="url(#m94a3b8)" filter="url(#glow)"/>
+<path d="M1000,340 L910,390" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" marker-end="url(#m94a3b8)" filter="url(#glow)"/>
+<path d="M1000,340 L1190,390" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" marker-end="url(#m94a3b8)" filter="url(#glow)"/>
+<path d="M650,460 L640,520" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" marker-end="url(#m94a3b8)" filter="url(#glow)"/>
+<path d="M910,460 L920,520" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" marker-end="url(#m94a3b8)" filter="url(#glow)"/>
+<path d="M1190,460 L1220,520" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" marker-end="url(#m94a3b8)" filter="url(#glow)"/>
+<path d="M1280,425 L1340,425 L1340,610 L1240,610 L1240,630" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" marker-end="url(#m94a3b8)" filter="url(#glow)"/>
+<path d="M1180,660 L1150,670" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" marker-end="url(#m94a3b8)" filter="url(#glow)"/>
+<rect x="590" y="150" width="220" height="70" rx="10" fill="#0b1736" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="700" y="178.2" font-size="15" font-weight="700" fill="#f8fafc" text-anchor="middle">&lt;html&gt;</text>
+<text x="700" y="199.9" font-size="13.5" fill="#cbd5e1" text-anchor="middle">document.documentElement</text>
+<rect x="230" y="270" width="200" height="70" rx="10" fill="#0b1736" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="330" y="309.4" font-size="15" font-weight="700" fill="#f8fafc" text-anchor="middle">&lt;head&gt;</text>
+<rect x="900" y="270" width="200" height="70" rx="10" fill="#0b1736" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="1000" y="298.2" font-size="15" font-weight="700" fill="#f8fafc" text-anchor="middle">&lt;body&gt;</text>
+<text x="1000" y="319.9" font-size="13.5" fill="#cbd5e1" text-anchor="middle">document.body</text>
+<rect x="230" y="390" width="200" height="70" rx="10" fill="#0b1736" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="330" y="429.4" font-size="15" font-weight="700" fill="#f8fafc" text-anchor="middle">&lt;title&gt;</text>
+<rect x="190" y="520" width="280" height="70" rx="35" fill="#22c55e" fill-opacity=".22" stroke="#22c55e" stroke-width="2" filter="url(#glow)"/>
+<text x="330" y="547.9" font-size="14" font-weight="700" fill="#f8fafc" text-anchor="middle">&quot;My home page&quot;</text>
+<text x="330" y="569.3" font-size="13.5" fill="#cbd5e1" text-anchor="middle">text node</text>
+<rect x="560" y="390" width="180" height="70" rx="10" fill="#0b1736" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="650" y="429.4" font-size="15" font-weight="700" fill="#f8fafc" text-anchor="middle">&lt;h1&gt;</text>
+<rect x="820" y="390" width="180" height="70" rx="10" fill="#0b1736" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="910" y="429.4" font-size="15" font-weight="700" fill="#f8fafc" text-anchor="middle">&lt;p&gt;</text>
+<rect x="1100" y="390" width="180" height="70" rx="10" fill="#0b1736" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="1190" y="429.4" font-size="15" font-weight="700" fill="#f8fafc" text-anchor="middle">&lt;p&gt;</text>
+<rect x="500" y="520" width="280" height="70" rx="35" fill="#22c55e" fill-opacity=".22" stroke="#22c55e" stroke-width="2" filter="url(#glow)"/>
+<text x="640" y="547.9" font-size="14" font-weight="700" fill="#f8fafc" text-anchor="middle">&quot;My home page&quot;</text>
+<text x="640" y="569.3" font-size="13.5" fill="#cbd5e1" text-anchor="middle">text node</text>
+<rect x="790" y="520" width="260" height="70" rx="35" fill="#22c55e" fill-opacity=".22" stroke="#22c55e" stroke-width="2" filter="url(#glow)"/>
+<text x="920" y="547.7" font-size="13" font-weight="700" fill="#f8fafc" text-anchor="middle">&quot;Hello, I am Marijn …&quot;</text>
+<text x="920" y="568.6" font-size="13.5" fill="#cbd5e1" text-anchor="middle">text node</text>
+<rect x="1070" y="520" width="300" height="70" rx="35" fill="#22c55e" fill-opacity=".22" stroke="#22c55e" stroke-width="2" filter="url(#glow)"/>
+<text x="1220" y="547.7" font-size="13" font-weight="700" fill="#f8fafc" text-anchor="middle">&quot;I also wrote a book! …&quot;</text>
+<text x="1220" y="568.6" font-size="13.5" fill="#cbd5e1" text-anchor="middle">text node</text>
+<rect x="1180" y="630" width="120" height="60" rx="10" fill="#0b1736" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="1240" y="664.4" font-size="15" font-weight="700" fill="#f8fafc" text-anchor="middle">&lt;a&gt;</text>
+<rect x="1000" y="640" width="150" height="60" rx="30" fill="#22c55e" fill-opacity=".22" stroke="#22c55e" stroke-width="2" filter="url(#glow)"/>
+<text x="1075" y="674.1" font-size="14" font-weight="700" fill="#f8fafc" text-anchor="middle">&quot;here&quot;</text>
+<text x="40" y="740" font-size="15" fill="#facc15" text-anchor="start">Trap fixed: childNodes includes text nodes (also the whitespace between tags); children has only elements.</text>
+<rect x="20" y="746" width="1360" height="44" rx="12" fill="#071233" stroke="#1e3a8a" stroke-width="1.5"/>
+<rect x="379" y="758" width="30" height="20" rx="5" fill="#3b82f6" fill-opacity=".3" stroke="#3b82f6" stroke-width="2"/>
+<text x="419" y="773" font-size="14" fill="#e2e8f0">element node (nodeType 1)</text>
+<rect x="627" y="759" width="30" height="18" rx="9" fill="#22c55e" fill-opacity=".3" stroke="#22c55e" stroke-width="2"/>
+<text x="667" y="773" font-size="14" fill="#e2e8f0">text node (nodeType 3)</text>
+<path d="M853.1,768 L883.1,768" stroke="#94a3b8" stroke-width="3" marker-end="url(#m94a3b8)"/>
+<text x="893.1" y="773" font-size="14" fill="#e2e8f0">parent → child</text>
+</svg>

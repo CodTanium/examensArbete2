@@ -1,0 +1,246 @@
+{
+ "title": "Egg: a program is a tree of expressions",
+ "subtitle": "do(define(x, 10), if(>(x, 5), print(\"large\"), print(\"small\")))  →  parse  →  this tree  →  evaluate from the root",
+ "width": 1400,
+ "height": 800,
+ "nodes": [
+  {
+   "id": "do",
+   "x": 590,
+   "y": 150,
+   "w": 220,
+   "h": 80,
+   "title": "apply: do",
+   "sub": "",
+   "color": "orange",
+   "shape": "box",
+   "size": 16
+  },
+  {
+   "id": "def",
+   "x": 250,
+   "y": 280,
+   "w": 240,
+   "h": 80,
+   "title": "apply: define",
+   "sub": "",
+   "color": "orange",
+   "shape": "box",
+   "size": 16
+  },
+  {
+   "id": "if",
+   "x": 900,
+   "y": 280,
+   "w": 220,
+   "h": 80,
+   "title": "apply: if",
+   "sub": "",
+   "color": "orange",
+   "shape": "box",
+   "size": 16
+  },
+  {
+   "id": "x1",
+   "x": 120,
+   "y": 420,
+   "w": 160,
+   "h": 70,
+   "title": "word: x",
+   "sub": "",
+   "color": "cyan",
+   "shape": "pill",
+   "size": 15
+  },
+  {
+   "id": "v10",
+   "x": 320,
+   "y": 420,
+   "w": 160,
+   "h": 70,
+   "title": "value: 10",
+   "sub": "",
+   "color": "green",
+   "shape": "pill",
+   "size": 15
+  },
+  {
+   "id": "gt",
+   "x": 560,
+   "y": 420,
+   "w": 200,
+   "h": 80,
+   "title": "apply: >",
+   "sub": "",
+   "color": "orange",
+   "shape": "box",
+   "size": 16
+  },
+  {
+   "id": "p1",
+   "x": 880,
+   "y": 420,
+   "w": 240,
+   "h": 80,
+   "title": "apply: print",
+   "sub": "",
+   "color": "orange",
+   "shape": "box",
+   "size": 16
+  },
+  {
+   "id": "p2",
+   "x": 1150,
+   "y": 420,
+   "w": 220,
+   "h": 80,
+   "title": "apply: print",
+   "sub": "",
+   "color": "orange",
+   "shape": "box",
+   "size": 16
+  },
+  {
+   "id": "x2",
+   "x": 480,
+   "y": 560,
+   "w": 160,
+   "h": 70,
+   "title": "word: x",
+   "sub": "",
+   "color": "cyan",
+   "shape": "pill",
+   "size": 15
+  },
+  {
+   "id": "v5",
+   "x": 680,
+   "y": 560,
+   "w": 160,
+   "h": 70,
+   "title": "value: 5",
+   "sub": "",
+   "color": "green",
+   "shape": "pill",
+   "size": 15
+  },
+  {
+   "id": "sl",
+   "x": 900,
+   "y": 560,
+   "w": 200,
+   "h": 70,
+   "title": "value: \"large\"",
+   "sub": "",
+   "color": "green",
+   "shape": "pill",
+   "size": 15
+  },
+  {
+   "id": "ss",
+   "x": 1160,
+   "y": 560,
+   "w": 200,
+   "h": 70,
+   "title": "value: \"small\"",
+   "sub": "",
+   "color": "green",
+   "shape": "pill",
+   "size": 15
+  }
+ ],
+ "arrows": [
+  {
+   "from": "do",
+   "to": "def",
+   "color": "gray"
+  },
+  {
+   "from": "do",
+   "to": "if",
+   "color": "gray"
+  },
+  {
+   "from": "def",
+   "to": "x1",
+   "color": "gray"
+  },
+  {
+   "from": "def",
+   "to": "v10",
+   "color": "gray"
+  },
+  {
+   "from": "if",
+   "to": "gt",
+   "label": "condition",
+   "color": "gray"
+  },
+  {
+   "from": "if",
+   "to": "p1",
+   "label": "then",
+   "color": "green"
+  },
+  {
+   "from": "if",
+   "to": "p2",
+   "label": "else",
+   "color": "gray",
+   "dash": true
+  },
+  {
+   "from": "gt",
+   "to": "x2",
+   "color": "gray"
+  },
+  {
+   "from": "gt",
+   "to": "v5",
+   "color": "gray"
+  },
+  {
+   "from": "p1",
+   "to": "sl",
+   "color": "green"
+  },
+  {
+   "from": "p2",
+   "to": "ss",
+   "color": "gray",
+   "dash": true
+  }
+ ],
+ "texts": [
+  {
+   "x": 40,
+   "y": 690,
+   "text": "Every node is {type: \"value\" | \"word\" | \"apply\"}. evaluate(): value → itself, word → look up in scope, apply → evaluate the operator, then call it.",
+   "size": 15,
+   "color": "yellow",
+   "anchor": "start"
+  }
+ ],
+ "legend": [
+  {
+   "shape": "box",
+   "color": "orange",
+   "text": "apply (a call)"
+  },
+  {
+   "shape": "pill",
+   "color": "cyan",
+   "text": "word (a name)"
+  },
+  {
+   "shape": "pill",
+   "color": "green",
+   "text": "value"
+  },
+  {
+   "shape": "dash",
+   "color": "gray",
+   "text": "branch not taken (x > 5)"
+  }
+ ]
+}

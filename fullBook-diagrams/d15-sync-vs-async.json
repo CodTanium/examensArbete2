@@ -1,0 +1,260 @@
+{
+ "title": "Two network requests: three ways to wait",
+ "subtitle": "Time runs left → right. Thick bars = the program is busy; dashed = waiting for the network.",
+ "width": 1400,
+ "height": 800,
+ "zones": [
+  {
+   "id": "l1",
+   "x": 30,
+   "y": 150,
+   "w": 1340,
+   "h": 160,
+   "label": "1 SYNCHRONOUS: one thread, waits for each",
+   "sub": "",
+   "color": "red"
+  },
+  {
+   "id": "l2",
+   "x": 30,
+   "y": 330,
+   "w": 1340,
+   "h": 170,
+   "label": "2 TWO THREADS: each waits on its own (harder to coordinate)",
+   "sub": "",
+   "color": "purple"
+  },
+  {
+   "id": "l3",
+   "x": 30,
+   "y": 520,
+   "w": 1340,
+   "h": 160,
+   "label": "3 ASYNCHRONOUS: start both, get called back when each is done",
+   "sub": "",
+   "color": "green"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "s1",
+   "x": 60,
+   "y": 210,
+   "w": 140,
+   "h": 60,
+   "title": "start A",
+   "sub": "",
+   "color": "orange",
+   "shape": "box",
+   "size": 14
+  },
+  {
+   "id": "s2",
+   "x": 210,
+   "y": 210,
+   "w": 380,
+   "h": 60,
+   "title": "waiting for A … blocked",
+   "sub": "",
+   "color": "gray",
+   "shape": "ghost",
+   "size": 14
+  },
+  {
+   "id": "s3",
+   "x": 600,
+   "y": 210,
+   "w": 140,
+   "h": 60,
+   "title": "start B",
+   "sub": "",
+   "color": "orange",
+   "shape": "box",
+   "size": 14
+  },
+  {
+   "id": "s4",
+   "x": 750,
+   "y": 210,
+   "w": 380,
+   "h": 60,
+   "title": "waiting for B … blocked",
+   "sub": "",
+   "color": "gray",
+   "shape": "ghost",
+   "size": 14
+  },
+  {
+   "id": "s5",
+   "x": 1140,
+   "y": 210,
+   "w": 200,
+   "h": 60,
+   "title": "done (slow)",
+   "sub": "",
+   "color": "red",
+   "shape": "pill",
+   "size": 14
+  },
+  {
+   "id": "t1",
+   "x": 60,
+   "y": 390,
+   "w": 140,
+   "h": 50,
+   "title": "thread 1: A",
+   "sub": "",
+   "color": "orange",
+   "shape": "box",
+   "size": 13
+  },
+  {
+   "id": "t2",
+   "x": 210,
+   "y": 390,
+   "w": 380,
+   "h": 50,
+   "title": "waiting for A",
+   "sub": "",
+   "color": "gray",
+   "shape": "ghost",
+   "size": 13
+  },
+  {
+   "id": "t3",
+   "x": 60,
+   "y": 445,
+   "w": 140,
+   "h": 50,
+   "title": "thread 2: B",
+   "sub": "",
+   "color": "orange",
+   "shape": "box",
+   "size": 13
+  },
+  {
+   "id": "t4",
+   "x": 210,
+   "y": 445,
+   "w": 380,
+   "h": 50,
+   "title": "waiting for B",
+   "sub": "",
+   "color": "gray",
+   "shape": "ghost",
+   "size": 13
+  },
+  {
+   "id": "t5",
+   "x": 600,
+   "y": 410,
+   "w": 200,
+   "h": 60,
+   "title": "done",
+   "sub": "",
+   "color": "purple",
+   "shape": "pill",
+   "size": 14
+  },
+  {
+   "id": "a1",
+   "x": 60,
+   "y": 580,
+   "w": 140,
+   "h": 60,
+   "title": "start A+B",
+   "sub": "",
+   "color": "orange",
+   "shape": "box",
+   "size": 14
+  },
+  {
+   "id": "a2",
+   "x": 210,
+   "y": 580,
+   "w": 380,
+   "h": 60,
+   "title": "free for other work ✓",
+   "sub": "",
+   "color": "green",
+   "shape": "box",
+   "size": 14
+  },
+  {
+   "id": "a3",
+   "x": 600,
+   "y": 580,
+   "w": 200,
+   "h": 60,
+   "title": "callbacks run",
+   "sub": "",
+   "color": "green",
+   "shape": "pill",
+   "size": 14
+  }
+ ],
+ "arrows": [
+  {
+   "from": "s1",
+   "to": "s2",
+   "color": "gray"
+  },
+  {
+   "from": "s2",
+   "to": "s3",
+   "color": "gray"
+  },
+  {
+   "from": "s3",
+   "to": "s4",
+   "color": "gray"
+  },
+  {
+   "from": "s4",
+   "to": "s5",
+   "color": "gray"
+  },
+  {
+   "from": "t2",
+   "to": "t5",
+   "color": "gray"
+  },
+  {
+   "from": "t4",
+   "to": "t5",
+   "color": "gray"
+  },
+  {
+   "from": "a2",
+   "to": "a3",
+   "color": "green"
+  }
+ ],
+ "texts": [
+  {
+   "x": 830,
+   "y": 610,
+   "text": "JavaScript does 3: one thread, never blocked.",
+   "size": 16,
+   "color": "yellow",
+   "anchor": "start"
+  }
+ ],
+ "legend": [
+  {
+   "shape": "box",
+   "color": "orange",
+   "text": "busy"
+  },
+  {
+   "shape": "ghost",
+   "color": "gray",
+   "text": "waiting"
+  },
+  {
+   "shape": "pill",
+   "color": "green",
+   "text": "done"
+  }
+ ]
+}

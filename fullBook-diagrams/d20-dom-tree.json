@@ -1,0 +1,269 @@
+{
+ "title": "The DOM is a tree",
+ "subtitle": "Element nodes branch; text nodes are the leaves. document.documentElement = <html>; every node has parentNode and childNodes.",
+ "width": 1400,
+ "height": 820,
+ "nodes": [
+  {
+   "id": "html",
+   "x": 590,
+   "y": 150,
+   "w": 220,
+   "h": 70,
+   "title": "<html>",
+   "sub": "document.documentElement",
+   "color": "blue",
+   "shape": "box",
+   "size": 15
+  },
+  {
+   "id": "head",
+   "x": 230,
+   "y": 270,
+   "w": 200,
+   "h": 70,
+   "title": "<head>",
+   "sub": "",
+   "color": "blue",
+   "shape": "box",
+   "size": 15
+  },
+  {
+   "id": "body",
+   "x": 900,
+   "y": 270,
+   "w": 200,
+   "h": 70,
+   "title": "<body>",
+   "sub": "document.body",
+   "color": "blue",
+   "shape": "box",
+   "size": 15
+  },
+  {
+   "id": "title",
+   "x": 230,
+   "y": 390,
+   "w": 200,
+   "h": 70,
+   "title": "<title>",
+   "sub": "",
+   "color": "blue",
+   "shape": "box",
+   "size": 15
+  },
+  {
+   "id": "t1",
+   "x": 190,
+   "y": 520,
+   "w": 280,
+   "h": 70,
+   "title": "\"My home page\"",
+   "sub": "text node",
+   "color": "green",
+   "shape": "pill",
+   "size": 14
+  },
+  {
+   "id": "h1",
+   "x": 560,
+   "y": 390,
+   "w": 180,
+   "h": 70,
+   "title": "<h1>",
+   "sub": "",
+   "color": "blue",
+   "shape": "box",
+   "size": 15
+  },
+  {
+   "id": "p1",
+   "x": 820,
+   "y": 390,
+   "w": 180,
+   "h": 70,
+   "title": "<p>",
+   "sub": "",
+   "color": "blue",
+   "shape": "box",
+   "size": 15
+  },
+  {
+   "id": "p2",
+   "x": 1100,
+   "y": 390,
+   "w": 180,
+   "h": 70,
+   "title": "<p>",
+   "sub": "",
+   "color": "blue",
+   "shape": "box",
+   "size": 15
+  },
+  {
+   "id": "t2",
+   "x": 500,
+   "y": 520,
+   "w": 280,
+   "h": 70,
+   "title": "\"My home page\"",
+   "sub": "text node",
+   "color": "green",
+   "shape": "pill",
+   "size": 14
+  },
+  {
+   "id": "t3",
+   "x": 790,
+   "y": 520,
+   "w": 260,
+   "h": 70,
+   "title": "\"Hello, I am Marijn …\"",
+   "sub": "text node",
+   "color": "green",
+   "shape": "pill",
+   "size": 13
+  },
+  {
+   "id": "t4",
+   "x": 1070,
+   "y": 520,
+   "w": 300,
+   "h": 70,
+   "title": "\"I also wrote a book! …\"",
+   "sub": "text node",
+   "color": "green",
+   "shape": "pill",
+   "size": 13
+  },
+  {
+   "id": "a",
+   "x": 1180,
+   "y": 630,
+   "w": 120,
+   "h": 60,
+   "title": "<a>",
+   "sub": "",
+   "color": "blue",
+   "shape": "box",
+   "size": 15
+  },
+  {
+   "id": "t5",
+   "x": 1000,
+   "y": 640,
+   "w": 150,
+   "h": 60,
+   "title": "\"here\"",
+   "sub": "",
+   "color": "green",
+   "shape": "pill",
+   "size": 14
+  }
+ ],
+ "arrows": [
+  {
+   "from": "html",
+   "to": "head",
+   "color": "gray"
+  },
+  {
+   "from": "html",
+   "to": "body",
+   "color": "gray"
+  },
+  {
+   "from": "head",
+   "to": "title",
+   "color": "gray"
+  },
+  {
+   "from": "title",
+   "to": "t1",
+   "color": "gray"
+  },
+  {
+   "from": "body",
+   "to": "h1",
+   "color": "gray"
+  },
+  {
+   "from": "body",
+   "to": "p1",
+   "color": "gray"
+  },
+  {
+   "from": "body",
+   "to": "p2",
+   "color": "gray"
+  },
+  {
+   "from": "h1",
+   "to": "t2",
+   "color": "gray"
+  },
+  {
+   "from": "p1",
+   "to": "t3",
+   "color": "gray"
+  },
+  {
+   "from": "p2",
+   "to": "t4",
+   "color": "gray"
+  },
+  {
+   "from": "p2",
+   "to": "a",
+   "color": "gray",
+   "fromSide": "r",
+   "toSide": "t",
+   "via": [
+    [
+     1340,
+     425
+    ],
+    [
+     1340,
+     610
+    ],
+    [
+     1240,
+     610
+    ]
+   ]
+  },
+  {
+   "from": "a",
+   "to": "t5",
+   "color": "gray"
+  }
+ ],
+ "texts": [
+  {
+   "x": 40,
+   "y": 740,
+   "text": "Trap fixed: childNodes includes text nodes (also the whitespace between tags); children has only elements.",
+   "size": 15,
+   "color": "yellow",
+   "anchor": "start"
+  }
+ ],
+ "legend": [
+  {
+   "shape": "box",
+   "color": "blue",
+   "text": "element node (nodeType 1)"
+  },
+  {
+   "shape": "pill",
+   "color": "green",
+   "text": "text node (nodeType 3)"
+  },
+  {
+   "shape": "arrow",
+   "color": "gray",
+   "text": "parent → child"
+  }
+ ]
+}

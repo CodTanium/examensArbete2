@@ -1,0 +1,163 @@
+{
+ "title": "The call stack: plates on a pile",
+ "subtitle": "Every call puts a plate on top (with where to come back to). return takes the top plate away.",
+ "width": 1400,
+ "height": 780,
+ "zones": [
+  {
+   "id": "s",
+   "x": 60,
+   "y": 150,
+   "w": 560,
+   "h": 500,
+   "label": "CALL STACK",
+   "sub": "the top plate runs now",
+   "color": "blue"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "p3",
+   "x": 100,
+   "y": 210,
+   "w": 480,
+   "h": 100,
+   "title": "console.log(\"Hello \" + who)",
+   "sub": "plate 3: runs now",
+   "color": "orange"
+  },
+  {
+   "id": "p2",
+   "x": 100,
+   "y": 340,
+   "w": 480,
+   "h": 100,
+   "title": "greet(\"Harry\")",
+   "sub": "plate 2: waits for console.log",
+   "color": "purple"
+  },
+  {
+   "id": "p1",
+   "x": 100,
+   "y": 470,
+   "w": 480,
+   "h": 100,
+   "title": "global code",
+   "sub": "plate 1: waits for greet",
+   "color": "cyan"
+  },
+  {
+   "id": "code",
+   "x": 720,
+   "y": 180,
+   "w": 620,
+   "h": 170,
+   "title": "code",
+   "sub": "function greet(who) {\n  console.log(\"Hello \" + who);\n}\ngreet(\"Harry\");\nconsole.log(\"Bye\");",
+   "color": "gray",
+   "shape": "terminal",
+   "size": 16
+  },
+  {
+   "id": "steps",
+   "x": 720,
+   "y": 380,
+   "w": 620,
+   "h": 200,
+   "title": "1 global calls greet → push plate 2\n2 greet calls console.log → push plate 3\n3 console.log returns → pop plate 3\n4 greet returns → pop plate 2\n5 global goes on: console.log(\"Bye\")",
+   "sub": "",
+   "color": "teal",
+   "shape": "box",
+   "size": 16
+  },
+  {
+   "id": "boom",
+   "x": 720,
+   "y": 600,
+   "w": 620,
+   "h": 70,
+   "title": "Endless recursion = endless plates",
+   "sub": "RangeError: Maximum call stack size exceeded",
+   "color": "red",
+   "shape": "note",
+   "icon": "⚠️",
+   "size": 15
+  }
+ ],
+ "arrows": [
+  {
+   "from": "p1",
+   "to": "p2",
+   "label": "push",
+   "n": 1,
+   "color": "orange",
+   "fromSide": "r",
+   "toSide": "r",
+   "via": [
+    [
+     640,
+     520
+    ],
+    [
+     640,
+     390
+    ]
+   ]
+  },
+  {
+   "from": "p2",
+   "to": "p3",
+   "label": "push",
+   "n": 2,
+   "color": "orange",
+   "fromSide": "r",
+   "toSide": "r",
+   "via": [
+    [
+     660,
+     390
+    ],
+    [
+     660,
+     260
+    ]
+   ]
+  },
+  {
+   "from": "p3",
+   "to": "p2",
+   "label": "pop",
+   "n": 3,
+   "color": "green",
+   "fromSide": "l",
+   "toSide": "l",
+   "via": [
+    [
+     80,
+     260
+    ],
+    [
+     80,
+     390
+    ]
+   ]
+  }
+ ],
+ "legend": [
+  {
+   "shape": "box",
+   "color": "blue",
+   "text": "plate = a running call"
+  },
+  {
+   "shape": "arrow",
+   "color": "orange",
+   "text": "call (push)"
+  },
+  {
+   "shape": "arrow",
+   "color": "green",
+   "text": "return (pop)"
+  }
+ ]
+}

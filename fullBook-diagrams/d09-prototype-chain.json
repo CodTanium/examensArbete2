@@ -1,0 +1,139 @@
+{
+ "title": "The prototype chain: ask, then ask the parent",
+ "subtitle": "A missing property is looked up in the prototype, then in ITS prototype, until null.",
+ "width": 1400,
+ "height": 760,
+ "nodes": [
+  {
+   "id": "k",
+   "x": 40,
+   "y": 230,
+   "w": 240,
+   "h": 160,
+   "title": "killerRabbit",
+   "sub": "own: type = \"killer\"",
+   "color": "cyan"
+  },
+  {
+   "id": "rp",
+   "x": 420,
+   "y": 230,
+   "w": 260,
+   "h": 160,
+   "title": "Rabbit.prototype",
+   "sub": "speak(line)",
+   "color": "purple",
+   "shape": "box"
+  },
+  {
+   "id": "op",
+   "x": 820,
+   "y": 230,
+   "w": 260,
+   "h": 160,
+   "title": "Object.prototype",
+   "sub": "toString()\nhasOwnProperty()",
+   "color": "blue",
+   "shape": "box"
+  },
+  {
+   "id": "nul",
+   "x": 1200,
+   "y": 260,
+   "w": 160,
+   "h": 100,
+   "title": "null",
+   "sub": "end of the chain",
+   "color": "gray",
+   "shape": "pill"
+  },
+  {
+   "id": "q1",
+   "x": 40,
+   "y": 470,
+   "w": 400,
+   "h": 110,
+   "title": "killerRabbit.speak(\"SKREEE!\")",
+   "sub": "1 not own → 2 found in Rabbit.prototype",
+   "color": "green",
+   "shape": "note",
+   "icon": "🔍",
+   "size": 15
+  },
+  {
+   "id": "q2",
+   "x": 480,
+   "y": 470,
+   "w": 400,
+   "h": 110,
+   "title": "killerRabbit.toString()",
+   "sub": "1 not own → 2 not there → 3 Object.prototype",
+   "color": "green",
+   "shape": "note",
+   "icon": "🔍",
+   "size": 15
+  },
+  {
+   "id": "q3",
+   "x": 920,
+   "y": 470,
+   "w": 400,
+   "h": 110,
+   "title": "killerRabbit.fly",
+   "sub": "… → null → undefined",
+   "color": "red",
+   "shape": "note",
+   "icon": "🔍",
+   "size": 15
+  }
+ ],
+ "arrows": [
+  {
+   "from": "k",
+   "to": "rp",
+   "label": "[[Prototype]]",
+   "n": 1,
+   "color": "orange"
+  },
+  {
+   "from": "rp",
+   "to": "op",
+   "label": "[[Prototype]]",
+   "n": 2,
+   "color": "orange"
+  },
+  {
+   "from": "op",
+   "to": "nul",
+   "n": 3,
+   "color": "orange"
+  }
+ ],
+ "texts": [
+  {
+   "x": 40,
+   "y": 640,
+   "text": "class Rabbit { speak(line) {...} }  →  methods live ONCE on Rabbit.prototype, shared by every rabbit.",
+   "size": 15,
+   "color": "yellow",
+   "anchor": "start"
+  }
+ ],
+ "legend": [
+  {
+   "shape": "box",
+   "color": "purple",
+   "text": "prototype object"
+  },
+  {
+   "shape": "arrow",
+   "color": "orange",
+   "text": "lookup goes up the chain"
+  },
+  {
+   "shape": "box",
+   "color": "green",
+   "text": "lookup example"
+  }
+ ]
+}

@@ -1,0 +1,132 @@
+{
+ "title": "Events bubble up from the target",
+ "subtitle": "Click the button: its own handler runs first, then the paragraph's, then the body's, then the window's.",
+ "width": 1400,
+ "height": 800,
+ "zones": [
+  {
+   "id": "w",
+   "x": 30,
+   "y": 150,
+   "w": 860,
+   "h": 560,
+   "label": "window",
+   "sub": "handler 4",
+   "color": "gray"
+  },
+  {
+   "id": "b",
+   "x": 80,
+   "y": 230,
+   "w": 760,
+   "h": 440,
+   "label": "<body>",
+   "sub": "handler 3",
+   "color": "blue"
+  },
+  {
+   "id": "p",
+   "x": 130,
+   "y": 310,
+   "w": 660,
+   "h": 320,
+   "label": "<p>  A paragraph with a <button>",
+   "sub": "handler 2: \"Handler for paragraph.\"",
+   "color": "purple"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "btn",
+   "x": 300,
+   "y": 440,
+   "w": 300,
+   "h": 110,
+   "title": "<button>",
+   "sub": "target · handler 1:\n\"Handler for button.\"",
+   "color": "orange",
+   "icon": "🖱️"
+  },
+  {
+   "id": "stop",
+   "x": 930,
+   "y": 180,
+   "w": 440,
+   "h": 180,
+   "title": "event.stopPropagation()",
+   "sub": "inside the button handler (e.g. on a right click)\n→ the event stops: handlers 2–4 never run",
+   "color": "red",
+   "shape": "note",
+   "icon": "📝",
+   "size": 15
+  },
+  {
+   "id": "tg",
+   "x": 930,
+   "y": 400,
+   "w": 440,
+   "h": 140,
+   "title": "event.target = the button (where it started)",
+   "sub": "this / event.currentTarget = the element whose\nhandler runs now",
+   "color": "yellow",
+   "shape": "note",
+   "icon": "📝",
+   "size": 14
+  },
+  {
+   "id": "del",
+   "x": 930,
+   "y": 570,
+   "w": 440,
+   "h": 120,
+   "title": "Delegation",
+   "sub": "one handler on the parent + check event.target\ninstead of a handler on every button",
+   "color": "green",
+   "shape": "note",
+   "icon": "📝",
+   "size": 14
+  }
+ ],
+ "arrows": [
+  {
+   "from": "btn",
+   "to": "p",
+   "label": "up to <p>: handler 2",
+   "n": 1,
+   "color": "orange",
+   "fromSide": "t",
+   "toSide": "t"
+  },
+  {
+   "from": "700,330",
+   "to": "700,232",
+   "label": "up to <body>: handler 3",
+   "n": 2,
+   "color": "orange"
+  },
+  {
+   "from": "760,252",
+   "to": "760,152",
+   "label": "up to window: handler 4",
+   "n": 3,
+   "color": "orange"
+  }
+ ],
+ "legend": [
+  {
+   "shape": "zone",
+   "color": "purple",
+   "text": "element with a handler"
+  },
+  {
+   "shape": "arrow",
+   "color": "orange",
+   "text": "bubbling: inner → outer"
+  },
+  {
+   "shape": "box",
+   "color": "red",
+   "text": "stops it"
+  }
+ ]
+}

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="760" viewBox="0 0 1400 760">
+<defs>
+<radialGradient id="bg" cx="50%" cy="35%" r="80%"><stop offset="0" stop-color="#0d1f4a"/><stop offset="1" stop-color="#030817"/></radialGradient>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity=".035"/></pattern>
+<filter id="glow" filterUnits="userSpaceOnUse" x="0" y="0" width="1400" height="760"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<marker id="m22c55e" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#22c55e"/></marker>
+<marker id="mef4444" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ef4444"/></marker>
+<marker id="m94a3b8" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"/></marker>
+</defs>
+<style>text{font-family:'Segoe UI',Arial,sans-serif}.mono{font-family:Consolas,'Cascadia Mono',monospace}</style>
+<rect width="100%" height="100%" fill="url(#bg)"/><rect width="100%" height="100%" fill="url(#grid)"/>
+<text x="700" y="54" font-size="38" font-weight="800" fill="#f8fafc" text-anchor="middle" filter="url(#glow)">A promise has three states and settles once</text>
+<text x="700" y="88" font-size="18" fill="#67e8f9" text-anchor="middle">pending → fulfilled (with a value) or rejected (with a reason). then/catch return NEW promises: a pipeline.</text>
+<path d="M340,370 L520,235" fill="none" stroke="#22c55e" stroke-width="3" stroke-linejoin="round" marker-end="url(#m22c55e)" filter="url(#glow)"/>
+<path d="M340,370 L520,505" fill="none" stroke="#ef4444" stroke-width="3" stroke-linejoin="round" marker-end="url(#mef4444)" filter="url(#glow)"/>
+<path d="M840,235 L980,235" fill="none" stroke="#22c55e" stroke-width="3" stroke-linejoin="round" marker-end="url(#m22c55e)" filter="url(#glow)"/>
+<path d="M840,505 L980,505" fill="none" stroke="#ef4444" stroke-width="3" stroke-linejoin="round" marker-end="url(#mef4444)" filter="url(#glow)"/>
+<path d="M680,440 L1160,300" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round" stroke-dasharray="8 6" marker-end="url(#m94a3b8)" filter="url(#glow)"/>
+<rect x="60" y="300" width="280" height="140" rx="14" fill="#facc15" fill-opacity=".16" stroke="#facc15" stroke-width="2" filter="url(#glow)"/>
+<text x="200" y="351" font-size="28" text-anchor="middle">⏳</text>
+<text x="200" y="372.4" font-size="16" font-weight="700" fill="#f8fafc" text-anchor="middle">pending</text>
+<text x="200" y="394.4" font-size="13.5" fill="#cbd5e1" text-anchor="middle">new Promise((resolve, reject) =&gt; …)</text>
+<text x="200" y="412.6" font-size="13.5" fill="#cbd5e1" text-anchor="middle">fetch(url)</text>
+<rect x="520" y="170" width="320" height="130" rx="14" fill="#22c55e" fill-opacity=".16" stroke="#22c55e" stroke-width="2" filter="url(#glow)"/>
+<text x="680" y="224.5" font-size="28" text-anchor="middle">✅</text>
+<text x="680" y="246.8" font-size="17" font-weight="700" fill="#f8fafc" text-anchor="middle">fulfilled</text>
+<text x="680" y="269.1" font-size="13.5" fill="#cbd5e1" text-anchor="middle">resolve(value)</text>
+<rect x="520" y="440" width="320" height="130" rx="14" fill="#ef4444" fill-opacity=".16" stroke="#ef4444" stroke-width="2" filter="url(#glow)"/>
+<text x="680" y="494.5" font-size="28" text-anchor="middle">❌</text>
+<text x="680" y="516.8" font-size="17" font-weight="700" fill="#f8fafc" text-anchor="middle">rejected</text>
+<text x="680" y="539.1" font-size="13.5" fill="#cbd5e1" text-anchor="middle">reject(reason) or throw</text>
+<rect x="980" y="170" width="360" height="130" rx="10" fill="#0b1736" stroke="#22c55e" stroke-width="1.5"/>
+<text x="1160" y="228.5" font-size="16" font-weight="700" fill="#f8fafc" text-anchor="middle">.then(value =&gt; next)</text>
+<text x="1160" y="250.5" font-size="13.5" fill="#cbd5e1" text-anchor="middle">runs; returns a NEW promise</text>
+<rect x="980" y="440" width="360" height="130" rx="10" fill="#0b1736" stroke="#ef4444" stroke-width="1.5"/>
+<text x="1160" y="498.5" font-size="16" font-weight="700" fill="#f8fafc" text-anchor="middle">.catch(reason =&gt; fix)</text>
+<text x="1160" y="520.5" font-size="13.5" fill="#cbd5e1" text-anchor="middle">runs; returns a NEW promise</text>
+<rect x="392.6" y="289.5" width="74.8" height="27" rx="9" fill="#071233" stroke="#22c55e" stroke-width="1.5"/>
+<text x="430" y="307.5" font-size="13.5" font-weight="700" fill="#f8fafc" text-anchor="middle">resolve</text>
+<circle cx="377.6" cy="302.5" r="13" fill="#22c55e" stroke="#030817" stroke-width="2"/>
+<text x="377.6" y="307.5" font-size="14" font-weight="800" fill="#06102a" text-anchor="middle">1</text>
+<rect x="365.2" y="424.5" width="129.6" height="27" rx="9" fill="#071233" stroke="#ef4444" stroke-width="1.5"/>
+<text x="430" y="442.5" font-size="13.5" font-weight="700" fill="#f8fafc" text-anchor="middle">reject / throw</text>
+<circle cx="350.2" cy="437.5" r="13" fill="#ef4444" stroke="#030817" stroke-width="2"/>
+<text x="350.2" y="442.5" font-size="14" font-weight="800" fill="#06102a" text-anchor="middle">2</text>
+<rect x="880.4" y="222" width="59.2" height="27" rx="9" fill="#071233" stroke="#22c55e" stroke-width="1.5"/>
+<text x="910" y="240" font-size="13.5" font-weight="700" fill="#f8fafc" text-anchor="middle">value</text>
+<circle cx="865.4" cy="235" r="13" fill="#22c55e" stroke="#030817" stroke-width="2"/>
+<text x="865.4" y="240" font-size="14" font-weight="800" fill="#06102a" text-anchor="middle">3</text>
+<rect x="876.5" y="492" width="67" height="27" rx="9" fill="#071233" stroke="#ef4444" stroke-width="1.5"/>
+<text x="910" y="510" font-size="13.5" font-weight="700" fill="#f8fafc" text-anchor="middle">reason</text>
+<circle cx="861.5" cy="505" r="13" fill="#ef4444" stroke="#030817" stroke-width="2"/>
+<text x="861.5" y="510" font-size="14" font-weight="800" fill="#06102a" text-anchor="middle">4</text>
+<rect x="851.3" y="357" width="137.5" height="27" rx="9" fill="#071233" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="920" y="375" font-size="13.5" font-weight="700" fill="#f8fafc" text-anchor="middle">then is skipped</text>
+<text x="60" y="640" font-size="15" fill="#facc15" text-anchor="start">Settled = final. A second resolve() or reject() is ignored. await p = wait for the state, get the value or throw the reason.</text>
+<rect x="20" y="686" width="1360" height="44" rx="12" fill="#071233" stroke="#1e3a8a" stroke-width="1.5"/>
+<rect x="437" y="698" width="30" height="20" rx="5" fill="#facc15" fill-opacity=".3" stroke="#facc15" stroke-width="2"/>
+<text x="477" y="713" font-size="14" fill="#e2e8f0">state</text>
+<path d="M539.4,708 L569.4,708" stroke="#22c55e" stroke-width="3" marker-end="url(#m22c55e)"/>
+<text x="579.4" y="713" font-size="14" fill="#e2e8f0">success path</text>
+<path d="M692.7,708 L722.7,708" stroke="#ef4444" stroke-width="3" marker-end="url(#mef4444)"/>
+<text x="732.7" y="713" font-size="14" fill="#e2e8f0">failure path</text>
+<path d="M846.1,708 L876.1,708" stroke="#94a3b8" stroke-width="3" stroke-dasharray="6 4" marker-end="url(#m94a3b8)"/>
+<text x="886.1" y="713" font-size="14" fill="#e2e8f0">skipped</text>
+</svg>

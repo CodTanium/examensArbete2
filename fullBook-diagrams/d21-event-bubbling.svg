@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="800" viewBox="0 0 1400 800">
+<defs>
+<radialGradient id="bg" cx="50%" cy="35%" r="80%"><stop offset="0" stop-color="#0d1f4a"/><stop offset="1" stop-color="#030817"/></radialGradient>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity=".035"/></pattern>
+<filter id="glow" filterUnits="userSpaceOnUse" x="0" y="0" width="1400" height="800"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<marker id="mf59e0b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f59e0b"/></marker>
+</defs>
+<style>text{font-family:'Segoe UI',Arial,sans-serif}.mono{font-family:Consolas,'Cascadia Mono',monospace}</style>
+<rect width="100%" height="100%" fill="url(#bg)"/><rect width="100%" height="100%" fill="url(#grid)"/>
+<text x="700" y="54" font-size="38" font-weight="800" fill="#f8fafc" text-anchor="middle" filter="url(#glow)">Events bubble up from the target</text>
+<text x="700" y="88" font-size="18" fill="#67e8f9" text-anchor="middle">Click the button: its own handler runs first, then the paragraph's, then the body's, then the window's.</text>
+<rect x="30" y="150" width="860" height="560" rx="18" fill="#94a3b8" fill-opacity=".06" stroke="#94a3b8" stroke-width="2.5" filter="url(#glow)"/>
+<rect x="46" y="135" width="78.2" height="30" rx="9" fill="#94a3b8"/>
+<text x="59" y="156" font-size="15" font-weight="800" fill="#06102a">window</text>
+<text x="50" y="186" font-size="13.5" fill="#cbd5e1" font-style="italic">handler 4</text>
+<rect x="80" y="230" width="760" height="440" rx="18" fill="#3b82f6" fill-opacity=".06" stroke="#3b82f6" stroke-width="2.5" filter="url(#glow)"/>
+<rect x="96" y="215" width="78.2" height="30" rx="9" fill="#3b82f6"/>
+<text x="109" y="236" font-size="15" font-weight="800" fill="#06102a">&lt;body&gt;</text>
+<text x="100" y="266" font-size="13.5" fill="#cbd5e1" font-style="italic">handler 3</text>
+<rect x="130" y="310" width="660" height="320" rx="18" fill="#a855f7" fill-opacity=".06" stroke="#a855f7" stroke-width="2.5" filter="url(#glow)"/>
+<rect x="146" y="295" width="304.4" height="30" rx="9" fill="#a855f7"/>
+<text x="159" y="316" font-size="15" font-weight="800" fill="#06102a">&lt;p&gt;  A paragraph with a &lt;button&gt;</text>
+<text x="150" y="346" font-size="13.5" fill="#cbd5e1" font-style="italic">handler 2: &quot;Handler for paragraph.&quot;</text>
+<path d="M450,440 L460,310" fill="none" stroke="#f59e0b" stroke-width="3" stroke-linejoin="round" marker-end="url(#mf59e0b)" filter="url(#glow)"/>
+<path d="M700,330 L700,232" fill="none" stroke="#f59e0b" stroke-width="3" stroke-linejoin="round" marker-end="url(#mf59e0b)" filter="url(#glow)"/>
+<path d="M760,252 L760,152" fill="none" stroke="#f59e0b" stroke-width="3" stroke-linejoin="round" marker-end="url(#mf59e0b)" filter="url(#glow)"/>
+<rect x="300" y="440" width="300" height="110" rx="14" fill="#f59e0b" fill-opacity=".16" stroke="#f59e0b" stroke-width="2" filter="url(#glow)"/>
+<text x="450" y="475.4" font-size="28" text-anchor="middle">🖱️</text>
+<text x="450" y="497.7" font-size="17" font-weight="700" fill="#f8fafc" text-anchor="middle">&lt;button&gt;</text>
+<text x="450" y="520" font-size="13.5" fill="#cbd5e1" text-anchor="middle">target · handler 1:</text>
+<text x="450" y="538.2" font-size="13.5" fill="#cbd5e1" text-anchor="middle">&quot;Handler for button.&quot;</text>
+<rect x="930" y="180" width="440" height="180" rx="10" fill="#ef4444" fill-opacity=".10" stroke="#ef4444" stroke-width="2"/>
+<text x="1150" y="251.6" font-size="28" text-anchor="middle">📝</text>
+<text x="1150" y="272.1" font-size="15" font-weight="700" fill="#f8fafc" text-anchor="middle">event.stopPropagation()</text>
+<text x="1150" y="293.8" font-size="13.5" fill="#cbd5e1" text-anchor="middle">inside the button handler (e.g. on a right click)</text>
+<text x="1150" y="312" font-size="13.5" fill="#cbd5e1" text-anchor="middle">→ the event stops: handlers 2–4 never run</text>
+<rect x="930" y="400" width="440" height="140" rx="10" fill="#facc15" fill-opacity=".10" stroke="#facc15" stroke-width="2"/>
+<text x="1150" y="452.2" font-size="28" text-anchor="middle">📝</text>
+<text x="1150" y="471.8" font-size="14" font-weight="700" fill="#f8fafc" text-anchor="middle">event.target = the button (where it started)</text>
+<text x="1150" y="493.1" font-size="13.5" fill="#cbd5e1" text-anchor="middle">this / event.currentTarget = the element whose</text>
+<text x="1150" y="511.4" font-size="13.5" fill="#cbd5e1" text-anchor="middle">handler runs now</text>
+<rect x="930" y="570" width="440" height="120" rx="10" fill="#22c55e" fill-opacity=".10" stroke="#22c55e" stroke-width="2"/>
+<text x="1150" y="612.2" font-size="28" text-anchor="middle">📝</text>
+<text x="1150" y="631.8" font-size="14" font-weight="700" fill="#f8fafc" text-anchor="middle">Delegation</text>
+<text x="1150" y="653.1" font-size="13.5" fill="#cbd5e1" text-anchor="middle">one handler on the parent + check event.target</text>
+<text x="1150" y="671.4" font-size="13.5" fill="#cbd5e1" text-anchor="middle">instead of a handler on every button</text>
+<rect x="366.7" y="362" width="176.6" height="27" rx="9" fill="#071233" stroke="#f59e0b" stroke-width="1.5"/>
+<text x="455" y="380" font-size="13.5" font-weight="700" fill="#f8fafc" text-anchor="middle">up to &lt;p&gt;: handler 2</text>
+<circle cx="351.7" cy="375" r="13" fill="#f59e0b" stroke="#030817" stroke-width="2"/>
+<text x="351.7" y="380" font-size="14" font-weight="800" fill="#06102a" text-anchor="middle">1</text>
+<rect x="600" y="268" width="200.1" height="27" rx="9" fill="#071233" stroke="#f59e0b" stroke-width="1.5"/>
+<text x="700" y="286" font-size="13.5" font-weight="700" fill="#f8fafc" text-anchor="middle">up to &lt;body&gt;: handler 3</text>
+<circle cx="585" cy="281" r="13" fill="#f59e0b" stroke="#030817" stroke-width="2"/>
+<text x="585" y="286" font-size="14" font-weight="800" fill="#06102a" text-anchor="middle">2</text>
+<rect x="660" y="189" width="200.1" height="27" rx="9" fill="#071233" stroke="#f59e0b" stroke-width="1.5"/>
+<text x="760" y="207" font-size="13.5" font-weight="700" fill="#f8fafc" text-anchor="middle">up to window: handler 4</text>
+<circle cx="645" cy="202" r="13" fill="#f59e0b" stroke="#030817" stroke-width="2"/>
+<text x="645" y="207" font-size="14" font-weight="800" fill="#06102a" text-anchor="middle">3</text>
+<rect x="20" y="726" width="1360" height="44" rx="12" fill="#071233" stroke="#1e3a8a" stroke-width="1.5"/>
+<rect x="408.1" y="738" width="30" height="20" rx="4" fill="#a855f7" fill-opacity=".08" stroke="#a855f7" stroke-width="2.5"/>
+<text x="448.1" y="753" font-size="14" fill="#e2e8f0">element with a handler</text>
+<path d="M634.2,748 L664.2,748" stroke="#f59e0b" stroke-width="3" marker-end="url(#mf59e0b)"/>
+<text x="674.2" y="753" font-size="14" fill="#e2e8f0">bubbling: inner → outer</text>
+<rect x="867.7" y="738" width="30" height="20" rx="5" fill="#ef4444" fill-opacity=".3" stroke="#ef4444" stroke-width="2"/>
+<text x="907.7" y="753" font-size="14" fill="#e2e8f0">stops it</text>
+</svg>

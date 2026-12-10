@@ -1,0 +1,264 @@
+{
+ "title": "Reading a regex as a railroad",
+ "subtitle": "/\\b\\d+ (pig|cow|chicken)s?\\b/  — the text matches if a train can drive from start to end along the tracks.",
+ "width": 1400,
+ "height": 720,
+ "nodes": [
+  {
+   "id": "st",
+   "x": 30,
+   "y": 330,
+   "w": 110,
+   "h": 70,
+   "title": "start",
+   "sub": "",
+   "color": "gray",
+   "shape": "pill",
+   "size": 14
+  },
+  {
+   "id": "b1",
+   "x": 170,
+   "y": 330,
+   "w": 140,
+   "h": 70,
+   "title": "\\b",
+   "sub": "word boundary",
+   "color": "teal",
+   "shape": "box",
+   "size": 15
+  },
+  {
+   "id": "d",
+   "x": 350,
+   "y": 330,
+   "w": 150,
+   "h": 70,
+   "title": "\\d",
+   "sub": "a digit",
+   "color": "cyan",
+   "shape": "box",
+   "size": 15
+  },
+  {
+   "id": "sp",
+   "x": 540,
+   "y": 330,
+   "w": 120,
+   "h": 70,
+   "title": "\" \"",
+   "sub": "a space",
+   "color": "blue",
+   "shape": "box",
+   "size": 15
+  },
+  {
+   "id": "pig",
+   "x": 720,
+   "y": 200,
+   "w": 180,
+   "h": 70,
+   "title": "pig",
+   "sub": "",
+   "color": "purple",
+   "shape": "box",
+   "size": 15
+  },
+  {
+   "id": "cow",
+   "x": 720,
+   "y": 330,
+   "w": 180,
+   "h": 70,
+   "title": "cow",
+   "sub": "",
+   "color": "purple",
+   "shape": "box",
+   "size": 15
+  },
+  {
+   "id": "ch",
+   "x": 720,
+   "y": 460,
+   "w": 180,
+   "h": 70,
+   "title": "chicken",
+   "sub": "",
+   "color": "purple",
+   "shape": "box",
+   "size": 15
+  },
+  {
+   "id": "s",
+   "x": 960,
+   "y": 330,
+   "w": 120,
+   "h": 70,
+   "title": "s",
+   "sub": "optional",
+   "color": "orange",
+   "shape": "box",
+   "size": 15
+  },
+  {
+   "id": "b2",
+   "x": 1120,
+   "y": 330,
+   "w": 130,
+   "h": 70,
+   "title": "\\b",
+   "sub": "boundary",
+   "color": "teal",
+   "shape": "box",
+   "size": 15
+  },
+  {
+   "id": "en",
+   "x": 1280,
+   "y": 330,
+   "w": 100,
+   "h": 70,
+   "title": "end",
+   "sub": "",
+   "color": "gray",
+   "shape": "pill",
+   "size": 14
+  }
+ ],
+ "arrows": [
+  {
+   "from": "st",
+   "to": "b1",
+   "color": "green"
+  },
+  {
+   "from": "b1",
+   "to": "d",
+   "color": "green"
+  },
+  {
+   "from": "d",
+   "to": "sp",
+   "color": "green"
+  },
+  {
+   "from": "d",
+   "to": "d",
+   "label": "+ = loop: one or more",
+   "color": "orange",
+   "fromSide": "t",
+   "toSide": "t",
+   "via": [
+    [
+     460,
+     270
+    ],
+    [
+     390,
+     270
+    ]
+   ],
+   "fromOff": [
+    30,
+    0
+   ],
+   "toOff": [
+    -30,
+    0
+   ]
+  },
+  {
+   "from": "sp",
+   "to": "pig",
+   "color": "green",
+   "fromSide": "r",
+   "toSide": "l"
+  },
+  {
+   "from": "sp",
+   "to": "cow",
+   "color": "green"
+  },
+  {
+   "from": "sp",
+   "to": "ch",
+   "color": "green",
+   "fromSide": "r",
+   "toSide": "l"
+  },
+  {
+   "from": "pig",
+   "to": "s",
+   "color": "green",
+   "fromSide": "r",
+   "toSide": "l"
+  },
+  {
+   "from": "cow",
+   "to": "s",
+   "color": "green"
+  },
+  {
+   "from": "ch",
+   "to": "s",
+   "color": "green",
+   "fromSide": "r",
+   "toSide": "l"
+  },
+  {
+   "from": "s",
+   "to": "b2",
+   "color": "green"
+  },
+  {
+   "from": "930,365",
+   "to": "b2",
+   "label": "? = bypass: s may be missing",
+   "color": "orange",
+   "toSide": "b",
+   "via": [
+    [
+     930,
+     570
+    ],
+    [
+     1185,
+     570
+    ]
+   ],
+   "dash": true
+  }
+ ],
+ "texts": [
+  {
+   "x": 30,
+   "y": 630,
+   "text": "Matches: \"15 pigs\", \"1 cow\", \"3 chickens\".   No match: \"15pigs\" (no space), \"two cows\" (\\d needs a digit).",
+   "size": 16,
+   "color": "yellow",
+   "anchor": "start"
+  }
+ ],
+ "legend": [
+  {
+   "shape": "box",
+   "color": "cyan",
+   "text": "one character test"
+  },
+  {
+   "shape": "box",
+   "color": "purple",
+   "text": "| = choose one track"
+  },
+  {
+   "shape": "arrow",
+   "color": "orange",
+   "text": "loop / bypass"
+  },
+  {
+   "shape": "arrow",
+   "color": "green",
+   "text": "track"
+  }
+ ]
+}

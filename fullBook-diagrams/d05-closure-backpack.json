@@ -1,0 +1,178 @@
+{
+ "title": "Closure: the function carries a backpack",
+ "subtitle": "A function keeps the scope it was BORN in, even after the outer call has finished.",
+ "width": 1400,
+ "height": 780,
+ "zones": [
+  {
+   "id": "call",
+   "x": 40,
+   "y": 150,
+   "w": 560,
+   "h": 470,
+   "label": "the call multiplier(2)",
+   "sub": "finished and gone from the stack",
+   "color": "gray",
+   "dash": true
+  },
+  {
+   "id": "world",
+   "x": 640,
+   "y": 150,
+   "w": 720,
+   "h": 470,
+   "label": "outside: global code",
+   "sub": "let twice = multiplier(2);",
+   "color": "blue"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "code",
+   "x": 70,
+   "y": 210,
+   "w": 500,
+   "h": 160,
+   "title": "code",
+   "sub": "function multiplier(factor) {\n  return number => number * factor;\n}",
+   "color": "gray",
+   "shape": "terminal",
+   "size": 16
+  },
+  {
+   "id": "env",
+   "x": 70,
+   "y": 420,
+   "w": 500,
+   "h": 120,
+   "title": "🎒 environment: factor = 2",
+   "sub": "kept alive because the arrow function points at it",
+   "color": "yellow",
+   "shape": "box"
+  },
+  {
+   "id": "twice",
+   "x": 690,
+   "y": 220,
+   "w": 620,
+   "h": 110,
+   "title": "twice = number => number * factor",
+   "sub": "the returned function",
+   "color": "purple",
+   "icon": "🧙"
+  },
+  {
+   "id": "use",
+   "x": 690,
+   "y": 400,
+   "w": 620,
+   "h": 110,
+   "title": "twice(5)  →  5 * factor  →  10",
+   "sub": "factor is read from the backpack",
+   "color": "green",
+   "shape": "note",
+   "icon": "📝"
+  }
+ ],
+ "arrows": [
+  {
+   "from": "code",
+   "to": "twice",
+   "label": "returns a function",
+   "n": 1,
+   "color": "orange",
+   "fromSide": "r",
+   "toSide": "l",
+   "fromOff": [
+    0,
+    -30
+   ],
+   "toOff": [
+    0,
+    -25
+   ]
+  },
+  {
+   "from": "twice",
+   "to": "env",
+   "label": "keeps a reference (backpack)",
+   "n": 2,
+   "color": "yellow",
+   "fromSide": "l",
+   "toSide": "r",
+   "fromOff": [
+    0,
+    25
+   ],
+   "via": [
+    [
+     620,
+     300
+    ],
+    [
+     620,
+     480
+    ]
+   ],
+   "labelAt": 0.75
+  },
+  {
+   "from": "use",
+   "to": "twice",
+   "label": "call",
+   "n": 3,
+   "color": "orange"
+  },
+  {
+   "from": "use",
+   "to": "env",
+   "label": "reads factor",
+   "n": 4,
+   "color": "green",
+   "fromSide": "b",
+   "toSide": "b",
+   "via": [
+    [
+     1000,
+     580
+    ],
+    [
+     320,
+     580
+    ]
+   ]
+  }
+ ],
+ "texts": [
+  {
+   "x": 60,
+   "y": 660,
+   "text": "Real case: Masoud's game: makeShop(\"armor\") returns buy(item); every buy() still knows its shop type.",
+   "size": 15,
+   "color": "yellow",
+   "anchor": "start"
+  }
+ ],
+ "legend": [
+  {
+   "shape": "dash",
+   "color": "gray",
+   "text": "finished call"
+  },
+  {
+   "shape": "box",
+   "color": "yellow",
+   "text": "kept environment"
+  },
+  {
+   "shape": "arrow",
+   "color": "orange",
+   "text": "call / return"
+  },
+  {
+   "shape": "arrow",
+   "color": "green",
+   "text": "lookup"
+  }
+ ]
+}
